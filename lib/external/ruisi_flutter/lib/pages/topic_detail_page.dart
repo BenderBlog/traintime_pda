@@ -133,15 +133,14 @@ class _TopicDetailPageState extends State<TopicDetailPage> {
   }
 
   Future<void> _pickReplyImage() async {
-    final file = await pickFile();
+    final file = await pickImageFile();
     if (file == null) return;
     if (!mounted) return;
 
-    final ext = file.name.toLowerCase();
-    const allowed = {'jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'};
-    if (!allowed.contains(ext)) {
+    final ext = file.name.split('.').last.toLowerCase();
+    if (!imageFileExtensions.contains(ext)) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('仅支持 jpg/jpeg/png/gif/bmp/webp 图片')),
+        SnackBar(content: Text(context.t.ruisi.common.imageFileType)),
       );
       return;
     }

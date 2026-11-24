@@ -1004,13 +1004,13 @@ class _Translations$weekday$en extends Translations$weekday$zh {
 	final TranslationsEn _root; // ignore: unused_field
 
 	// Translations
-	@override String get monday => 'Mon.';
-	@override String get tuesday => 'Tue.';
-	@override String get wednesday => 'Wed.';
-	@override String get thursday => 'Thu.';
-	@override String get friday => 'Fri.';
-	@override String get saturday => 'Sat.';
-	@override String get sunday => 'Sun.';
+	@override String get monday => 'Mon';
+	@override String get tuesday => 'Tue';
+	@override String get wednesday => 'Wed';
+	@override String get thursday => 'Thu';
+	@override String get friday => 'Fri';
+	@override String get saturday => 'Sat';
+	@override String get sunday => 'Sun';
 }
 
 // Path: xduPlanet
@@ -1666,6 +1666,9 @@ class _Translations$ruisi$common$en extends Translations$ruisi$common$zh {
 	@override String get logout => 'Log out';
 	@override String get loggedOut => 'Logged out';
 	@override String get submit => 'Submit';
+	@override String get uploadImage => 'Upload image';
+	@override String get imageFileType => 'Only jpg, jpeg, and png images are supported';
+	@override String get imageUploadHint => 'File size: no limit; allowed extensions: jpg, jpeg, png';
 }
 
 // Path: ruisi.about
@@ -3208,6 +3211,9 @@ extension on TranslationsEn {
 			'ruisi.common.logout' => 'Log out',
 			'ruisi.common.loggedOut' => 'Logged out',
 			'ruisi.common.submit' => 'Submit',
+			'ruisi.common.uploadImage' => 'Upload image',
+			'ruisi.common.imageFileType' => 'Only jpg, jpeg, and png images are supported',
+			'ruisi.common.imageUploadHint' => 'File size: no limit; allowed extensions: jpg, jpeg, png',
 			'ruisi.about.title' => 'About',
 			'ruisi.about.appName' => 'Ruisi',
 			'ruisi.about.subtitle' => 'Xidian University Campus Forum Client',
@@ -3531,11 +3537,11 @@ extension on TranslationsEn {
 			'setting.changeColorDialog.pink' => 'Sakura Pink',
 			'setting.changeBrightnessDialog.title' => 'Brightness settings',
 			'setting.changeBrightnessDialog.followSetting' => 'Follow system',
+			_ => null,
+		} ?? switch (path) {
 			'setting.changeBrightnessDialog.dayMode' => 'Light',
 			'setting.changeBrightnessDialog.nightMode' => 'Dark',
 			'setting.changeSwiftDialog.title' => 'Class schedule offset setting',
-			_ => null,
-		} ?? switch (path) {
 			'setting.changeSwiftDialog.inputHint' => 'Please input number here',
 			'setting.changeSwiftDialog.invalidNumber' => 'Please enter a valid whole number',
 			'setting.changeElectricityTitle' => 'Modify electricity account',
@@ -3805,13 +3811,13 @@ extension on TranslationsEn {
 			'toolbox.noticeIncomplete' => 'Some sources could not be fully searched',
 			'toolbox.noticeEmpty' => 'No matches in the lists checked',
 			'toolbox.noticeOpenError' => 'Could not open the original notice',
-			'weekday.monday' => 'Mon.',
-			'weekday.tuesday' => 'Tue.',
-			'weekday.wednesday' => 'Wed.',
-			'weekday.thursday' => 'Thu.',
-			'weekday.friday' => 'Fri.',
-			'weekday.saturday' => 'Sat.',
-			'weekday.sunday' => 'Sun.',
+			'weekday.monday' => 'Mon',
+			'weekday.tuesday' => 'Tue',
+			'weekday.wednesday' => 'Wed',
+			'weekday.thursday' => 'Thu',
+			'weekday.friday' => 'Fri',
+			'weekday.saturday' => 'Sat',
+			'weekday.sunday' => 'Sun',
 			'xduPlanet.all' => 'All',
 			'xduPlanet.loading' => 'Loading, please wait <(=ω=)>',
 			'xduPlanet.unknownAuthor' => 'Unknown author',

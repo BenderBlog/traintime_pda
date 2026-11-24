@@ -3481,6 +3481,15 @@ class Translations$ruisi$common$zh {
 
 	/// zh: '提交'
 	String get submit => '提交';
+
+	/// zh: '上传图片'
+	String get uploadImage => '上传图片';
+
+	/// zh: '仅支持 jpg、jpeg、png 图片'
+	String get imageFileType => '仅支持 jpg、jpeg、png 图片';
+
+	/// zh: '文件尺寸：大小不限制；可用扩展名：jpg, jpeg, png'
+	String get imageUploadHint => '文件尺寸：大小不限制；可用扩展名：jpg, jpeg, png';
 }
 
 // Path: ruisi.about
@@ -5894,6 +5903,9 @@ extension on Translations {
 			'ruisi.common.logout' => '退出登录',
 			'ruisi.common.loggedOut' => '已退出登录',
 			'ruisi.common.submit' => '提交',
+			'ruisi.common.uploadImage' => '上传图片',
+			'ruisi.common.imageFileType' => '仅支持 jpg、jpeg、png 图片',
+			'ruisi.common.imageUploadHint' => '文件尺寸：大小不限制；可用扩展名：jpg, jpeg, png',
 			'ruisi.about.title' => '关于',
 			'ruisi.about.appName' => '睿思',
 			'ruisi.about.subtitle' => '西安电子科技大学校园论坛客户端',
@@ -6217,11 +6229,11 @@ extension on Translations {
 			'setting.changeColorDialog.pink' => '樱花粉',
 			'setting.changeBrightnessDialog.title' => '亮度设置',
 			'setting.changeBrightnessDialog.followSetting' => '跟随系统',
+			_ => null,
+		} ?? switch (path) {
 			'setting.changeBrightnessDialog.dayMode' => '浅色',
 			'setting.changeBrightnessDialog.nightMode' => '深色',
 			'setting.changeSwiftDialog.title' => '课程偏移设置',
-			_ => null,
-		} ?? switch (path) {
 			'setting.changeSwiftDialog.inputHint' => '请在此输入数字',
 			'setting.changeSwiftDialog.invalidNumber' => '请输入有效的整数',
 			'setting.changeElectricityTitle' => '修改电费帐号',
