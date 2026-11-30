@@ -12,8 +12,10 @@ import 'package:watermeter/page/homepage/home_card_padding.dart';
 class SmallFunctionCard extends StatelessWidget {
   final IconData icon;
   final String name;
-  // 转场需要等页面真的返回，所以这里保持 FutureOr（上游是 void）。
   final FutureOr<void> Function()? onPressed;
+
+  /// If provided, await this check before capturing the card and navigating.
+  final FutureOr<bool> Function()? beforeNavigate;
   final bool enableContainerTransform;
 
   const SmallFunctionCard({
@@ -21,6 +23,7 @@ class SmallFunctionCard extends StatelessWidget {
     required this.icon,
     required this.name,
     this.onPressed,
+    this.beforeNavigate,
     this.enableContainerTransform = true,
   });
 
@@ -40,6 +43,7 @@ class SmallFunctionCard extends StatelessWidget {
         .withHomeCardStyle(
           context,
           onPressed: onPressed,
+          beforeNavigate: beforeNavigate,
           enableContainerTransform: enableContainerTransform,
         );
   }

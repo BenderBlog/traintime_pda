@@ -11,22 +11,30 @@ Future<bool?> showPasswordSettingSheet({
   required BuildContext context,
   required preference.Preference preferenceKey,
   required String titleKey,
-}) {
-  return showSettingSheet<bool>(
+  bool waitForDismissal = false,
+}) async {
+  ModalRoute<dynamic>? sheetRoute;
+  final saved = await showSettingSheet<bool>(
     context: context,
-    builder: (context) => SettingTextEditSheet(
-      title: context.t.resolveKey(titleKey),
-      initialValue: preference.getString(preferenceKey),
-      label: context.t.setting.changePasswordDialog.inputHint,
-      saveLabel: context.t.setting.editor.save,
-      cancelLabel: context.t.common.cancel,
-      failureMessage: context.t.common.errorDetected,
-      isPassword: true,
-      visibilityLabel: context.t.setting.editor.passwordVisibility,
-      validator: (value) => value.isEmpty
-          ? context.t.setting.changePasswordDialog.blankInput
-          : null,
-      onSave: (value) => preference.setString(preferenceKey, value),
-    ),
+    builder: (context) {
+      if (waitForDismissal) sheetRoute = ModalRoute.of(context);
+      return SettingTextEditSheet(
+        title: context.t.resolveKey(titleKey),
+        initialValue: preference.getString(preferenceKey),
+        label: context.t.setting.changePasswordDialog.inputHint,
+        saveLabel: context.t.setting.editor.save,
+        cancelLabel: context.t.common.cancel,
+        failureMessage: context.t.common.errorDetected,
+        isPassword: true,
+        visibilityLabel: context.t.setting.editor.passwordVisibility,
+        validator: (value) => value.isEmpty
+            ? context.t.setting.changePasswordDialog.blankInput
+            : null,
+        onSave: (value) => preference.setString(preferenceKey, value),
+      );
+    },
   );
+  // The pop result is available before the sheet's exit animation ends.
+  if (waitForDismissal && saved == true) await sheetRoute?.completed;
+  return saved;
 }

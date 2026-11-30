@@ -19,11 +19,13 @@ extension HomeCardPadding on Widget {
     BuildContext context, {
     HomeCardType type = HomeCardType.plain,
     FutureOr<void> Function()? onPressed,
+    FutureOr<bool> Function()? beforeNavigate,
     bool enableContainerTransform = false,
   }) {
     final colorScheme = Theme.of(context).colorScheme;
     return _HomeCardButton(
       onPressed: onPressed,
+      beforeNavigate: beforeNavigate,
       enableContainerTransform: enableContainerTransform,
       style: ButtonStyle(
         padding: const WidgetStatePropertyAll(EdgeInsets.zero),
@@ -76,12 +78,14 @@ extension HomeCardPadding on Widget {
 class _HomeCardButton extends StatefulWidget {
   const _HomeCardButton({
     required this.onPressed,
+    required this.beforeNavigate,
     required this.enableContainerTransform,
     required this.style,
     required this.child,
   });
 
   final FutureOr<void> Function()? onPressed;
+  final FutureOr<bool> Function()? beforeNavigate;
   final bool enableContainerTransform;
   final ButtonStyle style;
   final Widget child;
@@ -91,7 +95,7 @@ class _HomeCardButton extends StatefulWidget {
 }
 
 class _HomeCardButtonState extends State<_HomeCardButton> {
-  bool _capturing = false;
+  bool _handlingPress = false;
 
   Future<ContainerTransformSource?> _capture() async {
     final boundary = context.findRenderObject();
@@ -135,25 +139,32 @@ class _HomeCardButtonState extends State<_HomeCardButton> {
   }
 
   Future<void> _press() async {
-    if (_capturing) return;
-    if (!widget.enableContainerTransform ||
-        !canStartContainerTransform(context)) {
-      widget.onPressed?.call();
-      return;
-    }
+    if (_handlingPress) return;
+    _handlingPress = true;
 
-    _capturing = true;
     ContainerTransformSource? source;
     try {
-      source = await _capture();
-      if (!mounted || ModalRoute.of(context)?.isCurrent == false) return;
+      final beforeNavigate = widget.beforeNavigate;
+      if (beforeNavigate != null && !(await beforeNavigate())) return;
+      if (!mounted ||
+          (beforeNavigate != null &&
+              ModalRoute.of(context)?.isCurrent == false)) {
+        return;
+      }
+
+      if (widget.enableContainerTransform &&
+          canStartContainerTransform(context)) {
+        source = await _capture();
+        if (!mounted || ModalRoute.of(context)?.isCurrent == false) return;
+      }
+
       ContainerTransformSource.pending = source;
       // A route is built synchronously, while its Future may last until pop.
       widget.onPressed?.call();
     } finally {
       ContainerTransformSource.pending = null;
       source?.dispose();
-      _capturing = false;
+      _handlingPress = false;
     }
   }
 
