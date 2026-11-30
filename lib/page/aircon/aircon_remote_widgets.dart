@@ -96,7 +96,7 @@ class _CardEntranceState extends State<AirconCardEntrance> {
     // 从首页卡片点进来时，这次导航本身就是入场动画：卡片错峰上滑会在页面还被
     // 快照遮着的时候跑完，转场落地只剩动画尾巴（看着像"弹一下"），所以跳过。
     if (MediaQuery.disableAnimationsOf(context) ||
-        containerTransformInFlight.value > 0) {
+        hasContainerTransformArrival(context)) {
       return card;
     }
     final delay = widget.index * 40;

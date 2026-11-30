@@ -53,13 +53,17 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BasedSplitView(
+    final splitView = BasedSplitView(
       navigatorKey: splitViewKey,
       leftWidget: ContainerTransformSink(
-          key: containerTransformSinkKey,
-          child: RepaintBoundary(child: HomePageMaster(key: leftKey)),
-        ),
+        key: containerTransformSinkKey,
+        child: RepaintBoundary(child: HomePageMaster(key: leftKey)),
+      ),
       rightPlaceholder: const SplitPagePlaceholder(),
+    );
+    return ContainerTransformLayout(
+      breakpoint: splitView.breakPoint,
+      child: splitView,
     );
   }
 }

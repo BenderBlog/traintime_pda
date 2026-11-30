@@ -16,17 +16,58 @@ const containerTransformReverseDuration = Duration(milliseconds: 320);
 /// 没有来源卡片时用的短过渡：不然页面会是"闪现"出来的。
 const containerTransformPlainDuration = Duration(milliseconds: 220);
 
-// HomePage uses BasedSplitView's defaults: left minimum 364, divider 1,
-// right minimum 364. It switches to two columns only above their sum.
-const containerTransformSplitBreakpoint = 364.0 + 1.0 + 364.0;
+/// Shares the full split-view constraints with both panes and their routes.
+class ContainerTransformLayout extends StatelessWidget {
+  const ContainerTransformLayout({
+    super.key,
+    required this.breakpoint,
+    required this.child,
+  });
 
-/// 正在进行的「从卡片长大」路由数量。
-///
-/// 大于 0 时，说明**这次导航本身就是在播入场动画**。页面里自带的入场动效
-/// （例如空调页卡片的错峰上滑，最后一张要 580ms）应该跳过：否则它们会在
-/// 页面还被快照遮着的时候跑完，转场一结束露出真实页面，看到的只剩动画尾巴，
-/// 观感就是"弹一下"。
-final ValueNotifier<int> containerTransformInFlight = ValueNotifier<int>(0);
+  final double breakpoint;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) => _ContainerTransformLayout(
+      isSinglePane: constraints.maxWidth <= breakpoint,
+      child: child,
+    ),
+  );
+}
+
+class _ContainerTransformLayout extends InheritedWidget {
+  const _ContainerTransformLayout({
+    required this.isSinglePane,
+    required super.child,
+  });
+
+  final bool isSinglePane;
+
+  @override
+  bool updateShouldNotify(_ContainerTransformLayout oldWidget) =>
+      isSinglePane != oldWidget.isSinglePane;
+}
+
+bool canStartContainerTransform(BuildContext context) =>
+    defaultTargetPlatform != TargetPlatform.iOS &&
+    !MediaQuery.disableAnimationsOf(context) &&
+    (context
+            .dependOnInheritedWidgetOfExactType<_ContainerTransformLayout>()
+            ?.isSinglePane ??
+        true);
+
+/// Allows destination widgets to skip their own entrance on a morph route.
+bool hasContainerTransformArrival(BuildContext context) =>
+    context.dependOnInheritedWidgetOfExactType<_ContainerTransformArrival>() !=
+    null;
+
+class _ContainerTransformArrival extends InheritedWidget {
+  const _ContainerTransformArrival({required super.child});
+
+  @override
+  bool updateShouldNotify(_ContainerTransformArrival oldWidget) => false;
+}
 
 /// One-shot handoff from a home card to Routes.resolveRoute.
 /// Clear after the navigation callback too, in case navigation was skipped.
@@ -123,27 +164,34 @@ class _SinkDriver extends StatefulWidget {
 }
 
 class _SinkDriverState extends State<_SinkDriver> {
-  void _sync() => containerTransformSink.value = widget.animation.value;
+  static final _drivers = <_SinkDriverState>[];
 
-  /// 帧后再通知：initState / dispose 期间同步改这个值，
-  /// 会让首页那棵兄弟子树在构建或拆卸过程中被要求 setState，debug 下会断言。
-  void _syncLater() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _sync();
-    });
+  void _sync() {
+    if (identical(_drivers.lastOrNull, this)) {
+      containerTransformSink.value = widget.animation.value;
+    }
   }
 
   @override
   void initState() {
     super.initState();
     widget.animation.addListener(_sync);
-    _syncLater();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _drivers.add(this);
+      _sync();
+    });
   }
 
   @override
   void dispose() {
     widget.animation.removeListener(_sync);
-    containerTransformSink.value = 0;
+    _drivers.remove(this);
+    // The home listener cannot rebuild while Flutter is finalizing this route.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      containerTransformSink.value =
+          _drivers.lastOrNull?.widget.animation.value ?? 0;
+    });
     super.dispose();
   }
 
@@ -213,15 +261,17 @@ class _ContainerTransformSurfaceState
   }
 
   Future<void> _capture() async {
-    if (!mounted) return;
+    if (!mounted || !widget.showSnapshot) return;
     final boundary = _boundaryKey.currentContext?.findRenderObject();
     if (boundary is! RenderRepaintBoundary) return;
     try {
       // 回到 2x：3x 的整屏位图 ~13MB，抓图本身就会顶掉一帧（课表这种大页面
       // 开页直接卡一下）。2x 文字略软，但只有 420ms，比卡顿可接受。
-      final ratio = MediaQuery.devicePixelRatioOf(context).clamp(1.0, 2.0).toDouble();
+      final ratio = MediaQuery.devicePixelRatioOf(
+        context,
+      ).clamp(1.0, 2.0).toDouble();
       final image = await boundary.toImage(pixelRatio: ratio);
-      if (!mounted) {
+      if (!mounted || !widget.showSnapshot) {
         image.dispose();
         return;
       }
@@ -309,29 +359,14 @@ class _TransformWindowClipper extends CustomClipper<Path> {
 class _ContainerTransformRoute<T> extends PageRouteBuilder<T> {
   _ContainerTransformRoute({
     required this.cardSnapshot,
-    required this.countsAsArrival,
     required super.pageBuilder,
     required super.transitionsBuilder,
     required super.transitionDuration,
     required super.reverseTransitionDuration,
     super.settings,
-  }) : super(opaque: false, barrierColor: null);
+  });
 
   final ui.Image? cardSnapshot;
-  final bool countsAsArrival;
-  bool _counted = false;
-
-  /// 真的开始播动画时再计数。
-  ///
-  /// 不能在构造函数里就加：平板双栏下 `transitionsBuilder` 会直接返回 child
-  /// （不做转场），但页面已经带着 `containerTransformInFlight > 0` 建出来了，
-  /// 于是双栏里所有页面都会跳过自己的入场动画。等 LayoutBuilder 确认是
-  /// 单栏、真的要播了，再加。
-  void markArrivalStarted() {
-    if (!countsAsArrival || _counted) return;
-    _counted = true;
-    containerTransformInFlight.value++;
-  }
 
   /// 不让上一页（首页）跟着跑自己的次级动画。
   ///
@@ -345,10 +380,6 @@ class _ContainerTransformRoute<T> extends PageRouteBuilder<T> {
   void dispose() {
     super.dispose();
     cardSnapshot?.dispose();
-    if (_counted) {
-      containerTransformInFlight.value =
-          (containerTransformInFlight.value - 1).clamp(0, 0x3fffffff).toInt();
-    }
   }
 }
 
@@ -374,10 +405,9 @@ PageRoute<T> containerTransformRoute<T>({
     cardSnapshot?.dispose();
     return MaterialPageRoute<T>(settings: settings, builder: builder);
   }
-  late final _ContainerTransformRoute<T> route;
-  route = _ContainerTransformRoute<T>(
+  var useMorph = hasSource;
+  return _ContainerTransformRoute<T>(
     cardSnapshot: cardSnapshot,
-    countsAsArrival: hasSource,
     settings: settings,
     // Keeping the source route visible also prevents its Cupertino transition
     // from reacting to this route's secondary animation. No barrier dims it.
@@ -394,19 +424,18 @@ PageRoute<T> containerTransformRoute<T>({
       // 这个动效只属于「从首页卡片打开一个页面」。
       // 之前不管从哪进来都硬跑一次，还把首页的缩略图当背景画出来 ——
       // 从设置页打开「关于软件」时就露出了主页，明显不对。
-      if (!hasSource) {
+      // Once the available layout changes, the opening card bounds are stale.
+      // Keep the fallback on this route even if the layout returns to one pane.
+      useMorph = useMorph && canStartContainerTransform(context);
+      if (!useMorph) {
         return FadeTransition(
-          opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
+          opacity: animation.drive(CurveTween(curve: Curves.easeOut)),
           child: child,
         );
       }
       return LayoutBuilder(
         builder: (context, constraints) {
           final size = constraints.biggest;
-          // 双栏（平板）不播这个动效，也就不能把页面标记成"正在入场"，
-          // 否则双栏里的页面会白白跳过自己的入场动画。
-          if (size.width > containerTransformSplitBreakpoint) return child;
-          route.markArrivalStarted();
           final corners = MediaQuery.displayCornerRadiiOf(context);
           final screenRadius = [
             corners?.topLeft.x ?? 0.0,
@@ -427,17 +456,17 @@ PageRoute<T> containerTransformRoute<T>({
           return AnimatedBuilder(
             animation: animation,
             // 页面按整屏尺寸构建（第一帧就是），下面只裁不缩。
-            child: SizedBox(
-              width: size.width,
-              height: size.height,
-              child: child,
+            child: _ContainerTransformArrival(
+              child: SizedBox(
+                width: size.width,
+                height: size.height,
+                child: child,
+              ),
             ),
             builder: (context, page) {
               final raw = animation.value;
               // 动画结束（落地）后不要再挂着背景模糊/遮罩/卡片层：
-              // 路由是 opaque:false，下面那层的首页仍然在绘制，
-              // 一个常驻的全屏 BackdropFilter 会让它每帧都重做一次模糊 ——
-              // 全被页面盖住，纯浪费（还会让首页的 ticker 一直跑）。
+              // 路由落地后由 Flutter 隐藏下面的首页，返回时会重新显示。
               final settled = animation.status == AnimationStatus.completed;
               final isForward = animation.status == AnimationStatus.forward;
               // 不要在收尾处直接交回 child：那样会把 _SinkDriver 一起卸掉
@@ -519,16 +548,21 @@ PageRoute<T> containerTransformRoute<T>({
                         child: Stack(
                           fit: StackFit.expand,
                           children: [
-                            _ContainerTransformSurface(
-                              showSnapshot: isForward && raw < 0.999,
-                              child: ColoredBox(
-                                color: Theme.of(
-                                  context,
-                                ).scaffoldBackgroundColor,
-                                child: page,
+                            IgnorePointer(
+                              ignoring: !settled,
+                              child: _ContainerTransformSurface(
+                                showSnapshot: isForward && raw < 0.999,
+                                child: ColoredBox(
+                                  color: Theme.of(
+                                    context,
+                                  ).scaffoldBackgroundColor,
+                                  child: page,
+                                ),
                               ),
                             ),
-                            if (!settled && cardSnapshot != null && cardAlpha > 0)
+                            if (!settled &&
+                                cardSnapshot != null &&
+                                cardAlpha > 0)
                               Positioned.fromRect(
                                 rect: cardRect,
                                 child: IgnorePointer(
@@ -555,5 +589,4 @@ PageRoute<T> containerTransformRoute<T>({
       );
     },
   );
-  return route;
 }
