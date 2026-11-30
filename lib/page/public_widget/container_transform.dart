@@ -4,6 +4,8 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, TargetPlatform;
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 
 import 'package:material_ui/material_ui.dart';
@@ -212,7 +214,10 @@ class _ContainerTransformSurfaceState
     final boundary = _boundaryKey.currentContext?.findRenderObject();
     if (boundary is! RenderRepaintBoundary) return;
     try {
-      final ratio = MediaQuery.devicePixelRatioOf(context).clamp(1.0, 2.0);
+      // 上限取 3：现在手机普遍 3x，卡在 2x 会让动画期间整页文字发虚，
+      // 落地切回真页面时又突然变清晰（一次可见的"先糊后清"）。
+      // 3x 的整屏位图约 13 MB，只活到淡出结束就释放，可以接受。
+      final ratio = MediaQuery.devicePixelRatioOf(context).clamp(1.0, 3.0);
       final image = await boundary.toImage(pixelRatio: ratio);
       if (!mounted) {
         image.dispose();
@@ -263,6 +268,13 @@ class _ContainerTransformSurfaceState
               opacity: useSnapshot ? 1 : 0,
               duration: _handoverFade,
               curve: Curves.easeOut,
+              // 淡出结束后立即释放位图：一张 412×915@3x 的整屏快照约 13 MB，
+              // 没必要在页面整个生命周期里一直留着。
+              onEnd: () {
+                if (!mounted || widget.showSnapshot) return;
+                _snapshot?.dispose();
+                setState(() => _snapshot = null);
+              },
               child: RawImage(image: snapshot, fit: BoxFit.contain),
             ),
           ),
@@ -326,7 +338,11 @@ class _ContainerTransformRoute<T> extends PageRouteBuilder<T> {
   }
 }
 
-PageRouteBuilder<T> containerTransformRoute<T>({
+/// 有来源卡片就返回容器变形路由，否则退回普通路由。
+///
+/// 返回的是 [PageRoute]：iOS 上为了让系统的边缘返回手势继续可用，
+/// 这里会退化成 [MaterialPageRoute]（详见函数内的说明）。
+PageRoute<T> containerTransformRoute<T>({
   required WidgetBuilder builder,
   Rect? fromRect,
   BorderRadius? fromRadius,
@@ -334,6 +350,16 @@ PageRouteBuilder<T> containerTransformRoute<T>({
 }) {
   final hasSource = fromRect != null && !fromRect.isEmpty;
   final cardSnapshot = ContainerTransformSource._takeSnapshot(fromRect);
+  // iOS 上保留系统的边缘滑动返回。
+  //
+  // Cupertino 的返回手势检测是在 `CupertinoRouteTransitionMixin.buildPageTransitions`
+  // 里挂上去的，自定义 `transitionsBuilder` 拿不到它 —— 换成这个路由以后，
+  // 从卡片打开的每个页面在 iOS 上都滑不回去了（Android 有系统返回键，所以没暴露）。
+  // 与其用一个"好看但退不出"的转场，不如在 iOS 上老实走系统路由。
+  if (defaultTargetPlatform == TargetPlatform.iOS) {
+    cardSnapshot?.dispose();
+    return MaterialPageRoute<T>(settings: settings, builder: builder);
+  }
   return _ContainerTransformRoute<T>(
     cardSnapshot: cardSnapshot,
     countsAsArrival: hasSource,
