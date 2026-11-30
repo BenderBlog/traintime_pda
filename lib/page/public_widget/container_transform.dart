@@ -219,7 +219,7 @@ class _ContainerTransformSurfaceState
     try {
       // 回到 2x：3x 的整屏位图 ~13MB，抓图本身就会顶掉一帧（课表这种大页面
       // 开页直接卡一下）。2x 文字略软，但只有 420ms，比卡顿可接受。
-      final ratio = MediaQuery.devicePixelRatioOf(context).clamp(1.0, 2.0);
+      final ratio = MediaQuery.devicePixelRatioOf(context).clamp(1.0, 2.0).toDouble();
       final image = await boundary.toImage(pixelRatio: ratio);
       if (!mounted) {
         image.dispose();
@@ -315,12 +315,23 @@ class _ContainerTransformRoute<T> extends PageRouteBuilder<T> {
     required super.transitionDuration,
     required super.reverseTransitionDuration,
     super.settings,
-  }) : super(opaque: false, barrierColor: null) {
-    if (countsAsArrival) containerTransformInFlight.value++;
-  }
+  }) : super(opaque: false, barrierColor: null);
 
   final ui.Image? cardSnapshot;
   final bool countsAsArrival;
+  bool _counted = false;
+
+  /// 真的开始播动画时再计数。
+  ///
+  /// 不能在构造函数里就加：平板双栏下 `transitionsBuilder` 会直接返回 child
+  /// （不做转场），但页面已经带着 `containerTransformInFlight > 0` 建出来了，
+  /// 于是双栏里所有页面都会跳过自己的入场动画。等 LayoutBuilder 确认是
+  /// 单栏、真的要播了，再加。
+  void markArrivalStarted() {
+    if (!countsAsArrival || _counted) return;
+    _counted = true;
+    containerTransformInFlight.value++;
+  }
 
   /// 不让上一页（首页）跟着跑自己的次级动画。
   ///
@@ -334,9 +345,9 @@ class _ContainerTransformRoute<T> extends PageRouteBuilder<T> {
   void dispose() {
     super.dispose();
     cardSnapshot?.dispose();
-    if (countsAsArrival) {
+    if (_counted) {
       containerTransformInFlight.value =
-          (containerTransformInFlight.value - 1).clamp(0, 0x3fffffff);
+          (containerTransformInFlight.value - 1).clamp(0, 0x3fffffff).toInt();
     }
   }
 }
@@ -363,7 +374,8 @@ PageRoute<T> containerTransformRoute<T>({
     cardSnapshot?.dispose();
     return MaterialPageRoute<T>(settings: settings, builder: builder);
   }
-  return _ContainerTransformRoute<T>(
+  late final _ContainerTransformRoute<T> route;
+  route = _ContainerTransformRoute<T>(
     cardSnapshot: cardSnapshot,
     countsAsArrival: hasSource,
     settings: settings,
@@ -391,7 +403,10 @@ PageRoute<T> containerTransformRoute<T>({
       return LayoutBuilder(
         builder: (context, constraints) {
           final size = constraints.biggest;
+          // 双栏（平板）不播这个动效，也就不能把页面标记成"正在入场"，
+          // 否则双栏里的页面会白白跳过自己的入场动画。
           if (size.width > containerTransformSplitBreakpoint) return child;
+          route.markArrivalStarted();
           final corners = MediaQuery.displayCornerRadiiOf(context);
           final screenRadius = [
             corners?.topLeft.x ?? 0.0,
@@ -402,7 +417,7 @@ PageRoute<T> containerTransformRoute<T>({
             corners?.bottomLeft.y ?? 0.0,
             corners?.bottomRight.x ?? 0.0,
             corners?.bottomRight.y ?? 0.0,
-          ].reduce(math.max);
+          ].reduce(math.max).toDouble();
           final rectTween = ContainerTransformRectTween(
             begin: fromRect,
             end: Offset.zero & size,
@@ -447,7 +462,7 @@ PageRoute<T> containerTransformRoute<T>({
                 window.width / coverScale,
                 window.height / coverScale,
               );
-              final cardAlpha = (1 - t / 0.4).clamp(0.0, 1.0);
+              final cardAlpha = (1 - t / 0.4).clamp(0.0, 1.0).toDouble();
               return Stack(
                 children: [
                   // 驱动首页那层的"下沉"（首页在另一个 Navigator，只能靠全局值联动）。
@@ -540,4 +555,5 @@ PageRoute<T> containerTransformRoute<T>({
       );
     },
   );
+  return route;
 }

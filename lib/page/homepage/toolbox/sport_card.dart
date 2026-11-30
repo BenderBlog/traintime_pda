@@ -18,6 +18,11 @@ class SportCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SmallFunctionCard(
+      // 这张卡片的导航是**异步**的：没设过体育密码时先弹密码设置，
+      // 用户确认后才 push。转场要求在 onPressed 的同一帧里完成导航，
+      // 这里满足不了，所以显式关掉 —— 否则同一张卡片会出现
+      // 「偶尔有转场、偶尔没有」的两套表现，还白付一次截图的开销。
+      enableContainerTransform: false,
       onPressed: () async {
         bool isGood = true;
         if (preference.getString(preference.Preference.sportPassword).isEmpty) {

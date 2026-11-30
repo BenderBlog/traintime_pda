@@ -110,8 +110,8 @@ class _ClassTableCardState extends State<ClassTableCard> {
         )
         .paddingDirectional(horizontal: 16, vertical: 8)
         .withHomeCardStyle(
-enableContainerTransform: true,
-context,
+          context,
+          enableContainerTransform: true,
           onPressed: () {
             context.pushReplacementNamed(Routes.classTable);
           },
