@@ -3,6 +3,7 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'package:watermeter/model/aircon_state.dart';
+import 'package:watermeter/page/public_widget/container_transform.dart';
 import 'package:watermeter/page/public_widget/public_widget.dart';
 
 /// 未配置、加载和错误状态共用的页面框架，提供返回入口。
@@ -92,7 +93,12 @@ class _CardEntranceState extends State<AirconCardEntrance> {
         child: widget.child,
       ),
     );
-    if (MediaQuery.disableAnimationsOf(context)) return card;
+    // 从首页卡片点进来时，这次导航本身就是入场动画：卡片错峰上滑会在页面还被
+    // 快照遮着的时候跑完，转场落地只剩动画尾巴（看着像"弹一下"），所以跳过。
+    if (MediaQuery.disableAnimationsOf(context) ||
+        containerTransformInFlight.value > 0) {
+      return card;
+    }
     final delay = widget.index * 40;
     final total = delay + 260;
     // 先提交一个可见首帧，再开始错峰入场。

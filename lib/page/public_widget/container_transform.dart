@@ -18,6 +18,14 @@ const containerTransformPlainDuration = Duration(milliseconds: 220);
 // right minimum 364. It switches to two columns only above their sum.
 const containerTransformSplitBreakpoint = 364.0 + 1.0 + 364.0;
 
+/// 正在进行的「从卡片长大」路由数量。
+///
+/// 大于 0 时，说明**这次导航本身就是在播入场动画**。页面里自带的入场动效
+/// （例如空调页卡片的错峰上滑，最后一张要 580ms）应该跳过：否则它们会在
+/// 页面还被快照遮着的时候跑完，转场一结束露出真实页面，看到的只剩动画尾巴，
+/// 观感就是"弹一下"。
+final ValueNotifier<int> containerTransformInFlight = ValueNotifier<int>(0);
+
 /// One-shot handoff from a home card to Routes.resolveRoute.
 /// Clear after the navigation callback too, in case navigation was skipped.
 class ContainerTransformSource {
@@ -256,19 +264,27 @@ class _TransformWindowClipper extends CustomClipper<Path> {
 class _ContainerTransformRoute<T> extends PageRouteBuilder<T> {
   _ContainerTransformRoute({
     required this.cardSnapshot,
+    required this.countsAsArrival,
     required super.pageBuilder,
     required super.transitionsBuilder,
     required super.transitionDuration,
     required super.reverseTransitionDuration,
     super.settings,
-  }) : super(opaque: false, barrierColor: null);
+  }) : super(opaque: false, barrierColor: null) {
+    if (countsAsArrival) containerTransformInFlight.value++;
+  }
 
   final ui.Image? cardSnapshot;
+  final bool countsAsArrival;
 
   @override
   void dispose() {
     super.dispose();
     cardSnapshot?.dispose();
+    if (countsAsArrival) {
+      containerTransformInFlight.value =
+          (containerTransformInFlight.value - 1).clamp(0, 0x3fffffff);
+    }
   }
 }
 
@@ -282,6 +298,7 @@ PageRouteBuilder<T> containerTransformRoute<T>({
   final cardSnapshot = ContainerTransformSource._takeSnapshot(fromRect);
   return _ContainerTransformRoute<T>(
     cardSnapshot: cardSnapshot,
+    countsAsArrival: hasSource,
     settings: settings,
     // Keeping the source route visible also prevents its Cupertino transition
     // from reacting to this route's secondary animation. No barrier dims it.
