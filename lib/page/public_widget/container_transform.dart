@@ -182,11 +182,29 @@ class _ContainerTransformSurfaceState
   final GlobalKey _boundaryKey = GlobalKey();
   ui.Image? _snapshot;
 
+  /// 快照前要多等的帧数。
+  ///
+  /// 为什么不是首帧：有些页面要**首帧之后**才量出自己的布局再 setState
+  /// （课表页就是，量完日期栏高度再把网格下移几十像素）。首帧抓到的快照
+  /// 会停在"量之前"的位置，转场落地露出真实页面时就跳一下 —— 也就是用户
+  /// 看到的"弹一下"。等几帧再抓，抓到的就是已经摆好的样子。
+  static const _captureDelayFrames = 3;
+
   @override
   void initState() {
     super.initState();
-    // 等真实页面画完第一帧再抓，不然抓到的可能是空的。
-    WidgetsBinding.instance.addPostFrameCallback((_) => _capture());
+    _captureAfter(_captureDelayFrames);
+  }
+
+  void _captureAfter(int framesLeft) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (framesLeft > 0) {
+        _captureAfter(framesLeft - 1);
+        return;
+      }
+      _capture();
+    });
   }
 
   Future<void> _capture() async {
@@ -215,6 +233,14 @@ class _ContainerTransformSurfaceState
     super.dispose();
   }
 
+  /// 落地时的交叉淡化时长。
+  ///
+  /// 快照终究是"过去某一帧"的画面，和落地时的真实页面可能有细微差别
+  /// （异步内容、首帧后才量的尺寸）。所以收尾不能是"真页面瞬间全亮 + 快照慢慢淡出"
+  /// —— 那样两层会同时画出来，看着是双重影。改成两边同时淡：真页面淡入、
+  /// 快照淡出，观感就是一次柔和的过渡。
+  static const _handoverFade = Duration(milliseconds: 160);
+
   @override
   Widget build(BuildContext context) {
     final snapshot = _snapshot;
@@ -222,17 +248,16 @@ class _ContainerTransformSurfaceState
     return Stack(
       fit: StackFit.expand,
       children: [
-        Opacity(
+        AnimatedOpacity(
           opacity: useSnapshot ? 0 : 1,
+          duration: _handoverFade,
+          curve: Curves.easeOut,
           child: RepaintBoundary(key: _boundaryKey, child: widget.child),
         ),
         if (useSnapshot)
-          // 收尾这段 120ms 的淡出很关键：快照是"第一帧那一刻"的画面，
-          // 而真实页面在这 420ms 里可能刚把异步内容（比如课表壁纸）画出来。
-          // 直接硬切会看到那些内容突然出现，淡出就看不出来了。
           AnimatedOpacity(
             opacity: widget.showSnapshot ? 1 : 0,
-            duration: const Duration(milliseconds: 120),
+            duration: _handoverFade,
             curve: Curves.easeOut,
             child: RawImage(image: snapshot, fit: BoxFit.contain),
           ),
