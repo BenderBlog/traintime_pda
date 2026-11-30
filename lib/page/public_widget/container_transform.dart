@@ -254,12 +254,17 @@ class _ContainerTransformSurfaceState
           curve: Curves.easeOut,
           child: RepaintBoundary(key: _boundaryKey, child: widget.child),
         ),
-        if (useSnapshot)
-          AnimatedOpacity(
-            opacity: widget.showSnapshot ? 1 : 0,
-            duration: _handoverFade,
-            curve: Curves.easeOut,
-            child: RawImage(image: snapshot, fit: BoxFit.contain),
+        // 这一层必须**常驻**（只要还有快照），不能包在 `if (useSnapshot)` 里：
+        // 一旦 showSnapshot 变 false，widget 会被直接从树里删掉，
+        // AnimatedOpacity 根本没有机会淡出，落地就成了硬切。
+        if (snapshot != null)
+          IgnorePointer(
+            child: AnimatedOpacity(
+              opacity: useSnapshot ? 1 : 0,
+              duration: _handoverFade,
+              curve: Curves.easeOut,
+              child: RawImage(image: snapshot, fit: BoxFit.contain),
+            ),
           ),
       ],
     );
@@ -301,6 +306,14 @@ class _ContainerTransformRoute<T> extends PageRouteBuilder<T> {
 
   final ui.Image? cardSnapshot;
   final bool countsAsArrival;
+
+  /// 不让上一页（首页）跟着跑自己的次级动画。
+  ///
+  /// 首页在单栏下是 Cupertino 路由，默认会随新路由做 1/3 屏的左移视差；
+  /// 那个位移和「从卡片位置长大」的几何对不上，模糊背景会横向漂移。
+  /// 首页的下沉由 [_SinkDriver] 单独负责，所以这里直接关掉。
+  @override
+  bool canTransitionFrom(TransitionRoute<dynamic> previousRoute) => false;
 
   @override
   void dispose() {
@@ -377,10 +390,15 @@ PageRouteBuilder<T> containerTransformRoute<T>({
             ),
             builder: (context, page) {
               final raw = animation.value;
+              // 动画结束（落地）后不要再挂着背景模糊/遮罩/卡片层：
+              // 路由是 opaque:false，下面那层的首页仍然在绘制，
+              // 一个常驻的全屏 BackdropFilter 会让它每帧都重做一次模糊 ——
+              // 全被页面盖住，纯浪费（还会让首页的 ticker 一直跑）。
+              final settled = animation.status == AnimationStatus.completed;
+              final isForward = animation.status == AnimationStatus.forward;
               // 不要在收尾处直接交回 child：那样会把 _SinkDriver 一起卸掉
-              // （下沉值归零会打断首页），而且从"快照版"硬切到真页面时，
-              // 异步才画出来的内容（比如课表壁纸）会突然出现。
-              // 现在整条路由保持同一棵树，收尾由 surface 自己做 120ms 淡出。
+              // （下沉值归零会打断首页）。快照只在前进阶段用：
+              // 返回时用实时页面，否则会退回"进入那一刻"的旧画面。
               final t = Curves.fastOutSlowIn.transform(raw);
               final window = rectTween.lerp(t)!;
               // 等比铺满窗口所需的最小缩放（相当于 BoxFit.cover）。
@@ -414,7 +432,7 @@ PageRouteBuilder<T> containerTransformRoute<T>({
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
-                        if (t > 0.001)
+                        if (!settled && t > 0.001)
                           BackdropFilter(
                             filter: ui.ImageFilter.blur(
                               sigmaX: 10 * t,
@@ -422,9 +440,10 @@ PageRouteBuilder<T> containerTransformRoute<T>({
                             ),
                             child: const ColoredBox(color: Color(0x00000000)),
                           ),
-                        ColoredBox(
-                          color: Colors.black.withValues(alpha: 0.32 * t),
-                        ),
+                        if (!settled)
+                          ColoredBox(
+                            color: Colors.black.withValues(alpha: 0.32 * t),
+                          ),
                       ],
                     ),
                   ),
@@ -457,7 +476,7 @@ PageRouteBuilder<T> containerTransformRoute<T>({
                           fit: StackFit.expand,
                           children: [
                             _ContainerTransformSurface(
-                              showSnapshot: raw < 0.999,
+                              showSnapshot: isForward && raw < 0.999,
                               child: ColoredBox(
                                 color: Theme.of(
                                   context,
@@ -465,7 +484,7 @@ PageRouteBuilder<T> containerTransformRoute<T>({
                                 child: page,
                               ),
                             ),
-                            if (cardSnapshot != null && cardAlpha > 0)
+                            if (!settled && cardSnapshot != null && cardAlpha > 0)
                               Positioned.fromRect(
                                 rect: cardRect,
                                 child: IgnorePointer(
