@@ -189,8 +189,11 @@ class _ContainerTransformSurfaceState
   /// 为什么不是首帧：有些页面要**首帧之后**才量出自己的布局再 setState
   /// （课表页就是，量完日期栏高度再把网格下移几十像素）。首帧抓到的快照
   /// 会停在"量之前"的位置，转场落地露出真实页面时就跳一下 —— 也就是用户
-  /// 看到的"弹一下"。等几帧再抓，抓到的就是已经摆好的样子。
-  static const _captureDelayFrames = 3;
+  /// 看到的"弹一下"。
+  ///
+  /// 只多等**一帧**：等够布局落地就行。等太多帧的代价是这几帧里只能画真页面
+  /// （课表这种带壁纸模糊的页面每帧都很贵），开页会卡。
+  static const _captureDelayFrames = 1;
 
   @override
   void initState() {
@@ -214,10 +217,9 @@ class _ContainerTransformSurfaceState
     final boundary = _boundaryKey.currentContext?.findRenderObject();
     if (boundary is! RenderRepaintBoundary) return;
     try {
-      // 上限取 3：现在手机普遍 3x，卡在 2x 会让动画期间整页文字发虚，
-      // 落地切回真页面时又突然变清晰（一次可见的"先糊后清"）。
-      // 3x 的整屏位图约 13 MB，只活到淡出结束就释放，可以接受。
-      final ratio = MediaQuery.devicePixelRatioOf(context).clamp(1.0, 3.0);
+      // 回到 2x：3x 的整屏位图 ~13MB，抓图本身就会顶掉一帧（课表这种大页面
+      // 开页直接卡一下）。2x 文字略软，但只有 420ms，比卡顿可接受。
+      final ratio = MediaQuery.devicePixelRatioOf(context).clamp(1.0, 2.0);
       final image = await boundary.toImage(pixelRatio: ratio);
       if (!mounted) {
         image.dispose();
@@ -253,10 +255,11 @@ class _ContainerTransformSurfaceState
     return Stack(
       fit: StackFit.expand,
       children: [
-        AnimatedOpacity(
+        // 真页面在落地那一刻**直接全亮**，不做淡入：
+        // 它一旦半透明，后面的首页就会透出来，观感是"闪一下背景"。
+        // 内容上的细微差别交给上面那层快照淡出来平滑。
+        Opacity(
           opacity: useSnapshot ? 0 : 1,
-          duration: _handoverFade,
-          curve: Curves.easeOut,
           child: RepaintBoundary(key: _boundaryKey, child: widget.child),
         ),
         // 这一层必须**常驻**（只要还有快照），不能包在 `if (useSnapshot)` 里：
