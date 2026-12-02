@@ -15,6 +15,7 @@ import 'package:watermeter/page/entertainment/entertainment_page.dart';
 import 'package:watermeter/page/public_widget/split_page_placeholder.dart';
 import 'package:watermeter/page/toolbox/toolbox_page.dart';
 import 'package:watermeter/repository/logger.dart';
+import 'package:watermeter/page/public_widget/container_transform.dart';
 import 'package:watermeter/page/public_widget/toast.dart';
 import 'package:restart_app/restart_app.dart';
 import 'package:watermeter/repository/network_client.dart';
@@ -52,10 +53,17 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BasedSplitView(
+    final splitView = BasedSplitView(
       navigatorKey: splitViewKey,
-      leftWidget: HomePageMaster(key: leftKey),
+      leftWidget: ContainerTransformSink(
+        key: containerTransformSinkKey,
+        child: RepaintBoundary(child: HomePageMaster(key: leftKey)),
+      ),
       rightPlaceholder: const SplitPagePlaceholder(),
+    );
+    return ContainerTransformLayout(
+      breakpoint: splitView.breakPoint,
+      child: splitView,
     );
   }
 }
