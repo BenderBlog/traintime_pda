@@ -4,6 +4,7 @@
 
 // The registrar for NotificationServices used for initiation or event handle
 
+import 'package:watermeter/repository/notification/homework_reminder_service.dart';
 import 'package:watermeter/repository/logger.dart';
 import 'package:watermeter/repository/notification/course_reminder_service.dart';
 import 'package:watermeter/repository/notification/notification_service.dart';
@@ -57,6 +58,7 @@ class NotificationServiceRegistrar {
   /// If you add a new Service in XDYou, plz register it here.
   void _registerDefaultServices() {
     register(CourseReminderService());
+    register(HomeworkReminderService.instance);
     log.info(
       "[NotificationRegistrar][_registerDefaultServices] Register default NotificationServices successfully",
     );

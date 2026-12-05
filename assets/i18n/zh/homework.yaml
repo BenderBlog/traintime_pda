@@ -1,0 +1,8 @@
+title: 作业
+summary: 作业概览
+open_platform: 在西电智课中打开
+notify: 作业通知
+notify_empty: 无紧急作业时也提醒
+notify_empty_description: 开启后，每日提醒“今天没有紧急作业”
+deadline_reminder: 重要作业截止前一天提醒
+daily_time: 每日提醒时间

@@ -56,6 +56,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$experimentController$zh experimentController = Translations$experimentController$zh.internal(_root);
 	late final Translations$guessBook$zh guessBook = Translations$guessBook$zh.internal(_root);
 	late final Translations$homepage$zh homepage = Translations$homepage$zh.internal(_root);
+	late final Translations$homework$zh homework = Translations$homework$zh.internal(_root);
 	late final Translations$library$zh library = Translations$library$zh.internal(_root);
 	late final Translations$libraryCard$zh libraryCard = Translations$libraryCard$zh.internal(_root);
 	late final Translations$login$zh login = Translations$login$zh.internal(_root);
@@ -1162,6 +1163,39 @@ class Translations$homepage$zh {
 	late final Translations$homepage$schoolNet$zh schoolNet = Translations$homepage$schoolNet$zh.internal(_root);
 	late final Translations$homepage$clubPromotion$zh clubPromotion = Translations$homepage$clubPromotion$zh.internal(_root);
 	late final Translations$homepage$airconCard$zh airconCard = Translations$homepage$airconCard$zh.internal(_root);
+}
+
+// Path: homework
+class Translations$homework$zh {
+	Translations$homework$zh.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// zh: '作业'
+	String get title => '作业';
+
+	/// zh: '作业概览'
+	String get summary => '作业概览';
+
+	/// zh: '在西电智课中打开'
+	String get openPlatform => '在西电智课中打开';
+
+	/// zh: '作业通知'
+	String get notify => '作业通知';
+
+	/// zh: '无紧急作业时也提醒'
+	String get notifyEmpty => '无紧急作业时也提醒';
+
+	/// zh: '开启后，每日提醒“今天没有紧急作业”'
+	String get notifyEmptyDescription => '开启后，每日提醒“今天没有紧急作业”';
+
+	/// zh: '重要作业截止前一天提醒'
+	String get deadlineReminder => '重要作业截止前一天提醒';
+
+	/// zh: '每日提醒时间'
+	String get dailyTime => '每日提醒时间';
 }
 
 // Path: library
@@ -5772,6 +5806,14 @@ extension on Translations {
 			'homepage.airconCard.fetching' => '正在获取空调状态',
 			'homepage.airconCard.error' => '空调状态获取失败',
 			'homepage.airconCard.openRemote' => '点击进入空调遥控',
+			'homework.title' => '作业',
+			'homework.summary' => '作业概览',
+			'homework.openPlatform' => '在西电智课中打开',
+			'homework.notify' => '作业通知',
+			'homework.notifyEmpty' => '无紧急作业时也提醒',
+			'homework.notifyEmptyDescription' => '开启后，每日提醒“今天没有紧急作业”',
+			'homework.deadlineReminder' => '重要作业截止前一天提醒',
+			'homework.dailyTime' => '每日提醒时间',
 			'library.title' => '图书馆信息',
 			'library.borrowStateTitle' => '借书状态',
 			'library.searchBookTitle' => '查询藏书',
@@ -6212,6 +6254,8 @@ extension on Translations {
 			'setting.changeColorDialog.kDefault' => '默认颜色',
 			'setting.changeColorDialog.blue' => '聪明蓝',
 			'setting.changeColorDialog.deepPurple' => '基佬紫',
+			_ => null,
+		} ?? switch (path) {
 			'setting.changeColorDialog.green' => '春风绿',
 			'setting.changeColorDialog.orange' => '明日香橙',
 			'setting.changeColorDialog.pink' => '樱花粉',
@@ -6220,8 +6264,6 @@ extension on Translations {
 			'setting.changeBrightnessDialog.dayMode' => '浅色',
 			'setting.changeBrightnessDialog.nightMode' => '深色',
 			'setting.changeSwiftDialog.title' => '课程偏移设置',
-			_ => null,
-		} ?? switch (path) {
 			'setting.changeSwiftDialog.inputHint' => '请在此输入数字',
 			'setting.changeSwiftDialog.invalidNumber' => '请输入有效的整数',
 			'setting.changeElectricityTitle' => '修改电费帐号',

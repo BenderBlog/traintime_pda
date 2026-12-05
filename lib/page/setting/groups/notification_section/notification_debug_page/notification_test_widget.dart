@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:watermeter/page/public_widget/toast.dart';
 import 'package:watermeter/repository/notification/notification_service.dart';
+import 'package:watermeter/repository/notification/homework_reminder_service.dart';
 
 /// 通知测试组件 - 用于调试通知功能
 class NotificationTestWidget extends StatefulWidget {
@@ -44,7 +45,17 @@ class _NotificationTestWidgetState extends State<NotificationTestWidget> {
   void initState() {
     super.initState();
     _courseReminder = widget.notificationService;
+    _setHomeworkDefaults();
     _loadNotifications();
+  }
+
+  void _setHomeworkDefaults() {
+    if (_courseReminder is HomeworkReminderService) {
+      _idController.text = '${HomeworkReminderService.lastId - 1}';
+      _titleController.text = '作业提醒测试';
+      _bodyController.text = '虚拟课程—虚拟作业，仅用于测试本地通知';
+      _payloadController.text = 'homework_reminder';
+    }
   }
 
   @override
@@ -120,7 +131,8 @@ class _NotificationTestWidgetState extends State<NotificationTestWidget> {
     setState(() => _isLoading = true);
     try {
       final now = DateTime.now();
-      final testId = 99990;
+      final homework = _courseReminder is HomeworkReminderService;
+      final testId = homework ? HomeworkReminderService.lastId - 1 : 99990;
 
       final payload = {
         'type': 'course_reminder',
@@ -133,7 +145,7 @@ class _NotificationTestWidgetState extends State<NotificationTestWidget> {
         title: '测试通知 ',
         body: '测试\n${now.hour}:${now.minute}:${now.second}',
         scheduledTime: now.add(const Duration(seconds: 2)),
-        payload: jsonEncode(payload),
+        payload: homework ? 'homework_reminder' : jsonEncode(payload),
       );
 
       if (mounted) {
@@ -184,7 +196,10 @@ class _NotificationTestWidgetState extends State<NotificationTestWidget> {
       String? payload;
       if (payloadText.isNotEmpty) {
         try {
-          jsonDecode(payloadText);
+          if (!(_courseReminder is HomeworkReminderService &&
+              payloadText == 'homework_reminder')) {
+            jsonDecode(payloadText);
+          }
           payload = payloadText;
         } catch (e) {
           if (mounted) {
@@ -216,6 +231,7 @@ class _NotificationTestWidgetState extends State<NotificationTestWidget> {
         _delayController.text = '5';
         _payloadController.text =
             '{"type": "course_reminder","className": "test","weekIndex": 9}';
+        _setHomeworkDefaults();
       }
 
       _allNotifications = await _courseReminder.getPendingNotifications();
@@ -402,11 +418,13 @@ class _NotificationTestWidgetState extends State<NotificationTestWidget> {
                   ),
                 ),
               ),
-              const Padding(
-                padding: EdgeInsets.only(top: 4),
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
                 child: Text(
-                  '发送测试通知（2秒后触发，ID: 99990），payLoad={"type": "course_reminder","className": "test","weekIndex": 9,}',
-                  style: TextStyle(fontSize: 11, color: Colors.grey),
+                  _courseReminder is HomeworkReminderService
+                      ? '2秒后触发虚拟作业通知，点击通知打开作业页'
+                      : '发送测试通知（2秒后触发，ID: 99990），payLoad={"type": "course_reminder","className": "test","weekIndex": 9,}',
+                  style: const TextStyle(fontSize: 11, color: Colors.grey),
                 ),
               ),
 
