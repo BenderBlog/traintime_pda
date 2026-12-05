@@ -1,6 +1,7 @@
 // Copyright 2025 BenderBlog Rodriguez and contributors.
 // Copyright 2025 Traintime PDA authors.
 // SPDX-License-Identifier: MPL-2.0
+import 'package:watermeter/generated/translations.g.dart';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -29,10 +30,10 @@ class HomeworkReminderService extends NotificationService {
   bool get isIOS => Platform.isIOS;
   HomeworkReminderService._()
     : super(
-        androidNotificationDetails: const AndroidNotificationDetails(
+        androidNotificationDetails: AndroidNotificationDetails(
           'homework_reminder',
-          '作业提醒',
-          channelDescription: '新作业与截止时间提醒',
+          t.homework.reminderTitle,
+          channelDescription: t.homework.channelDescription,
         ),
         darwinNotificationDetails: const DarwinNotificationDetails(),
       );
@@ -53,7 +54,7 @@ class HomeworkReminderService extends NotificationService {
         payload: payload,
       );
     }
-    if (!isInitialized) throw StateError('作业通知尚未初始化');
+    if (!isInitialized) throw StateError(t.homework.notInitialized);
     final exact = await checkExactAlarmPermission();
     await scheduleWithinCapacity(
       id,
@@ -91,7 +92,7 @@ class HomeworkReminderService extends NotificationService {
   Future<void> cancelHomeworkNotifications() => _lock.synchronized(_cancel);
   @override
   Future<List<PendingNotificationRequest>> getPendingNotifications() async {
-    if (!isInitialized) throw StateError('作业通知尚未初始化');
+    if (!isInitialized) throw StateError(t.homework.notInitialized);
     // Cancellation and quota checks must not interpret a failed query as empty.
     return flutterLocalNotificationsPlugin.pendingNotificationRequests();
   }
@@ -116,7 +117,9 @@ class HomeworkReminderService extends NotificationService {
     await _cancel();
     if (!controller.isActive) return;
     if (!controller.settings.enabled || controller.syncedAt == null) return;
-    if (!await checkNotificationPermission()) throw StateError('未授予通知权限');
+    if (!await checkNotificationPermission()) {
+      throw StateError(t.homework.permissionDenied);
+    }
     if (!controller.isActive) return;
     final plans = planHomeworkReminders(
       controller.items,
@@ -131,10 +134,10 @@ class HomeworkReminderService extends NotificationService {
         : (400 - (await getPendingNotifications()).length).clamp(0, 400);
     final notices = <String>[];
     if (plans.length > capacity) {
-      notices.add('系统通知容量不足，已优先安排近期 $capacity 条提醒；请定期打开作业页续排。');
+      notices.add(t.homework.capacityNotice(count: capacity));
     }
     if (isAndroid && !await checkExactAlarmPermission()) {
-      notices.add('未授予精确闹钟权限，作业提醒可能延迟送达。');
+      notices.add(t.homework.inexactNotice);
     }
     controller.reminderNotice = notices.isEmpty ? null : notices.join('\n');
     for (final plan in plans.take(capacity)) {
@@ -144,7 +147,7 @@ class HomeworkReminderService extends NotificationService {
       }
       await scheduleNotification(
         id: id++,
-        title: '作业提醒',
+        title: t.homework.reminderTitle,
         body: plan.body,
         scheduledTime: plan.time,
         payload: 'homework_reminder',
@@ -161,9 +164,12 @@ class HomeworkReminderService extends NotificationService {
       }
       await sendImmediateNotification(
         id: firstId + 9000 + (id++ % 1000),
-        title: '新作业',
-        body:
-            '${item.courseName}—${item.title}，截止 ${item.deadline?.toLocal().toString() ?? '未知'}',
+        title: t.homework.newAssignment,
+        body: t.homework.newAssignmentBody(
+          course: item.courseName,
+          title: item.title,
+          deadline: item.deadline?.toLocal().toString() ?? t.homework.unknown,
+        ),
         payload: 'homework_reminder',
       );
     }

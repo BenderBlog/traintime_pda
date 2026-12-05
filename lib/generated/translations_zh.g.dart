@@ -1176,6 +1176,15 @@ class Translations$homework$zh {
 	/// zh: '作业'
 	String get title => '作业';
 
+	/// zh: '作业提醒测试'
+	String get debugTitle => '作业提醒测试';
+
+	/// zh: '虚拟课程—虚拟作业，仅用于测试本地通知'
+	String get debugBody => '虚拟课程—虚拟作业，仅用于测试本地通知';
+
+	/// zh: '2秒后触发虚拟作业通知，点击通知打开作业页'
+	String get debugHint => '2秒后触发虚拟作业通知，点击通知打开作业页';
+
 	/// zh: '作业概览'
 	String get summary => '作业概览';
 
@@ -1196,6 +1205,255 @@ class Translations$homework$zh {
 
 	/// zh: '每日提醒时间'
 	String get dailyTime => '每日提醒时间';
+
+	/// zh: '本地数据已保存，但通知更新失败，请检查通知权限'
+	String get notificationError => '本地数据已保存，但通知更新失败，请检查通知权限';
+
+	/// zh: '同步间隔过短，请一分钟后重试'
+	String get syncCooldown => '同步间隔过短，请一分钟后重试';
+
+	/// zh: '作业同步尚未接通，可在西电智课查看'
+	String get syncUnavailable => '作业同步尚未接通，可在西电智课查看';
+
+	/// zh: '无法保存智课学期'
+	String get semesterSaveError => '无法保存智课学期';
+
+	/// zh: '同步失败，请稍后重试'
+	String get syncFailed => '同步失败，请稍后重试';
+
+	/// zh: '同步失败，显示上次缓存'
+	String get syncCached => '同步失败，显示上次缓存';
+
+	/// zh: '无法读取本地作业数据'
+	String get cacheReadError => '无法读取本地作业数据';
+
+	/// zh: '作业 · 尚未同步'
+	String get notSynced => '作业 · 尚未同步';
+
+	/// zh: '点击查看作业'
+	String get tapToView => '点击查看作业';
+
+	/// zh: '暂无紧急作业'
+	String get noUrgent => '暂无紧急作业';
+
+	/// zh: '无法打开西电智课，请稍后重试'
+	String get openError => '无法打开西电智课，请稍后重试';
+
+	/// zh: '作业信息'
+	String get detailTitle => '作业信息';
+
+	/// zh: '课程'
+	String get course => '课程';
+
+	/// zh: '平台状态'
+	String get platformStatus => '平台状态';
+
+	/// zh: '未交'
+	String get pending => '未交';
+
+	/// zh: '待批阅'
+	String get submitted => '待批阅';
+
+	/// zh: '已完成'
+	String get completed => '已完成';
+
+	/// zh: '未知'
+	String get unknown => '未知';
+
+	/// zh: '布置时间'
+	String get assignedAt => '布置时间';
+
+	/// zh: '截止时间'
+	String get deadline => '截止时间';
+
+	/// zh: '得分'
+	String get score => '得分';
+
+	/// zh: '本地已处理'
+	String get localHandled => '本地已处理';
+
+	/// zh: '仅影响本机列表和提醒，不改变平台提交状态'
+	String get localHandledDescription => '仅影响本机列表和提醒，不改变平台提交状态';
+
+	/// zh: '保存失败，请重试'
+	String get saveError => '保存失败，请重试';
+
+	/// zh: '重要且紧急'
+	String get important => '重要且紧急';
+
+	/// zh: '紧急'
+	String get urgent => '紧急';
+
+	/// zh: '其余未交'
+	String get otherPending => '其余未交';
+
+	/// zh: '已逾期'
+	String get overdue => '已逾期';
+
+	/// zh: '已处理'
+	String get handled => '已处理';
+
+	/// zh: '状态未知'
+	String get unknownStatus => '状态未知';
+
+	/// zh: '搜索作业标题'
+	String get search => '搜索作业标题';
+
+	/// zh: '全部课程'
+	String get allCourses => '全部课程';
+
+	/// zh: '全部（不含逾期）'
+	String get allExceptOverdue => '全部（不含逾期）';
+
+	/// zh: '没有符合条件的作业'
+	String get noMatches => '没有符合条件的作业';
+
+	/// zh: '必做作业提前几天列为重要且紧急'
+	String get importantDaysTitle => '必做作业提前几天列为重要且紧急';
+
+	/// zh: '提前几天算紧急'
+	String get urgentDaysTitle => '提前几天算紧急';
+
+	/// zh: '截止当天'
+	String get dueToday => '截止当天';
+
+	/// zh: '尚无同步数据，下拉或点击同步读取当前学期作业。'
+	String get noSyncData => '尚无同步数据，下拉或点击同步读取当前学期作业。';
+
+	/// zh: '正在同步…'
+	String get syncing => '正在同步…';
+
+	/// zh: '同步作业'
+	String get sync => '同步作业';
+
+	/// zh: '作业提醒设置更新失败，请检查通知权限'
+	String get settingsError => '作业提醒设置更新失败，请检查通知权限';
+
+	/// zh: '登录账号已变化或当前处于离线模式'
+	String get scopeChanged => '登录账号已变化或当前处于离线模式';
+
+	/// zh: '作业跳转地址缺失'
+	String get redirectMissing => '作业跳转地址缺失';
+
+	/// zh: '作业页面跳转次数过多'
+	String get redirectLimit => '作业页面跳转次数过多';
+
+	/// zh: '作业同步失败'
+	String get syncError => '作业同步失败';
+
+	/// zh: '作业接口不是已验证的只读地址'
+	String get invalidRoute => '作业接口不是已验证的只读地址';
+
+	/// zh: '无法确认智课当前学期'
+	String get semesterUnknown => '无法确认智课当前学期';
+
+	/// zh: '未读取到当前学期课程'
+	String get coursesMissing => '未读取到当前学期课程';
+
+	/// zh: '课程入口缺失'
+	String get courseLinkMissing => '课程入口缺失';
+
+	/// zh: '课程标识或名称缺失'
+	String get courseIdentityMissing => '课程标识或名称缺失';
+
+	/// zh: '课程读取参数缺失，请重新同步'
+	String get courseParametersMissing => '课程读取参数缺失，请重新同步';
+
+	/// zh: '课程页面与请求不一致'
+	String get courseMismatch => '课程页面与请求不一致';
+
+	/// zh: '课程作业入口缺失'
+	String get assignmentLinkMissing => '课程作业入口缺失';
+
+	/// zh: '两版作业列表不一致，请稍后重试'
+	String get listsMismatch => '两版作业列表不一致，请稍后重试';
+
+	/// zh: '无法识别完整时间列表'
+	String get datesUnrecognized => '无法识别完整时间列表';
+
+	/// zh: '完整时间列表标识缺失或重复'
+	String get dateIdInvalid => '完整时间列表标识缺失或重复';
+
+	/// zh: '作业时间格式无效'
+	String get dateInvalid => '作业时间格式无效';
+
+	/// zh: '无法识别作业列表'
+	String get listUnrecognized => '无法识别作业列表';
+
+	/// zh: '作业标识、标题或状态缺失'
+	String get itemIncomplete => '作业标识、标题或状态缺失';
+
+	/// zh: '无法保存本地作业缓存'
+	String get cacheSaveError => '无法保存本地作业缓存';
+
+	/// zh: '无法保存本地处理标记'
+	String get handledSaveError => '无法保存本地处理标记';
+
+	/// zh: '作业紧急天数无效'
+	String get invalidDays => '作业紧急天数无效';
+
+	/// zh: '无法保存作业提醒设置'
+	String get settingsSaveError => '无法保存作业提醒设置';
+
+	/// zh: '今天没有紧急作业'
+	String get emptyDaily => '今天没有紧急作业';
+
+	/// zh: '作业提醒'
+	String get reminderTitle => '作业提醒';
+
+	/// zh: '新作业与截止时间提醒'
+	String get channelDescription => '新作业与截止时间提醒';
+
+	/// zh: '作业通知尚未初始化'
+	String get notInitialized => '作业通知尚未初始化';
+
+	/// zh: '未授予通知权限'
+	String get permissionDenied => '未授予通知权限';
+
+	/// zh: '未授予精确闹钟权限，作业提醒可能延迟送达。'
+	String get inexactNotice => '未授予精确闹钟权限，作业提醒可能延迟送达。';
+
+	/// zh: '新作业'
+	String get newAssignment => '新作业';
+
+	/// zh: '未交 {pending} 项 · 重要且紧急 {important} 项'
+	String cardCounts({required Object pending, required Object important}) => '未交 ${pending} 项 · 重要且紧急 ${important} 项';
+
+	/// zh: '{title} · {deadline} · 剩余 {days} 天'
+	String cardDeadline({required Object title, required Object deadline, required Object days}) => '${title} · ${deadline} · 剩余 ${days} 天';
+
+	/// zh: '{days} 天'
+	String daysLabel({required Object days}) => '${days} 天';
+
+	/// zh: '{days} 天 · 按日历日期计算，0 天表示截止当天'
+	String urgentDaysDescription({required Object days}) => '${days} 天 · 按日历日期计算，0 天表示截止当天';
+
+	/// zh: '{days} 天 · 不超过紧急天数，缩短紧急天数时同步缩短'
+	String importantDaysDescription({required Object days}) => '${days} 天 · 不超过紧急天数，缩短紧急天数时同步缩短';
+
+	/// zh: '本地缓存 · 上次同步：{time}'
+	String lastSynced({required Object time}) => '本地缓存 · 上次同步：${time}';
+
+	/// zh: '重要且紧急 {important} 项，紧急 {urgent} 项'
+	String dailyCounts({required Object important, required Object urgent}) => '重要且紧急 ${important} 项，紧急 ${urgent} 项';
+
+	/// zh: '作业明天截止：{course}—{title}'
+	String dueTomorrow({required Object course, required Object title}) => '作业明天截止：${course}—${title}';
+
+	/// zh: '系统通知容量不足，已优先安排近期 {count} 条提醒；请定期打开作业页续排。'
+	String capacityNotice({required Object count}) => '系统通知容量不足，已优先安排近期 ${count} 条提醒；请定期打开作业页续排。';
+
+	/// zh: '{course}—{title}，截止 {deadline}'
+	String newAssignmentBody({required Object course, required Object title, required Object deadline}) => '${course}—${title}，截止 ${deadline}';
+
+	/// zh: '{course} 布置：{assigned} 截止：{deadline}'
+	String listDates({required Object course, required Object assigned, required Object deadline}) => '${course}\n布置：${assigned}\n截止：${deadline}';
+
+	/// zh: '得分：{score}'
+	String scoreLine({required Object score}) => '得分：${score}';
+
+	/// zh: '{label} · {count}'
+	String groupCount({required Object label, required Object count}) => '${label} · ${count}';
 }
 
 // Path: library
@@ -5807,6 +6065,9 @@ extension on Translations {
 			'homepage.airconCard.error' => '空调状态获取失败',
 			'homepage.airconCard.openRemote' => '点击进入空调遥控',
 			'homework.title' => '作业',
+			'homework.debugTitle' => '作业提醒测试',
+			'homework.debugBody' => '虚拟课程—虚拟作业，仅用于测试本地通知',
+			'homework.debugHint' => '2秒后触发虚拟作业通知，点击通知打开作业页',
 			'homework.summary' => '作业概览',
 			'homework.openPlatform' => '在西电智课中打开',
 			'homework.notify' => '作业通知',
@@ -5814,6 +6075,89 @@ extension on Translations {
 			'homework.notifyEmptyDescription' => '开启后，每日提醒“今天没有紧急作业”',
 			'homework.deadlineReminder' => '重要作业截止前一天提醒',
 			'homework.dailyTime' => '每日提醒时间',
+			'homework.notificationError' => '本地数据已保存，但通知更新失败，请检查通知权限',
+			'homework.syncCooldown' => '同步间隔过短，请一分钟后重试',
+			'homework.syncUnavailable' => '作业同步尚未接通，可在西电智课查看',
+			'homework.semesterSaveError' => '无法保存智课学期',
+			'homework.syncFailed' => '同步失败，请稍后重试',
+			'homework.syncCached' => '同步失败，显示上次缓存',
+			'homework.cacheReadError' => '无法读取本地作业数据',
+			'homework.notSynced' => '作业 · 尚未同步',
+			'homework.tapToView' => '点击查看作业',
+			'homework.noUrgent' => '暂无紧急作业',
+			'homework.openError' => '无法打开西电智课，请稍后重试',
+			'homework.detailTitle' => '作业信息',
+			'homework.course' => '课程',
+			'homework.platformStatus' => '平台状态',
+			'homework.pending' => '未交',
+			'homework.submitted' => '待批阅',
+			'homework.completed' => '已完成',
+			'homework.unknown' => '未知',
+			'homework.assignedAt' => '布置时间',
+			'homework.deadline' => '截止时间',
+			'homework.score' => '得分',
+			'homework.localHandled' => '本地已处理',
+			'homework.localHandledDescription' => '仅影响本机列表和提醒，不改变平台提交状态',
+			'homework.saveError' => '保存失败，请重试',
+			'homework.important' => '重要且紧急',
+			'homework.urgent' => '紧急',
+			'homework.otherPending' => '其余未交',
+			'homework.overdue' => '已逾期',
+			'homework.handled' => '已处理',
+			'homework.unknownStatus' => '状态未知',
+			'homework.search' => '搜索作业标题',
+			'homework.allCourses' => '全部课程',
+			'homework.allExceptOverdue' => '全部（不含逾期）',
+			'homework.noMatches' => '没有符合条件的作业',
+			'homework.importantDaysTitle' => '必做作业提前几天列为重要且紧急',
+			'homework.urgentDaysTitle' => '提前几天算紧急',
+			'homework.dueToday' => '截止当天',
+			'homework.noSyncData' => '尚无同步数据，下拉或点击同步读取当前学期作业。',
+			'homework.syncing' => '正在同步…',
+			'homework.sync' => '同步作业',
+			'homework.settingsError' => '作业提醒设置更新失败，请检查通知权限',
+			'homework.scopeChanged' => '登录账号已变化或当前处于离线模式',
+			'homework.redirectMissing' => '作业跳转地址缺失',
+			'homework.redirectLimit' => '作业页面跳转次数过多',
+			'homework.syncError' => '作业同步失败',
+			'homework.invalidRoute' => '作业接口不是已验证的只读地址',
+			'homework.semesterUnknown' => '无法确认智课当前学期',
+			'homework.coursesMissing' => '未读取到当前学期课程',
+			'homework.courseLinkMissing' => '课程入口缺失',
+			'homework.courseIdentityMissing' => '课程标识或名称缺失',
+			'homework.courseParametersMissing' => '课程读取参数缺失，请重新同步',
+			'homework.courseMismatch' => '课程页面与请求不一致',
+			'homework.assignmentLinkMissing' => '课程作业入口缺失',
+			'homework.listsMismatch' => '两版作业列表不一致，请稍后重试',
+			'homework.datesUnrecognized' => '无法识别完整时间列表',
+			'homework.dateIdInvalid' => '完整时间列表标识缺失或重复',
+			'homework.dateInvalid' => '作业时间格式无效',
+			'homework.listUnrecognized' => '无法识别作业列表',
+			'homework.itemIncomplete' => '作业标识、标题或状态缺失',
+			'homework.cacheSaveError' => '无法保存本地作业缓存',
+			'homework.handledSaveError' => '无法保存本地处理标记',
+			'homework.invalidDays' => '作业紧急天数无效',
+			'homework.settingsSaveError' => '无法保存作业提醒设置',
+			'homework.emptyDaily' => '今天没有紧急作业',
+			'homework.reminderTitle' => '作业提醒',
+			'homework.channelDescription' => '新作业与截止时间提醒',
+			'homework.notInitialized' => '作业通知尚未初始化',
+			'homework.permissionDenied' => '未授予通知权限',
+			'homework.inexactNotice' => '未授予精确闹钟权限，作业提醒可能延迟送达。',
+			'homework.newAssignment' => '新作业',
+			'homework.cardCounts' => ({required Object pending, required Object important}) => '未交 ${pending} 项 · 重要且紧急 ${important} 项',
+			'homework.cardDeadline' => ({required Object title, required Object deadline, required Object days}) => '${title} · ${deadline} · 剩余 ${days} 天',
+			'homework.daysLabel' => ({required Object days}) => '${days} 天',
+			'homework.urgentDaysDescription' => ({required Object days}) => '${days} 天 · 按日历日期计算，0 天表示截止当天',
+			'homework.importantDaysDescription' => ({required Object days}) => '${days} 天 · 不超过紧急天数，缩短紧急天数时同步缩短',
+			'homework.lastSynced' => ({required Object time}) => '本地缓存 · 上次同步：${time}',
+			'homework.dailyCounts' => ({required Object important, required Object urgent}) => '重要且紧急 ${important} 项，紧急 ${urgent} 项',
+			'homework.dueTomorrow' => ({required Object course, required Object title}) => '作业明天截止：${course}—${title}',
+			'homework.capacityNotice' => ({required Object count}) => '系统通知容量不足，已优先安排近期 ${count} 条提醒；请定期打开作业页续排。',
+			'homework.newAssignmentBody' => ({required Object course, required Object title, required Object deadline}) => '${course}—${title}，截止 ${deadline}',
+			'homework.listDates' => ({required Object course, required Object assigned, required Object deadline}) => '${course}\n布置：${assigned}\n截止：${deadline}',
+			'homework.scoreLine' => ({required Object score}) => '得分：${score}',
+			'homework.groupCount' => ({required Object label, required Object count}) => '${label} · ${count}',
 			'library.title' => '图书馆信息',
 			'library.borrowStateTitle' => '借书状态',
 			'library.searchBookTitle' => '查询藏书',
@@ -6168,6 +6512,8 @@ extension on Translations {
 			'setting.airconImeiCleared' => '空调 IMEI 已清除',
 			'setting.airconImeiInvalid' => '没有识别到有效的 15 位 IMEI',
 			'setting.airconImeiClear' => '清除',
+			_ => null,
+		} ?? switch (path) {
 			'setting.scanAirconQr' => '扫描空调二维码',
 			'setting.pickAirconQrImage' => '从相册选择二维码图片',
 			'setting.airconCameraUnavailable' => '当前平台不支持相机扫码，请选择二维码图片或手动输入 IMEI',
@@ -6254,8 +6600,6 @@ extension on Translations {
 			'setting.changeColorDialog.kDefault' => '默认颜色',
 			'setting.changeColorDialog.blue' => '聪明蓝',
 			'setting.changeColorDialog.deepPurple' => '基佬紫',
-			_ => null,
-		} ?? switch (path) {
 			'setting.changeColorDialog.green' => '春风绿',
 			'setting.changeColorDialog.orange' => '明日香橙',
 			'setting.changeColorDialog.pink' => '樱花粉',

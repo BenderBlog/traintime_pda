@@ -1,19 +1,20 @@
 // Copyright 2025 BenderBlog Rodriguez and contributors.
 // Copyright 2025 Traintime PDA authors.
 // SPDX-License-Identifier: MPL-2.0
+import 'package:watermeter/generated/translations.g.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:watermeter/model/xidian_ids/homework.dart';
 
-const homeworkSectionLabels = {
-  HomeworkSection.important: '重要且紧急',
-  HomeworkSection.urgent: '紧急',
-  HomeworkSection.pending: '其余未交',
-  HomeworkSection.submitted: '待批阅',
-  HomeworkSection.completed: '已完成',
-  HomeworkSection.overdue: '已逾期',
-  HomeworkSection.handled: '已处理',
-  HomeworkSection.unknown: '状态未知',
+Map<HomeworkSection, String> homeworkSectionLabels(BuildContext context) => {
+  HomeworkSection.important: context.t.homework.important,
+  HomeworkSection.urgent: context.t.homework.urgent,
+  HomeworkSection.pending: context.t.homework.otherPending,
+  HomeworkSection.submitted: context.t.homework.submitted,
+  HomeworkSection.completed: context.t.homework.completed,
+  HomeworkSection.overdue: context.t.homework.overdue,
+  HomeworkSection.handled: context.t.homework.handled,
+  HomeworkSection.unknown: context.t.homework.unknownStatus,
 };
 
 class HomeworkList extends StatefulWidget {
@@ -74,8 +75,8 @@ class _HomeworkListState extends State<HomeworkList> {
       padding: const EdgeInsets.all(16),
       children: [
         TextField(
-          decoration: const InputDecoration(
-            labelText: '搜索作业标题',
+          decoration: InputDecoration(
+            labelText: context.t.homework.search,
             prefixIcon: Icon(Icons.search),
           ),
           onChanged: (value) => setState(() => _query = value.trim()),
@@ -88,9 +89,12 @@ class _HomeworkListState extends State<HomeworkList> {
             DropdownButton<String>(
               key: const Key('homework-course'),
               value: selectedCourse,
-              hint: const Text('全部课程'),
+              hint: Text(context.t.homework.allCourses),
               items: [
-                const DropdownMenuItem(value: null, child: Text('全部课程')),
+                DropdownMenuItem(
+                  value: null,
+                  child: Text(context.t.homework.allCourses),
+                ),
                 for (final course in courses.entries)
                   DropdownMenuItem(
                     value: course.key,
@@ -103,8 +107,11 @@ class _HomeworkListState extends State<HomeworkList> {
               key: const Key('homework-status'),
               value: _status,
               items: [
-                const DropdownMenuItem(value: 'all', child: Text('全部（不含逾期）')),
-                for (final section in homeworkSectionLabels.entries)
+                DropdownMenuItem(
+                  value: 'all',
+                  child: Text(context.t.homework.allExceptOverdue),
+                ),
+                for (final section in homeworkSectionLabels(context).entries)
                   DropdownMenuItem(
                     value: section.key.name,
                     child: Text(section.value),
@@ -115,13 +122,19 @@ class _HomeworkListState extends State<HomeworkList> {
           ],
         ),
         if (groups.isEmpty)
-          const Padding(padding: EdgeInsets.all(24), child: Text('没有符合条件的作业')),
+          Padding(
+            padding: EdgeInsets.all(24),
+            child: Text(context.t.homework.noMatches),
+          ),
         for (final section in HomeworkSection.values)
           if (groups.containsKey(section)) ...[
             Padding(
               padding: const EdgeInsets.only(top: 20, bottom: 8),
               child: Text(
-                '${homeworkSectionLabels[section]} · ${groups[section]!.length}',
+                context.t.homework.groupCount(
+                  label: homeworkSectionLabels(context)[section]!,
+                  count: groups[section]!.length,
+                ),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
@@ -130,9 +143,22 @@ class _HomeworkListState extends State<HomeworkList> {
                 child: ListTile(
                   title: Text(item.title),
                   subtitle: Text(
-                    '${item.courseName}\n布置：${item.assignedAt == null ? '未知' : DateFormat('yyyy-MM-dd HH:mm').format(item.assignedAt!.toLocal())}'
-                    '\n截止：${item.deadline == null ? '未知' : DateFormat('yyyy-MM-dd HH:mm').format(item.deadline!.toLocal())}'
-                    '${item.score == null ? '' : '\n得分：${item.score}'}',
+                    context.t.homework.listDates(
+                          course: item.courseName,
+                          assigned: item.assignedAt == null
+                              ? context.t.homework.unknown
+                              : DateFormat(
+                                  'yyyy-MM-dd HH:mm',
+                                ).format(item.assignedAt!.toLocal()),
+                          deadline: item.deadline == null
+                              ? context.t.homework.unknown
+                              : DateFormat(
+                                  'yyyy-MM-dd HH:mm',
+                                ).format(item.deadline!.toLocal()),
+                        ) +
+                        (item.score == null
+                            ? ''
+                            : '\n${context.t.homework.scoreLine(score: item.score!)}'),
                   ),
                   isThreeLine: true,
                   onTap: widget.onOpen == null

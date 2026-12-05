@@ -1,6 +1,7 @@
 // Copyright 2025 BenderBlog Rodriguez and contributors.
 // Copyright 2025 Traintime PDA authors.
 // SPDX-License-Identifier: MPL-2.0
+import 'package:watermeter/generated/translations.g.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:watermeter/model/xidian_ids/homework.dart';
@@ -50,19 +51,28 @@ class HomeworkCard extends StatelessWidget {
           .firstOrNull;
       return MainPageCard(
         icon: Icons.assignment_outlined,
-        text: '作业',
+        text: context.t.homework.title,
         isLoad: controller.loading,
         infoText: Text(
           controller.syncedAt == null
-              ? '作业 · 尚未同步'
-              : '未交 ${pending.length} 项 · 重要且紧急 $important 项',
+              ? context.t.homework.notSynced
+              : context.t.homework.cardCounts(
+                  pending: pending.length,
+                  important: important,
+                ),
         ),
         bottomText: Text(
           controller.syncedAt == null
-              ? '点击查看作业'
+              ? context.t.homework.tapToView
               : urgent == null
-              ? '暂无紧急作业'
-              : '${urgent.title} · ${DateFormat('MM-dd HH:mm').format(urgent.deadline!.toLocal())} · 剩余 ${urgent.remainingDays(now)} 天',
+              ? context.t.homework.noUrgent
+              : context.t.homework.cardDeadline(
+                  title: urgent.title,
+                  deadline: DateFormat(
+                    'MM-dd HH:mm',
+                  ).format(urgent.deadline!.toLocal()),
+                  days: urgent.remainingDays(now)!,
+                ),
         ),
         onPressed: () => context.pushReplacementNamed(Routes.homework),
       );
@@ -75,7 +85,7 @@ class HomeworkToolboxCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SmallFunctionCard(
     icon: Icons.assignment_outlined,
-    name: '作业',
+    name: context.t.homework.title,
     onPressed: () => context.pushReplacementNamed(Routes.homework),
   );
 }

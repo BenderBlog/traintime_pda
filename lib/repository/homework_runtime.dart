@@ -4,7 +4,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:synchronized/synchronized.dart';
 import 'package:watermeter/controller/homework_controller.dart';
-import 'package:watermeter/repository/ids_session/homework_session.dart';
+import 'package:watermeter/repository/ids_session/learning_session.dart';
 import 'package:watermeter/repository/preference.dart' as preference;
 import 'package:watermeter/repository/notification/homework_reminder_service.dart';
 
@@ -31,10 +31,9 @@ class HomeworkRuntime {
         semester: semester,
         refreshInterval: const Duration(minutes: 1),
         isCurrent: () => currentScope == scope,
-        fetchSnapshot: () => HomeworkSession.forAccount(
-          account,
-          isScopeCurrent: () => currentScope == scope,
-        ).load(),
+        fetchSnapshot: () => LearningSession().getHomework(
+          isCurrent: () => currentScope == scope,
+        ),
         updateNotifications: HomeworkReminderService.instance.update,
       );
       await _controller!.rescheduleReminders();

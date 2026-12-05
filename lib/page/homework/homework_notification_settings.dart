@@ -46,7 +46,11 @@ class HomeworkNotificationSettings extends StatelessWidget {
     final value = await showDialog<int>(
       context: context,
       builder: (context) => SimpleDialog(
-        title: Text(important ? '必做作业提前几天列为重要且紧急' : '提前几天算紧急'),
+        title: Text(
+          important
+              ? context.t.homework.importantDaysTitle
+              : context.t.homework.urgentDaysTitle,
+        ),
         children: [
           for (
             var day = 0;
@@ -55,7 +59,11 @@ class HomeworkNotificationSettings extends StatelessWidget {
           )
             SimpleDialogOption(
               onPressed: () => Navigator.pop(context, day),
-              child: Text(day == 0 ? '截止当天' : '$day 天'),
+              child: Text(
+                day == 0
+                    ? context.t.homework.dueToday
+                    : context.t.homework.daysLabel(days: day),
+              ),
             ),
         ],
       ),
@@ -73,15 +81,21 @@ class HomeworkNotificationSettings extends StatelessWidget {
     children: [
       ListTile(
         key: const Key('homework-urgent-days'),
-        title: const Text('提前几天算紧急'),
-        subtitle: Text('${settings.urgentDays} 天 · 按日历日期计算，0 天表示截止当天'),
+        title: Text(context.t.homework.urgentDaysTitle),
+        subtitle: Text(
+          context.t.homework.urgentDaysDescription(days: settings.urgentDays),
+        ),
         enabled: !busy,
         onTap: busy ? null : () => _pickDays(context, important: false),
       ),
       ListTile(
         key: const Key('homework-important-days'),
-        title: const Text('必做作业提前几天列为重要且紧急'),
-        subtitle: Text('${settings.importantDays} 天 · 不超过紧急天数，缩短紧急天数时同步缩短'),
+        title: Text(context.t.homework.importantDaysTitle),
+        subtitle: Text(
+          context.t.homework.importantDaysDescription(
+            days: settings.importantDays,
+          ),
+        ),
         enabled: !busy,
         onTap: busy ? null : () => _pickDays(context, important: true),
       ),

@@ -1,6 +1,7 @@
 // Copyright 2025 BenderBlog Rodriguez and contributors.
 // Copyright 2025 Traintime PDA authors.
 // SPDX-License-Identifier: MPL-2.0
+import 'package:watermeter/generated/translations.g.dart';
 import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -51,7 +52,7 @@ class HomeworkSettingsStore {
         settings.urgentDays > 30 ||
         settings.importantDays < 0 ||
         settings.importantDays > settings.urgentDays) {
-      throw ArgumentError('作业紧急天数无效');
+      throw ArgumentError(t.homework.invalidDays);
     }
     final success = await prefs.setString(
       key,
@@ -65,6 +66,6 @@ class HomeworkSettingsStore {
         'importantDays': settings.importantDays,
       }),
     );
-    if (!success) throw StateError('无法保存作业提醒设置');
+    if (!success) throw StateError(t.homework.settingsSaveError);
   }
 }

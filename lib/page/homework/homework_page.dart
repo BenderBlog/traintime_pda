@@ -1,6 +1,7 @@
 // Copyright 2025 BenderBlog Rodriguez and contributors.
 // Copyright 2025 Traintime PDA authors.
 // SPDX-License-Identifier: MPL-2.0
+import 'package:watermeter/generated/translations.g.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:watermeter/page/homework/homework_builder.dart';
@@ -12,10 +13,10 @@ class HomeworkPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: const Text('作业'),
+      title: Text(context.t.homework.title),
       actions: [
         IconButton(
-          tooltip: '在西电智课中打开',
+          tooltip: context.t.homework.openPlatform,
           onPressed: () => openHomeworkPlatform(context),
           icon: const Icon(Icons.open_in_new),
         ),
@@ -29,14 +30,22 @@ class HomeworkPage extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             child: Text(
               controller.syncedAt == null
-                  ? '尚无同步数据，下拉或点击同步读取当前学期作业。'
-                  : '本地缓存 · 上次同步：${DateFormat('yyyy-MM-dd HH:mm').format(controller.syncedAt!.toLocal())}',
+                  ? context.t.homework.noSyncData
+                  : context.t.homework.lastSynced(
+                      time: DateFormat(
+                        'yyyy-MM-dd HH:mm',
+                      ).format(controller.syncedAt!.toLocal()),
+                    ),
             ),
           ),
           TextButton.icon(
             onPressed: controller.loading ? null : controller.refresh,
             icon: const Icon(Icons.sync),
-            label: Text(controller.loading ? '正在同步…' : '同步作业'),
+            label: Text(
+              controller.loading
+                  ? context.t.homework.syncing
+                  : context.t.homework.sync,
+            ),
           ),
           if (controller.error != null)
             Padding(

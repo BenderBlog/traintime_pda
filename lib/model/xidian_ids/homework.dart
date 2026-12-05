@@ -91,3 +91,9 @@ class Homework {
     return HomeworkSection.pending;
   }
 }
+
+class HomeworkSnapshot {
+  final String semester;
+  final List<Homework> items;
+  const HomeworkSnapshot(this.semester, this.items);
+}

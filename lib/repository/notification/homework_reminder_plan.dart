@@ -1,6 +1,7 @@
 // Copyright 2025 BenderBlog Rodriguez and contributors.
 // Copyright 2025 Traintime PDA authors.
 // SPDX-License-Identifier: MPL-2.0
+import 'package:watermeter/generated/translations.g.dart';
 import 'package:watermeter/model/xidian_ids/homework.dart';
 
 class HomeworkReminderSettings {
@@ -93,8 +94,8 @@ List<HomeworkReminderPlan> planHomeworkReminders(
           HomeworkReminderKind.daily,
           time,
           important + urgent == 0
-              ? '今天没有紧急作业'
-              : '重要且紧急 $important 项，紧急 $urgent 项',
+              ? t.homework.emptyDaily
+              : t.homework.dailyCounts(important: important, urgent: urgent),
         ),
       );
     }
@@ -124,7 +125,7 @@ List<HomeworkReminderPlan> planHomeworkReminders(
         HomeworkReminderPlan(
           HomeworkReminderKind.deadline,
           time,
-          '作业明天截止：${item.courseName}—${item.title}',
+          t.homework.dueTomorrow(course: item.courseName, title: item.title),
           itemKey: '${item.courseId}|${item.id}',
         ),
       );

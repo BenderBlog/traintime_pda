@@ -59,13 +59,13 @@ const defaultAllOrder = [
 final homepageRegistry = <HomepageWidgetEntry>[
   HomepageWidgetEntry(
     id: 'homework_summary',
-    titleBuilder: (_) => '作业概览',
+    titleBuilder: (ctx) => ctx.t.homework.summary,
     gridSpan: 4,
     builder: (_, _) => const HomeworkCard(),
   ),
   HomepageWidgetEntry(
     id: 'homework',
-    titleBuilder: (_) => '作业',
+    titleBuilder: (ctx) => ctx.t.homework.title,
     gridSpan: 1,
     builder: (_, _) => const HomeworkToolboxCard(),
   ),

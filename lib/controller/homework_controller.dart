@@ -1,11 +1,11 @@
 // Copyright 2025 BenderBlog Rodriguez and contributors.
 // Copyright 2025 Traintime PDA authors.
 // SPDX-License-Identifier: MPL-2.0
+import 'package:watermeter/generated/translations.g.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:watermeter/model/xidian_ids/homework.dart';
 import 'package:watermeter/repository/homework_store.dart';
-import 'package:watermeter/repository/homework_source.dart';
 import 'package:watermeter/repository/homework_settings_store.dart';
 import 'package:watermeter/repository/notification/homework_reminder_plan.dart';
 
@@ -30,7 +30,7 @@ class HomeworkController extends ChangeNotifier {
   bool _disposed = false;
   String? error;
   String? reminderNotice;
-  static const _notificationError = '本地数据已保存，但通知更新失败，请检查通知权限';
+  static String get _notificationError => t.homework.notificationError;
   HomeworkController({
     required SharedPreferences prefs,
     required String account,
@@ -70,13 +70,13 @@ class HomeworkController extends ChangeNotifier {
     final now = DateTime.now();
     if (_lastAttempt != null &&
         now.difference(_lastAttempt!) < refreshInterval) {
-      error = '同步间隔过短，请一分钟后重试';
+      error = t.homework.syncCooldown;
       _notify();
       return;
     }
     _lastAttempt = now;
     if (fetch == null && fetchSnapshot == null) {
-      error = '作业同步尚未接通，可在西电智课查看';
+      error = t.homework.syncUnavailable;
       _notify();
       return;
     }
@@ -99,7 +99,7 @@ class HomeworkController extends ChangeNotifier {
       if (!isActive) return;
       if (snapshot != null &&
           !await _prefs.setString(_semesterPointerKey, snapshot.semester)) {
-        throw StateError('无法保存智课学期');
+        throw StateError(t.homework.semesterSaveError);
       }
       if (!isActive) return;
       store = destination;
@@ -107,7 +107,7 @@ class HomeworkController extends ChangeNotifier {
       syncedAt = time;
       await _updateNotifications(added);
     } catch (_) {
-      error = syncedAt == null ? '同步失败，请稍后重试' : '同步失败，显示上次缓存';
+      error = syncedAt == null ? t.homework.syncFailed : t.homework.syncCached;
     } finally {
       loading = false;
       _notify();

@@ -1,6 +1,7 @@
 // Copyright 2025 BenderBlog Rodriguez and contributors.
 // Copyright 2025 Traintime PDA authors.
 // SPDX-License-Identifier: MPL-2.0
+import 'package:watermeter/generated/translations.g.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:watermeter/controller/homework_controller.dart';
@@ -23,7 +24,7 @@ Future<void> openHomeworkPlatform(BuildContext context, [String? url]) async {
     if (context.mounted) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('无法打开西电智课，请稍后重试')));
+      ).showSnackBar(SnackBar(content: Text(context.t.homework.openError)));
     }
   }
 }
@@ -38,7 +39,7 @@ class HomeworkDetail extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('作业信息')),
+    appBar: AppBar(title: Text(context.t.homework.detailTitle)),
     body: ListenableBuilder(
       listenable: controller,
       builder: (context, _) => ListView(
@@ -46,24 +47,28 @@ class HomeworkDetail extends StatelessWidget {
         children: [
           Text(item.title, style: Theme.of(context).textTheme.headlineSmall),
           for (final entry in <String, String?>{
-            '课程': item.courseName,
-            '平台状态': switch (item.status) {
-              HomeworkStatus.pending => '未交',
-              HomeworkStatus.submitted => '待批阅',
-              HomeworkStatus.completed => '已完成',
-              HomeworkStatus.unknown => '未知',
+            context.t.homework.course: item.courseName,
+            context.t.homework.platformStatus: switch (item.status) {
+              HomeworkStatus.pending => context.t.homework.pending,
+              HomeworkStatus.submitted => context.t.homework.submitted,
+              HomeworkStatus.completed => context.t.homework.completed,
+              HomeworkStatus.unknown => context.t.homework.unknown,
             },
-            '布置时间': item.assignedAt?.toLocal().toString(),
-            '截止时间': item.deadline?.toLocal().toString(),
-            '得分': item.score,
+            context.t.homework.assignedAt: item.assignedAt
+                ?.toLocal()
+                .toString(),
+            context.t.homework.deadline: item.deadline?.toLocal().toString(),
+            context.t.homework.score: item.score,
           }.entries)
             ListTile(
               title: Text(entry.key),
-              subtitle: SelectableText(entry.value ?? '未知'),
+              subtitle: SelectableText(
+                entry.value ?? context.t.homework.unknown,
+              ),
             ),
           SwitchListTile(
-            title: const Text('本地已处理'),
-            subtitle: const Text('仅影响本机列表和提醒，不改变平台提交状态'),
+            title: Text(context.t.homework.localHandled),
+            subtitle: Text(context.t.homework.localHandledDescription),
             value: controller.isHandled(item),
             onChanged: controller.busy
                 ? null
@@ -73,7 +78,7 @@ class HomeworkDetail extends StatelessWidget {
                     } catch (_) {
                       if (context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('保存失败，请重试')),
+                          SnackBar(content: Text(context.t.homework.saveError)),
                         );
                       }
                     }
@@ -82,7 +87,7 @@ class HomeworkDetail extends StatelessWidget {
           if (controller.error != null) Text(controller.error!),
           FilledButton(
             onPressed: () => openHomeworkPlatform(context, item.url),
-            child: const Text('在西电智课中打开'),
+            child: Text(context.t.homework.openPlatform),
           ),
         ],
       ),

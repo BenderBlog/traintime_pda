@@ -12,6 +12,13 @@ final log = TalkerFlutter.init();
 
 bool _isSensitiveNetworkRequest(Uri uri) {
   if (uri.host == 'ids.xidian.edu.cn') return true;
+  if (const {
+    'fycourse.fanya.chaoxing.com',
+    'mooc2-ans.chaoxing.com',
+    'mooc1.chaoxing.com',
+  }.contains(uri.host)) {
+    return true;
+  }
   final lowerQuery = uri.query.toLowerCase();
   return uri.queryParameters.keys.any(
         (key) => const {

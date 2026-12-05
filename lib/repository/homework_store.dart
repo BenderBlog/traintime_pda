@@ -1,6 +1,7 @@
 // Copyright 2025 BenderBlog Rodriguez and contributors.
 // Copyright 2025 Traintime PDA authors.
 // SPDX-License-Identifier: MPL-2.0
+import 'package:watermeter/generated/translations.g.dart';
 import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -54,7 +55,7 @@ class HomeworkStore {
         'syncedAt': syncedAt.toIso8601String(),
       }),
     );
-    if (!saved) throw StateError('无法保存本地作业缓存');
+    if (!saved) throw StateError(t.homework.cacheSaveError);
     return added;
   }
 
@@ -69,7 +70,7 @@ class HomeworkStore {
       keys.remove(itemKey(item));
     }
     if (!await prefs.setStringList('$_key.handled', keys.toList())) {
-      throw StateError('无法保存本地处理标记');
+      throw StateError(t.homework.handledSaveError);
     }
   }
 }

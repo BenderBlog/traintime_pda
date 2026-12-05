@@ -1,6 +1,7 @@
 // Copyright 2025 BenderBlog Rodriguez and contributors.
 // Copyright 2025 Traintime PDA authors.
 // SPDX-License-Identifier: MPL-2.0
+import 'package:watermeter/generated/translations.g.dart';
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:watermeter/controller/homework_controller.dart';
@@ -60,7 +61,7 @@ class _HomeworkBuilderState extends State<HomeworkBuilder>
   Widget build(BuildContext context) => FutureBuilder<HomeworkController>(
     future: _future,
     builder: (context, snapshot) {
-      if (snapshot.hasError) return const Text('无法读取本地作业数据');
+      if (snapshot.hasError) return Text(context.t.homework.cacheReadError);
       if (snapshot.connectionState != ConnectionState.done ||
           !snapshot.hasData ||
           !snapshot.data!.isActive) {

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import 'dart:convert';
+import 'package:watermeter/generated/translations.g.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -52,8 +53,8 @@ class _NotificationTestWidgetState extends State<NotificationTestWidget> {
   void _setHomeworkDefaults() {
     if (_courseReminder is HomeworkReminderService) {
       _idController.text = '${HomeworkReminderService.lastId - 1}';
-      _titleController.text = '作业提醒测试';
-      _bodyController.text = '虚拟课程—虚拟作业，仅用于测试本地通知';
+      _titleController.text = t.homework.debugTitle;
+      _bodyController.text = t.homework.debugBody;
       _payloadController.text = 'homework_reminder';
     }
   }
@@ -422,7 +423,7 @@ class _NotificationTestWidgetState extends State<NotificationTestWidget> {
                 padding: const EdgeInsets.only(top: 4),
                 child: Text(
                   _courseReminder is HomeworkReminderService
-                      ? '2秒后触发虚拟作业通知，点击通知打开作业页'
+                      ? context.t.homework.debugHint
                       : '发送测试通知（2秒后触发，ID: 99990），payLoad={"type": "course_reminder","className": "test","weekIndex": 9,}',
                   style: const TextStyle(fontSize: 11, color: Colors.grey),
                 ),

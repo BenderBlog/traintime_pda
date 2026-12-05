@@ -1,6 +1,7 @@
 // Copyright 2025 BenderBlog Rodriguez and contributors.
 // Copyright 2025 Traintime PDA authors.
 // SPDX-License-Identifier: MPL-2.0
+import 'package:watermeter/generated/translations.g.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:watermeter/page/homework/homework_builder.dart';
 import 'package:watermeter/page/homework/homework_notification_settings.dart';
@@ -28,7 +29,7 @@ class HomeworkSettingsSection extends StatelessWidget {
             } catch (_) {
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('作业提醒设置更新失败，请检查通知权限')),
+                  SnackBar(content: Text(context.t.homework.settingsError)),
                 );
               }
             }
