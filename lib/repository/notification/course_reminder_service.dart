@@ -5,6 +5,7 @@
 // Course reminder notification service implementation
 
 import 'dart:convert';
+import 'package:watermeter/repository/notification/homework_reminder_service.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -211,6 +212,10 @@ class CourseReminderService extends NotificationService
 
   @override
   void handleNotificationTap(NotificationResponse response) {
+    if (response.payload == 'homework_reminder') {
+      HomeworkReminderService.instance.handleNotificationTap(response);
+      return;
+    }
     log.info(
       '[CourseReminderService] [handleNotificationTap] Notification tapped',
     );

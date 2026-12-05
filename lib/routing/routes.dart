@@ -2,6 +2,7 @@
 // Copyright 2025 Traintime PDA authors.
 // SPDX-License-Identifier: MPL-2.0
 
+import 'package:watermeter/page/homework/homework_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:watermeter/page/class_attendance/class_attendance_view.dart';
 import 'package:watermeter/page/classtable/classtable.dart';
@@ -22,6 +23,7 @@ class Routes {
 
   // Route name constants
   static const classAttendance = '/class-attendance';
+  static const homework = '/homework';
   static const score = '/score';
   static const exam = '/exam';
   static const classTable = '/class-table';
@@ -38,6 +40,7 @@ class Routes {
   static Widget _resolve(String name, Object? arguments) {
     return switch (name) {
       classAttendance => const ClassAttendanceView(),
+      homework => const HomeworkPage(),
       score => const ScoreWindow(),
       exam => const ExamInfoWindow(),
       classTable => const ClasstableWindow(),

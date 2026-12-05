@@ -1,6 +1,7 @@
 // Copyright 2026 Traintime PDA authors.
 // SPDX-License-Identifier: MPL-2.0
 
+import 'package:watermeter/page/homework/homework_card.dart';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -39,6 +40,8 @@ class HomepageWidgetEntry {
 }
 
 const defaultAllOrder = [
+  'homework_summary',
+  'homework',
   'energy',
   'aircon',
   'library',
@@ -54,6 +57,18 @@ const defaultAllOrder = [
 ];
 
 final homepageRegistry = <HomepageWidgetEntry>[
+  HomepageWidgetEntry(
+    id: 'homework_summary',
+    titleBuilder: (ctx) => ctx.t.homework.summary,
+    gridSpan: 4,
+    builder: (_, _) => const HomeworkCard(),
+  ),
+  HomepageWidgetEntry(
+    id: 'homework',
+    titleBuilder: (ctx) => ctx.t.homework.title,
+    gridSpan: 1,
+    builder: (_, _) => const HomeworkToolboxCard(),
+  ),
   // ---- 大卡片 ----
   HomepageWidgetEntry(
     id: 'energy',
