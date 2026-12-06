@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:watermeter/page/homework/homework_builder.dart';
 import 'package:watermeter/page/homework/homework_list.dart';
 import 'package:watermeter/page/homework/homework_detail.dart';
+import 'package:watermeter/page/homework/homework_settings_section.dart';
 
 class HomeworkPage extends StatelessWidget {
   const HomeworkPage({super.key});
@@ -15,6 +16,17 @@ class HomeworkPage extends StatelessWidget {
     appBar: AppBar(
       title: Text(context.t.homework.title),
       actions: [
+        IconButton(
+          tooltip: context.t.homework.classificationSettings,
+          icon: const Icon(Icons.tune),
+          onPressed: () => showModalBottomSheet<void>(
+            context: context,
+            isScrollControlled: true,
+            builder: (context) => const SafeArea(
+              child: SingleChildScrollView(child: HomeworkSettingsSection()),
+            ),
+          ),
+        ),
         IconButton(
           tooltip: context.t.homework.openPlatform,
           onPressed: () => openHomeworkPlatform(context),
@@ -51,11 +63,6 @@ class HomeworkPage extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(8),
               child: Text(controller.error!),
-            ),
-          if (controller.reminderNotice != null)
-            Padding(
-              padding: const EdgeInsets.all(8),
-              child: Text(controller.reminderNotice!),
             ),
           Expanded(
             child: RefreshIndicator(

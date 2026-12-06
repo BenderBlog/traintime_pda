@@ -4,8 +4,7 @@
 import 'package:watermeter/generated/translations.g.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:watermeter/page/homework/homework_builder.dart';
-import 'package:watermeter/page/homework/homework_notification_settings.dart';
-import 'package:watermeter/repository/notification/homework_reminder_service.dart';
+import 'package:watermeter/page/homework/homework_classification_settings.dart';
 
 class HomeworkSettingsSection extends StatelessWidget {
   const HomeworkSettingsSection({super.key});
@@ -13,19 +12,12 @@ class HomeworkSettingsSection extends StatelessWidget {
   Widget build(BuildContext context) => HomeworkBuilder(
     builder: (context, controller) => Column(
       children: [
-        HomeworkNotificationSettings(
+        HomeworkClassificationSettings(
           settings: controller.settings,
           busy: controller.busy,
           onChanged: (value) async {
             try {
               await controller.saveSettings(value);
-              if (value.enabled &&
-                  !await HomeworkReminderService.instance
-                      .checkNotificationPermission()) {
-                await HomeworkReminderService.instance
-                    .requestNotificationPermission();
-                await controller.rescheduleReminders();
-              }
             } catch (_) {
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
@@ -36,7 +28,6 @@ class HomeworkSettingsSection extends StatelessWidget {
           },
         ),
         if (controller.error != null) Text(controller.error!),
-        if (controller.reminderNotice != null) Text(controller.reminderNotice!),
       ],
     ),
   );

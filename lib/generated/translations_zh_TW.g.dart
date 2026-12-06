@@ -555,17 +555,8 @@ class _Translations$homework$zh_TW extends Translations$homework$zh {
 
 	// Translations
 	@override String get title => '作業';
-	@override String get debugTitle => '作業提醒測試';
-	@override String get debugBody => '虛擬課程—虛擬作業，僅用於測試本機通知';
-	@override String get debugHint => '2秒後觸發虛擬作業通知，點選通知開啟作業頁';
 	@override String get summary => '作業概覽';
 	@override String get openPlatform => '在西電智課中開啟';
-	@override String get notify => '作業通知';
-	@override String get notifyEmpty => '無緊急作業時也提醒';
-	@override String get notifyEmptyDescription => '開啟後，每日提醒「今天沒有緊急作業」';
-	@override String get deadlineReminder => '重要作業截止前一天提醒';
-	@override String get dailyTime => '每日提醒時間';
-	@override String get notificationError => '本機資料已儲存，但通知更新失敗，請檢查通知權限';
 	@override String get syncCooldown => '同步間隔過短，請一分鐘後重試';
 	@override String get syncUnavailable => '作業同步尚未接通，可在西電智課查看';
 	@override String get semesterSaveError => '無法儲存智課學期';
@@ -587,7 +578,6 @@ class _Translations$homework$zh_TW extends Translations$homework$zh {
 	@override String get deadline => '截止時間';
 	@override String get score => '得分';
 	@override String get localHandled => '本機已處理';
-	@override String get localHandledDescription => '僅影響本機清單和提醒，不改變平台提交狀態';
 	@override String get saveError => '儲存失敗，請重試';
 	@override String get important => '重要且緊急';
 	@override String get urgent => '緊急';
@@ -605,7 +595,6 @@ class _Translations$homework$zh_TW extends Translations$homework$zh {
 	@override String get noSyncData => '尚無同步資料，下拉或點選同步讀取目前學期作業。';
 	@override String get syncing => '正在同步…';
 	@override String get sync => '同步作業';
-	@override String get settingsError => '作業提醒設定更新失敗，請檢查通知權限';
 	@override String get scopeChanged => '登入帳號已變更或目前處於離線模式';
 	@override String get redirectMissing => '作業重新導向網址缺失';
 	@override String get redirectLimit => '作業頁面重新導向次數過多';
@@ -627,27 +616,19 @@ class _Translations$homework$zh_TW extends Translations$homework$zh {
 	@override String get cacheSaveError => '無法儲存本機作業快取';
 	@override String get handledSaveError => '無法儲存本機處理標記';
 	@override String get invalidDays => '作業緊急天數無效';
-	@override String get settingsSaveError => '無法儲存作業提醒設定';
-	@override String get emptyDaily => '今天沒有緊急作業';
-	@override String get reminderTitle => '作業提醒';
-	@override String get channelDescription => '新作業與截止時間提醒';
-	@override String get notInitialized => '作業通知尚未初始化';
-	@override String get permissionDenied => '未授予通知權限';
-	@override String get inexactNotice => '未授予精確鬧鐘權限，作業提醒可能延遲送達。';
-	@override String get newAssignment => '新作業';
 	@override String cardCounts({required Object pending, required Object important}) => '未交 ${pending} 項 · 重要且緊急 ${important} 項';
 	@override String cardDeadline({required Object title, required Object deadline, required Object days}) => '${title} · ${deadline} · 剩餘 ${days} 天';
 	@override String daysLabel({required Object days}) => '${days} 天';
 	@override String urgentDaysDescription({required Object days}) => '${days} 天 · 按日曆日期計算，0 天表示截止當天';
 	@override String importantDaysDescription({required Object days}) => '${days} 天 · 不超過緊急天數，縮短緊急天數時同步縮短';
 	@override String lastSynced({required Object time}) => '本機快取 · 上次同步：${time}';
-	@override String dailyCounts({required Object important, required Object urgent}) => '重要且緊急 ${important} 項，緊急 ${urgent} 項';
-	@override String dueTomorrow({required Object course, required Object title}) => '作業明天截止：${course}—${title}';
-	@override String capacityNotice({required Object count}) => '系統通知容量不足，已優先安排近期 ${count} 條提醒；請定期開啟作業頁續排。';
-	@override String newAssignmentBody({required Object course, required Object title, required Object deadline}) => '${course}—${title}，截止 ${deadline}';
 	@override String listDates({required Object course, required Object assigned, required Object deadline}) => '${course}\n佈置：${assigned}\n截止：${deadline}';
 	@override String scoreLine({required Object score}) => '得分：${score}';
 	@override String groupCount({required Object label, required Object count}) => '${label} · ${count}';
+	@override String get classificationSettings => '作業分類設定';
+	@override String get settingsError => '作業設定更新失敗，請重試';
+	@override String get settingsSaveError => '作業設定更新失敗，請重試';
+	@override String get localHandledDescription => '僅影響本機清單，不改變平台提交狀態';
 }
 
 // Path: library
@@ -3191,17 +3172,8 @@ extension on TranslationsZhTw {
 			'homepage.airconCard.error' => '空調狀態獲取失敗',
 			'homepage.airconCard.openRemote' => '點擊進入空調遙控',
 			'homework.title' => '作業',
-			'homework.debugTitle' => '作業提醒測試',
-			'homework.debugBody' => '虛擬課程—虛擬作業，僅用於測試本機通知',
-			'homework.debugHint' => '2秒後觸發虛擬作業通知，點選通知開啟作業頁',
 			'homework.summary' => '作業概覽',
 			'homework.openPlatform' => '在西電智課中開啟',
-			'homework.notify' => '作業通知',
-			'homework.notifyEmpty' => '無緊急作業時也提醒',
-			'homework.notifyEmptyDescription' => '開啟後，每日提醒「今天沒有緊急作業」',
-			'homework.deadlineReminder' => '重要作業截止前一天提醒',
-			'homework.dailyTime' => '每日提醒時間',
-			'homework.notificationError' => '本機資料已儲存，但通知更新失敗，請檢查通知權限',
 			'homework.syncCooldown' => '同步間隔過短，請一分鐘後重試',
 			'homework.syncUnavailable' => '作業同步尚未接通，可在西電智課查看',
 			'homework.semesterSaveError' => '無法儲存智課學期',
@@ -3223,7 +3195,6 @@ extension on TranslationsZhTw {
 			'homework.deadline' => '截止時間',
 			'homework.score' => '得分',
 			'homework.localHandled' => '本機已處理',
-			'homework.localHandledDescription' => '僅影響本機清單和提醒，不改變平台提交狀態',
 			'homework.saveError' => '儲存失敗，請重試',
 			'homework.important' => '重要且緊急',
 			'homework.urgent' => '緊急',
@@ -3241,7 +3212,6 @@ extension on TranslationsZhTw {
 			'homework.noSyncData' => '尚無同步資料，下拉或點選同步讀取目前學期作業。',
 			'homework.syncing' => '正在同步…',
 			'homework.sync' => '同步作業',
-			'homework.settingsError' => '作業提醒設定更新失敗，請檢查通知權限',
 			'homework.scopeChanged' => '登入帳號已變更或目前處於離線模式',
 			'homework.redirectMissing' => '作業重新導向網址缺失',
 			'homework.redirectLimit' => '作業頁面重新導向次數過多',
@@ -3263,27 +3233,19 @@ extension on TranslationsZhTw {
 			'homework.cacheSaveError' => '無法儲存本機作業快取',
 			'homework.handledSaveError' => '無法儲存本機處理標記',
 			'homework.invalidDays' => '作業緊急天數無效',
-			'homework.settingsSaveError' => '無法儲存作業提醒設定',
-			'homework.emptyDaily' => '今天沒有緊急作業',
-			'homework.reminderTitle' => '作業提醒',
-			'homework.channelDescription' => '新作業與截止時間提醒',
-			'homework.notInitialized' => '作業通知尚未初始化',
-			'homework.permissionDenied' => '未授予通知權限',
-			'homework.inexactNotice' => '未授予精確鬧鐘權限，作業提醒可能延遲送達。',
-			'homework.newAssignment' => '新作業',
 			'homework.cardCounts' => ({required Object pending, required Object important}) => '未交 ${pending} 項 · 重要且緊急 ${important} 項',
 			'homework.cardDeadline' => ({required Object title, required Object deadline, required Object days}) => '${title} · ${deadline} · 剩餘 ${days} 天',
 			'homework.daysLabel' => ({required Object days}) => '${days} 天',
 			'homework.urgentDaysDescription' => ({required Object days}) => '${days} 天 · 按日曆日期計算，0 天表示截止當天',
 			'homework.importantDaysDescription' => ({required Object days}) => '${days} 天 · 不超過緊急天數，縮短緊急天數時同步縮短',
 			'homework.lastSynced' => ({required Object time}) => '本機快取 · 上次同步：${time}',
-			'homework.dailyCounts' => ({required Object important, required Object urgent}) => '重要且緊急 ${important} 項，緊急 ${urgent} 項',
-			'homework.dueTomorrow' => ({required Object course, required Object title}) => '作業明天截止：${course}—${title}',
-			'homework.capacityNotice' => ({required Object count}) => '系統通知容量不足，已優先安排近期 ${count} 條提醒；請定期開啟作業頁續排。',
-			'homework.newAssignmentBody' => ({required Object course, required Object title, required Object deadline}) => '${course}—${title}，截止 ${deadline}',
 			'homework.listDates' => ({required Object course, required Object assigned, required Object deadline}) => '${course}\n佈置：${assigned}\n截止：${deadline}',
 			'homework.scoreLine' => ({required Object score}) => '得分：${score}',
 			'homework.groupCount' => ({required Object label, required Object count}) => '${label} · ${count}',
+			'homework.classificationSettings' => '作業分類設定',
+			'homework.settingsError' => '作業設定更新失敗，請重試',
+			'homework.settingsSaveError' => '作業設定更新失敗，請重試',
+			'homework.localHandledDescription' => '僅影響本機清單，不改變平台提交狀態',
 			'library.title' => '圖書館信息',
 			'library.borrowStateTitle' => '借書狀態',
 			'library.searchBookTitle' => '查詢藏書',
@@ -3638,8 +3600,6 @@ extension on TranslationsZhTw {
 			'setting.airconImeiCleared' => '空調 IMEI 已清除',
 			'setting.airconImeiInvalid' => '沒有識別到有效的 15 位 IMEI',
 			'setting.airconImeiClear' => '清除',
-			_ => null,
-		} ?? switch (path) {
 			'setting.scanAirconQr' => '掃描空調二維碼',
 			'setting.pickAirconQrImage' => '從相冊選擇二維碼圖片',
 			'setting.airconCameraUnavailable' => '當前平臺不支持相機掃碼，請選擇二維碼圖片或手動輸入 IMEI',
@@ -3659,6 +3619,8 @@ extension on TranslationsZhTw {
 			'setting.notificationPage.updateScheduleHint' => '根據最新的課程數據重新安排通知',
 			'setting.notificationPage.viewTheInstructions' => '查看使用說明',
 			'setting.notificationPage.viewTheInstructionsHint' => '查看更多使用說明確保您能看到程序發出的通知',
+			_ => null,
+		} ?? switch (path) {
 			'setting.notificationPage.deleteAllSchedule' => '刪除通知日程',
 			'setting.notificationPage.deleteAllScheduleHint' => '這個操作會刪除所有已經安排的日程，但是您可以再次點擊更新通知日程來重新添加',
 			'setting.notificationPage.deleteAllSuccess' => '刪除操作成功',

@@ -7,7 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:watermeter/model/xidian_ids/homework.dart';
 import 'package:watermeter/repository/homework_store.dart';
 import 'package:watermeter/repository/homework_settings_store.dart';
-import 'package:watermeter/repository/notification/homework_reminder_plan.dart';
+import 'package:watermeter/model/xidian_ids/homework_settings.dart';
 
 class HomeworkController extends ChangeNotifier {
   HomeworkStore store;
@@ -20,17 +20,13 @@ class HomeworkController extends ChangeNotifier {
   final bool Function()? isCurrent;
   final Duration refreshInterval;
   DateTime? _lastAttempt;
-  final Future<void> Function(HomeworkController, List<Homework>)?
-  updateNotifications;
   List<Homework> items = [];
   DateTime? syncedAt;
-  late HomeworkReminderSettings settings;
+  late HomeworkSettings settings;
   bool loading = false;
   bool busy = false;
   bool _disposed = false;
   String? error;
-  String? reminderNotice;
-  static String get _notificationError => t.homework.notificationError;
   HomeworkController({
     required SharedPreferences prefs,
     required String account,
@@ -39,7 +35,6 @@ class HomeworkController extends ChangeNotifier {
     this.fetchSnapshot,
     this.isCurrent,
     this.refreshInterval = Duration.zero,
-    this.updateNotifications,
   }) : _prefs = prefs,
        _account = account,
        store = HomeworkStore(prefs, account: account, semester: semester),
@@ -59,10 +54,6 @@ class HomeworkController extends ChangeNotifier {
   }
 
   bool get isActive => !_disposed && (isCurrent?.call() ?? true);
-  Future<void> rescheduleReminders() async {
-    await _updateNotifications([]);
-    _notify();
-  }
 
   bool isHandled(Homework item) => store.isHandled(item);
   Future<void> refresh() async {
@@ -95,7 +86,7 @@ class HomeworkController extends ChangeNotifier {
               semester: snapshot.semester,
             );
       final time = DateTime.now();
-      final added = await destination.save(data, time);
+      await destination.save(data, time);
       if (!isActive) return;
       if (snapshot != null &&
           !await _prefs.setString(_semesterPointerKey, snapshot.semester)) {
@@ -105,22 +96,11 @@ class HomeworkController extends ChangeNotifier {
       store = destination;
       items = data;
       syncedAt = time;
-      await _updateNotifications(added);
     } catch (_) {
       error = syncedAt == null ? t.homework.syncFailed : t.homework.syncCached;
     } finally {
       loading = false;
       _notify();
-    }
-  }
-
-  Future<void> _updateNotifications(List<Homework> added) async {
-    if (!isActive) return;
-    try {
-      await updateNotifications?.call(this, added);
-      if (error == _notificationError) error = null;
-    } catch (_) {
-      error = _notificationError;
     }
   }
 
@@ -130,21 +110,19 @@ class HomeworkController extends ChangeNotifier {
     _notify();
     try {
       await store.setHandled(item, value);
-      await _updateNotifications([]);
     } finally {
       busy = false;
       _notify();
     }
   }
 
-  Future<void> saveSettings(HomeworkReminderSettings value) async {
+  Future<void> saveSettings(HomeworkSettings value) async {
     if (busy || !isActive) return;
     busy = true;
     _notify();
     try {
       await settingsStore.save(value);
       settings = value;
-      await _updateNotifications([]);
     } finally {
       busy = false;
       _notify();

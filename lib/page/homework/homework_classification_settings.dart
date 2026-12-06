@@ -3,36 +3,24 @@
 // SPDX-License-Identifier: MPL-2.0
 import 'package:material_ui/material_ui.dart';
 import 'package:watermeter/generated/translations.g.dart';
-import 'package:watermeter/repository/notification/homework_reminder_plan.dart';
+import 'package:watermeter/model/xidian_ids/homework_settings.dart';
 
-class HomeworkNotificationSettings extends StatelessWidget {
-  final HomeworkReminderSettings settings;
-  final ValueChanged<HomeworkReminderSettings> onChanged;
+class HomeworkClassificationSettings extends StatelessWidget {
+  final HomeworkSettings settings;
+  final ValueChanged<HomeworkSettings> onChanged;
   final bool busy;
-  const HomeworkNotificationSettings({
+  const HomeworkClassificationSettings({
     super.key,
     required this.settings,
     required this.onChanged,
     this.busy = false,
   });
 
-  void _update({
-    bool? enabled,
-    bool? notifyWhenEmpty,
-    bool? deadlineReminder,
-    TimeOfDay? time,
-    int? urgentDays,
-    int? importantDays,
-  }) {
+  void _update({int? urgentDays, int? importantDays}) {
     final urgent = urgentDays ?? settings.urgentDays;
     final important = importantDays ?? settings.importantDays;
     onChanged(
-      HomeworkReminderSettings(
-        enabled: enabled ?? settings.enabled,
-        notifyWhenEmpty: notifyWhenEmpty ?? settings.notifyWhenEmpty,
-        deadlineReminder: deadlineReminder ?? settings.deadlineReminder,
-        hour: time?.hour ?? settings.hour,
-        minute: time?.minute ?? settings.minute,
+      HomeworkSettings(
         urgentDays: urgent,
         importantDays: important > urgent ? urgent : important,
       ),
@@ -85,7 +73,6 @@ class HomeworkNotificationSettings extends StatelessWidget {
         subtitle: Text(
           context.t.homework.urgentDaysDescription(days: settings.urgentDays),
         ),
-        enabled: !busy,
         onTap: busy ? null : () => _pickDays(context, important: false),
       ),
       ListTile(
@@ -96,48 +83,7 @@ class HomeworkNotificationSettings extends StatelessWidget {
             days: settings.importantDays,
           ),
         ),
-        enabled: !busy,
         onTap: busy ? null : () => _pickDays(context, important: true),
-      ),
-      SwitchListTile(
-        title: Text(context.t.homework.notify),
-        value: settings.enabled,
-        onChanged: busy ? null : (value) => _update(enabled: value),
-      ),
-      SwitchListTile(
-        key: const Key('homework-notify-empty'),
-        title: Text(context.t.homework.notifyEmpty),
-        subtitle: Text(context.t.homework.notifyEmptyDescription),
-        value: settings.notifyWhenEmpty,
-        onChanged: busy || !settings.enabled
-            ? null
-            : (value) => _update(notifyWhenEmpty: value),
-      ),
-      SwitchListTile(
-        title: Text(context.t.homework.deadlineReminder),
-        value: settings.deadlineReminder,
-        onChanged: busy || !settings.enabled
-            ? null
-            : (value) => _update(deadlineReminder: value),
-      ),
-      ListTile(
-        title: Text(context.t.homework.dailyTime),
-        subtitle: Text(
-          '${settings.hour.toString().padLeft(2, '0')}:${settings.minute.toString().padLeft(2, '0')}',
-        ),
-        enabled: !busy && settings.enabled,
-        onTap: busy || !settings.enabled
-            ? null
-            : () async {
-                final time = await showTimePicker(
-                  context: context,
-                  initialTime: TimeOfDay(
-                    hour: settings.hour,
-                    minute: settings.minute,
-                  ),
-                );
-                if (time != null && context.mounted) _update(time: time);
-              },
       ),
     ],
   );

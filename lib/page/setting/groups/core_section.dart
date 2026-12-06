@@ -173,7 +173,7 @@ class CoreSection extends StatelessWidget {
                       try {
                         await HomeworkRuntime.clear();
                       } catch (e, s) {
-                        log.error('退出登录时作业通知清理失败：$e', s);
+                        log.error('退出登录时作业本地数据清理失败：$e', s);
                       }
                       await preference.prefrenceClear();
 

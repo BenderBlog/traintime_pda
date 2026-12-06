@@ -555,17 +555,8 @@ class _Translations$homework$en extends Translations$homework$zh {
 
 	// Translations
 	@override String get title => 'Assignments';
-	@override String get debugTitle => 'Assignment reminder test';
-	@override String get debugBody => 'Virtual course—virtual assignment, for local notification testing only';
-	@override String get debugHint => 'Trigger a virtual assignment notification in 2 seconds; tap it to open Assignments';
 	@override String get summary => 'Assignment overview';
 	@override String get openPlatform => 'Open in Xidian Learning';
-	@override String get notify => 'Assignment notifications';
-	@override String get notifyEmpty => 'Notify even without urgent assignments';
-	@override String get notifyEmptyDescription => 'Send a daily notice when no assignments are urgent';
-	@override String get deadlineReminder => 'Remind one day before required assignments are due';
-	@override String get dailyTime => 'Daily reminder time';
-	@override String get notificationError => 'Data saved locally, but notifications could not be updated. Check notification permissions.';
 	@override String get syncCooldown => 'Please wait one minute before syncing again';
 	@override String get syncUnavailable => 'Assignment sync is unavailable. View assignments in Xidian Learning.';
 	@override String get semesterSaveError => 'Could not save the learning-platform semester';
@@ -587,7 +578,6 @@ class _Translations$homework$en extends Translations$homework$zh {
 	@override String get deadline => 'Due at';
 	@override String get score => 'Score';
 	@override String get localHandled => 'Handled locally';
-	@override String get localHandledDescription => 'Only affects this device\'s list and reminders, not the platform submission status';
 	@override String get saveError => 'Could not save. Please try again.';
 	@override String get important => 'Important and urgent';
 	@override String get urgent => 'Urgent';
@@ -605,7 +595,6 @@ class _Translations$homework$en extends Translations$homework$zh {
 	@override String get noSyncData => 'No synced data. Pull down or tap Sync to load this semester\'s assignments.';
 	@override String get syncing => 'Syncing…';
 	@override String get sync => 'Sync assignments';
-	@override String get settingsError => 'Could not update assignment reminders. Check notification permissions.';
 	@override String get scopeChanged => 'The signed-in account has changed or the app is offline';
 	@override String get redirectMissing => 'Assignment redirect URL is missing';
 	@override String get redirectLimit => 'Too many assignment page redirects';
@@ -627,27 +616,19 @@ class _Translations$homework$en extends Translations$homework$zh {
 	@override String get cacheSaveError => 'Could not save the local assignment cache';
 	@override String get handledSaveError => 'Could not save the local handled status';
 	@override String get invalidDays => 'Invalid assignment urgency days';
-	@override String get settingsSaveError => 'Could not save assignment reminder settings';
-	@override String get emptyDaily => 'No urgent assignments today';
-	@override String get reminderTitle => 'Assignment reminders';
-	@override String get channelDescription => 'New assignment and due date reminders';
-	@override String get notInitialized => 'Assignment notifications have not been initialized';
-	@override String get permissionDenied => 'Notification permission has not been granted';
-	@override String get inexactNotice => 'Exact alarm permission is not granted. Assignment reminders may be delayed.';
-	@override String get newAssignment => 'New assignment';
 	@override String cardCounts({required Object pending, required Object important}) => 'Pending ${pending} · Important and urgent ${important}';
 	@override String cardDeadline({required Object title, required Object deadline, required Object days}) => '${title} · ${deadline} · ${days} days left';
 	@override String daysLabel({required Object days}) => '${days} days';
 	@override String urgentDaysDescription({required Object days}) => '${days} days · Calendar days; 0 means the due date';
 	@override String importantDaysDescription({required Object days}) => '${days} days · Limited to urgency days; reduced together when needed';
 	@override String lastSynced({required Object time}) => 'Local cache · Last synced: ${time}';
-	@override String dailyCounts({required Object important, required Object urgent}) => 'Important and urgent: ${important}; urgent: ${urgent}';
-	@override String dueTomorrow({required Object course, required Object title}) => 'Due tomorrow: ${course}—${title}';
-	@override String capacityNotice({required Object count}) => 'Notification capacity is limited. Scheduled the next ${count} reminders; open Assignments regularly to schedule more.';
-	@override String newAssignmentBody({required Object course, required Object title, required Object deadline}) => '${course}—${title}, due ${deadline}';
 	@override String listDates({required Object course, required Object assigned, required Object deadline}) => '${course}\nAssigned: ${assigned}\nDue: ${deadline}';
 	@override String scoreLine({required Object score}) => 'Score: ${score}';
 	@override String groupCount({required Object label, required Object count}) => '${label} · ${count}';
+	@override String get classificationSettings => 'Assignment classification';
+	@override String get settingsError => 'Could not update assignment settings. Please try again.';
+	@override String get settingsSaveError => 'Could not update assignment settings. Please try again.';
+	@override String get localHandledDescription => 'Only affects this device\'s list, not the platform submission status';
 }
 
 // Path: library
@@ -3191,17 +3172,8 @@ extension on TranslationsEn {
 			'homepage.airconCard.error' => 'Unable to fetch aircon status',
 			'homepage.airconCard.openRemote' => 'Tap to open the aircon remote',
 			'homework.title' => 'Assignments',
-			'homework.debugTitle' => 'Assignment reminder test',
-			'homework.debugBody' => 'Virtual course—virtual assignment, for local notification testing only',
-			'homework.debugHint' => 'Trigger a virtual assignment notification in 2 seconds; tap it to open Assignments',
 			'homework.summary' => 'Assignment overview',
 			'homework.openPlatform' => 'Open in Xidian Learning',
-			'homework.notify' => 'Assignment notifications',
-			'homework.notifyEmpty' => 'Notify even without urgent assignments',
-			'homework.notifyEmptyDescription' => 'Send a daily notice when no assignments are urgent',
-			'homework.deadlineReminder' => 'Remind one day before required assignments are due',
-			'homework.dailyTime' => 'Daily reminder time',
-			'homework.notificationError' => 'Data saved locally, but notifications could not be updated. Check notification permissions.',
 			'homework.syncCooldown' => 'Please wait one minute before syncing again',
 			'homework.syncUnavailable' => 'Assignment sync is unavailable. View assignments in Xidian Learning.',
 			'homework.semesterSaveError' => 'Could not save the learning-platform semester',
@@ -3223,7 +3195,6 @@ extension on TranslationsEn {
 			'homework.deadline' => 'Due at',
 			'homework.score' => 'Score',
 			'homework.localHandled' => 'Handled locally',
-			'homework.localHandledDescription' => 'Only affects this device\'s list and reminders, not the platform submission status',
 			'homework.saveError' => 'Could not save. Please try again.',
 			'homework.important' => 'Important and urgent',
 			'homework.urgent' => 'Urgent',
@@ -3241,7 +3212,6 @@ extension on TranslationsEn {
 			'homework.noSyncData' => 'No synced data. Pull down or tap Sync to load this semester\'s assignments.',
 			'homework.syncing' => 'Syncing…',
 			'homework.sync' => 'Sync assignments',
-			'homework.settingsError' => 'Could not update assignment reminders. Check notification permissions.',
 			'homework.scopeChanged' => 'The signed-in account has changed or the app is offline',
 			'homework.redirectMissing' => 'Assignment redirect URL is missing',
 			'homework.redirectLimit' => 'Too many assignment page redirects',
@@ -3263,27 +3233,19 @@ extension on TranslationsEn {
 			'homework.cacheSaveError' => 'Could not save the local assignment cache',
 			'homework.handledSaveError' => 'Could not save the local handled status',
 			'homework.invalidDays' => 'Invalid assignment urgency days',
-			'homework.settingsSaveError' => 'Could not save assignment reminder settings',
-			'homework.emptyDaily' => 'No urgent assignments today',
-			'homework.reminderTitle' => 'Assignment reminders',
-			'homework.channelDescription' => 'New assignment and due date reminders',
-			'homework.notInitialized' => 'Assignment notifications have not been initialized',
-			'homework.permissionDenied' => 'Notification permission has not been granted',
-			'homework.inexactNotice' => 'Exact alarm permission is not granted. Assignment reminders may be delayed.',
-			'homework.newAssignment' => 'New assignment',
 			'homework.cardCounts' => ({required Object pending, required Object important}) => 'Pending ${pending} · Important and urgent ${important}',
 			'homework.cardDeadline' => ({required Object title, required Object deadline, required Object days}) => '${title} · ${deadline} · ${days} days left',
 			'homework.daysLabel' => ({required Object days}) => '${days} days',
 			'homework.urgentDaysDescription' => ({required Object days}) => '${days} days · Calendar days; 0 means the due date',
 			'homework.importantDaysDescription' => ({required Object days}) => '${days} days · Limited to urgency days; reduced together when needed',
 			'homework.lastSynced' => ({required Object time}) => 'Local cache · Last synced: ${time}',
-			'homework.dailyCounts' => ({required Object important, required Object urgent}) => 'Important and urgent: ${important}; urgent: ${urgent}',
-			'homework.dueTomorrow' => ({required Object course, required Object title}) => 'Due tomorrow: ${course}—${title}',
-			'homework.capacityNotice' => ({required Object count}) => 'Notification capacity is limited. Scheduled the next ${count} reminders; open Assignments regularly to schedule more.',
-			'homework.newAssignmentBody' => ({required Object course, required Object title, required Object deadline}) => '${course}—${title}, due ${deadline}',
 			'homework.listDates' => ({required Object course, required Object assigned, required Object deadline}) => '${course}\nAssigned: ${assigned}\nDue: ${deadline}',
 			'homework.scoreLine' => ({required Object score}) => 'Score: ${score}',
 			'homework.groupCount' => ({required Object label, required Object count}) => '${label} · ${count}',
+			'homework.classificationSettings' => 'Assignment classification',
+			'homework.settingsError' => 'Could not update assignment settings. Please try again.',
+			'homework.settingsSaveError' => 'Could not update assignment settings. Please try again.',
+			'homework.localHandledDescription' => 'Only affects this device\'s list, not the platform submission status',
 			'library.title' => 'Library Information',
 			'library.borrowStateTitle' => 'Borrowing Status',
 			'library.searchBookTitle' => 'Search Books',
@@ -3638,8 +3600,6 @@ extension on TranslationsEn {
 			'setting.airconImeiCleared' => 'Aircon IMEI cleared',
 			'setting.airconImeiInvalid' => 'No valid 15-digit IMEI found',
 			'setting.airconImeiClear' => 'Clear',
-			_ => null,
-		} ?? switch (path) {
 			'setting.scanAirconQr' => 'Scan aircon QR code',
 			'setting.pickAirconQrImage' => 'Choose QR image',
 			'setting.airconCameraUnavailable' => 'Camera scanning is unavailable on this platform. Choose a QR image or enter the IMEI manually.',
@@ -3659,6 +3619,8 @@ extension on TranslationsEn {
 			'setting.notificationPage.updateScheduleHint' => 'Reschedule notifications based on the latest course data',
 			'setting.notificationPage.deleteAllSchedule' => 'Delete All Scheduled Reminder',
 			'setting.notificationPage.deleteAllScheduleHint' => 'This action will delete all scheduled events, but you can click \'Update Notification Schedule\' again to re-add them.',
+			_ => null,
+		} ?? switch (path) {
 			'setting.notificationPage.deleteAllSuccess' => 'Delete successfully',
 			'setting.notificationPage.viewTheInstructions' => 'View the instructions',
 			'setting.notificationPage.viewTheInstructionsHint' => 'Check more instructions to ensure that you can see the notifications sent by the program',

@@ -11,7 +11,6 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:watermeter/repository/logger.dart';
-import 'package:watermeter/repository/notification/notification_schedule_guard.dart';
 
 /// Abstract base class for managing notifications.
 ///
@@ -39,24 +38,6 @@ abstract class NotificationService {
   bool initialized = false;
 
   bool get isInitialized => initialized;
-
-  // Course and homework reminders share the operating system's pending quota.
-  @protected
-  Future<void> scheduleWithinCapacity(
-    int id,
-    Future<void> Function() schedule,
-  ) {
-    if (!Platform.isAndroid && !Platform.isIOS) return schedule();
-    return NotificationScheduleGuard.run(
-      id: id,
-      limit: Platform.isIOS ? 60 : 400,
-      pendingIds: () async =>
-          (await flutterLocalNotificationsPlugin.pendingNotificationRequests())
-              .map((item) => item.id)
-              .toList(),
-      schedule: schedule,
-    );
-  }
 
   /// Initializes the notification service.
   ///
@@ -138,7 +119,7 @@ abstract class NotificationService {
     required String body,
     required DateTime scheduledTime,
     String? payload,
-  }) => scheduleWithinCapacity(id, () async {
+  }) async {
     if (!initialized) {
       throw StateError(
         '[CourseReminderService] Notification service not initialized',
@@ -193,7 +174,7 @@ abstract class NotificationService {
       );
       rethrow;
     }
-  });
+  }
 
   /// Method to send (show) a notification immediately.
   ///

@@ -4,7 +4,6 @@
 
 // Course reminder notification settings page.
 
-import 'package:watermeter/page/homework/homework_settings_section.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:watermeter/generated/translations.g.dart';
@@ -322,7 +321,6 @@ class _NotificationSectionState extends State<NotificationSection> {
           minutesBeforeOptions: kDefaultMinutesBeforeOptions,
           daysToScheduleOptions: kDefaultDaysToScheduleOptions,
         ),
-        const HomeworkSettingsSection(),
         NotificationPermissionSettings(
           isLoading: _isLoading,
           hasNotificationPermission: _hasNotificationPermission,

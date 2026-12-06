@@ -1176,38 +1176,11 @@ class Translations$homework$zh {
 	/// zh: '作业'
 	String get title => '作业';
 
-	/// zh: '作业提醒测试'
-	String get debugTitle => '作业提醒测试';
-
-	/// zh: '虚拟课程—虚拟作业，仅用于测试本地通知'
-	String get debugBody => '虚拟课程—虚拟作业，仅用于测试本地通知';
-
-	/// zh: '2秒后触发虚拟作业通知，点击通知打开作业页'
-	String get debugHint => '2秒后触发虚拟作业通知，点击通知打开作业页';
-
 	/// zh: '作业概览'
 	String get summary => '作业概览';
 
 	/// zh: '在西电智课中打开'
 	String get openPlatform => '在西电智课中打开';
-
-	/// zh: '作业通知'
-	String get notify => '作业通知';
-
-	/// zh: '无紧急作业时也提醒'
-	String get notifyEmpty => '无紧急作业时也提醒';
-
-	/// zh: '开启后，每日提醒“今天没有紧急作业”'
-	String get notifyEmptyDescription => '开启后，每日提醒“今天没有紧急作业”';
-
-	/// zh: '重要作业截止前一天提醒'
-	String get deadlineReminder => '重要作业截止前一天提醒';
-
-	/// zh: '每日提醒时间'
-	String get dailyTime => '每日提醒时间';
-
-	/// zh: '本地数据已保存，但通知更新失败，请检查通知权限'
-	String get notificationError => '本地数据已保存，但通知更新失败，请检查通知权限';
 
 	/// zh: '同步间隔过短，请一分钟后重试'
 	String get syncCooldown => '同步间隔过短，请一分钟后重试';
@@ -1272,9 +1245,6 @@ class Translations$homework$zh {
 	/// zh: '本地已处理'
 	String get localHandled => '本地已处理';
 
-	/// zh: '仅影响本机列表和提醒，不改变平台提交状态'
-	String get localHandledDescription => '仅影响本机列表和提醒，不改变平台提交状态';
-
 	/// zh: '保存失败，请重试'
 	String get saveError => '保存失败，请重试';
 
@@ -1325,9 +1295,6 @@ class Translations$homework$zh {
 
 	/// zh: '同步作业'
 	String get sync => '同步作业';
-
-	/// zh: '作业提醒设置更新失败，请检查通知权限'
-	String get settingsError => '作业提醒设置更新失败，请检查通知权限';
 
 	/// zh: '登录账号已变化或当前处于离线模式'
 	String get scopeChanged => '登录账号已变化或当前处于离线模式';
@@ -1392,30 +1359,6 @@ class Translations$homework$zh {
 	/// zh: '作业紧急天数无效'
 	String get invalidDays => '作业紧急天数无效';
 
-	/// zh: '无法保存作业提醒设置'
-	String get settingsSaveError => '无法保存作业提醒设置';
-
-	/// zh: '今天没有紧急作业'
-	String get emptyDaily => '今天没有紧急作业';
-
-	/// zh: '作业提醒'
-	String get reminderTitle => '作业提醒';
-
-	/// zh: '新作业与截止时间提醒'
-	String get channelDescription => '新作业与截止时间提醒';
-
-	/// zh: '作业通知尚未初始化'
-	String get notInitialized => '作业通知尚未初始化';
-
-	/// zh: '未授予通知权限'
-	String get permissionDenied => '未授予通知权限';
-
-	/// zh: '未授予精确闹钟权限，作业提醒可能延迟送达。'
-	String get inexactNotice => '未授予精确闹钟权限，作业提醒可能延迟送达。';
-
-	/// zh: '新作业'
-	String get newAssignment => '新作业';
-
 	/// zh: '未交 {pending} 项 · 重要且紧急 {important} 项'
 	String cardCounts({required Object pending, required Object important}) => '未交 ${pending} 项 · 重要且紧急 ${important} 项';
 
@@ -1434,18 +1377,6 @@ class Translations$homework$zh {
 	/// zh: '本地缓存 · 上次同步：{time}'
 	String lastSynced({required Object time}) => '本地缓存 · 上次同步：${time}';
 
-	/// zh: '重要且紧急 {important} 项，紧急 {urgent} 项'
-	String dailyCounts({required Object important, required Object urgent}) => '重要且紧急 ${important} 项，紧急 ${urgent} 项';
-
-	/// zh: '作业明天截止：{course}—{title}'
-	String dueTomorrow({required Object course, required Object title}) => '作业明天截止：${course}—${title}';
-
-	/// zh: '系统通知容量不足，已优先安排近期 {count} 条提醒；请定期打开作业页续排。'
-	String capacityNotice({required Object count}) => '系统通知容量不足，已优先安排近期 ${count} 条提醒；请定期打开作业页续排。';
-
-	/// zh: '{course}—{title}，截止 {deadline}'
-	String newAssignmentBody({required Object course, required Object title, required Object deadline}) => '${course}—${title}，截止 ${deadline}';
-
 	/// zh: '{course} 布置：{assigned} 截止：{deadline}'
 	String listDates({required Object course, required Object assigned, required Object deadline}) => '${course}\n布置：${assigned}\n截止：${deadline}';
 
@@ -1454,6 +1385,18 @@ class Translations$homework$zh {
 
 	/// zh: '{label} · {count}'
 	String groupCount({required Object label, required Object count}) => '${label} · ${count}';
+
+	/// zh: '作业分类设置'
+	String get classificationSettings => '作业分类设置';
+
+	/// zh: '作业设置更新失败，请重试'
+	String get settingsError => '作业设置更新失败，请重试';
+
+	/// zh: '作业设置更新失败，请重试'
+	String get settingsSaveError => '作业设置更新失败，请重试';
+
+	/// zh: '仅影响本机列表，不改变平台提交状态'
+	String get localHandledDescription => '仅影响本机列表，不改变平台提交状态';
 }
 
 // Path: library
@@ -6065,17 +6008,8 @@ extension on Translations {
 			'homepage.airconCard.error' => '空调状态获取失败',
 			'homepage.airconCard.openRemote' => '点击进入空调遥控',
 			'homework.title' => '作业',
-			'homework.debugTitle' => '作业提醒测试',
-			'homework.debugBody' => '虚拟课程—虚拟作业，仅用于测试本地通知',
-			'homework.debugHint' => '2秒后触发虚拟作业通知，点击通知打开作业页',
 			'homework.summary' => '作业概览',
 			'homework.openPlatform' => '在西电智课中打开',
-			'homework.notify' => '作业通知',
-			'homework.notifyEmpty' => '无紧急作业时也提醒',
-			'homework.notifyEmptyDescription' => '开启后，每日提醒“今天没有紧急作业”',
-			'homework.deadlineReminder' => '重要作业截止前一天提醒',
-			'homework.dailyTime' => '每日提醒时间',
-			'homework.notificationError' => '本地数据已保存，但通知更新失败，请检查通知权限',
 			'homework.syncCooldown' => '同步间隔过短，请一分钟后重试',
 			'homework.syncUnavailable' => '作业同步尚未接通，可在西电智课查看',
 			'homework.semesterSaveError' => '无法保存智课学期',
@@ -6097,7 +6031,6 @@ extension on Translations {
 			'homework.deadline' => '截止时间',
 			'homework.score' => '得分',
 			'homework.localHandled' => '本地已处理',
-			'homework.localHandledDescription' => '仅影响本机列表和提醒，不改变平台提交状态',
 			'homework.saveError' => '保存失败，请重试',
 			'homework.important' => '重要且紧急',
 			'homework.urgent' => '紧急',
@@ -6115,7 +6048,6 @@ extension on Translations {
 			'homework.noSyncData' => '尚无同步数据，下拉或点击同步读取当前学期作业。',
 			'homework.syncing' => '正在同步…',
 			'homework.sync' => '同步作业',
-			'homework.settingsError' => '作业提醒设置更新失败，请检查通知权限',
 			'homework.scopeChanged' => '登录账号已变化或当前处于离线模式',
 			'homework.redirectMissing' => '作业跳转地址缺失',
 			'homework.redirectLimit' => '作业页面跳转次数过多',
@@ -6137,27 +6069,19 @@ extension on Translations {
 			'homework.cacheSaveError' => '无法保存本地作业缓存',
 			'homework.handledSaveError' => '无法保存本地处理标记',
 			'homework.invalidDays' => '作业紧急天数无效',
-			'homework.settingsSaveError' => '无法保存作业提醒设置',
-			'homework.emptyDaily' => '今天没有紧急作业',
-			'homework.reminderTitle' => '作业提醒',
-			'homework.channelDescription' => '新作业与截止时间提醒',
-			'homework.notInitialized' => '作业通知尚未初始化',
-			'homework.permissionDenied' => '未授予通知权限',
-			'homework.inexactNotice' => '未授予精确闹钟权限，作业提醒可能延迟送达。',
-			'homework.newAssignment' => '新作业',
 			'homework.cardCounts' => ({required Object pending, required Object important}) => '未交 ${pending} 项 · 重要且紧急 ${important} 项',
 			'homework.cardDeadline' => ({required Object title, required Object deadline, required Object days}) => '${title} · ${deadline} · 剩余 ${days} 天',
 			'homework.daysLabel' => ({required Object days}) => '${days} 天',
 			'homework.urgentDaysDescription' => ({required Object days}) => '${days} 天 · 按日历日期计算，0 天表示截止当天',
 			'homework.importantDaysDescription' => ({required Object days}) => '${days} 天 · 不超过紧急天数，缩短紧急天数时同步缩短',
 			'homework.lastSynced' => ({required Object time}) => '本地缓存 · 上次同步：${time}',
-			'homework.dailyCounts' => ({required Object important, required Object urgent}) => '重要且紧急 ${important} 项，紧急 ${urgent} 项',
-			'homework.dueTomorrow' => ({required Object course, required Object title}) => '作业明天截止：${course}—${title}',
-			'homework.capacityNotice' => ({required Object count}) => '系统通知容量不足，已优先安排近期 ${count} 条提醒；请定期打开作业页续排。',
-			'homework.newAssignmentBody' => ({required Object course, required Object title, required Object deadline}) => '${course}—${title}，截止 ${deadline}',
 			'homework.listDates' => ({required Object course, required Object assigned, required Object deadline}) => '${course}\n布置：${assigned}\n截止：${deadline}',
 			'homework.scoreLine' => ({required Object score}) => '得分：${score}',
 			'homework.groupCount' => ({required Object label, required Object count}) => '${label} · ${count}',
+			'homework.classificationSettings' => '作业分类设置',
+			'homework.settingsError' => '作业设置更新失败，请重试',
+			'homework.settingsSaveError' => '作业设置更新失败，请重试',
+			'homework.localHandledDescription' => '仅影响本机列表，不改变平台提交状态',
 			'library.title' => '图书馆信息',
 			'library.borrowStateTitle' => '借书状态',
 			'library.searchBookTitle' => '查询藏书',
@@ -6512,8 +6436,6 @@ extension on Translations {
 			'setting.airconImeiCleared' => '空调 IMEI 已清除',
 			'setting.airconImeiInvalid' => '没有识别到有效的 15 位 IMEI',
 			'setting.airconImeiClear' => '清除',
-			_ => null,
-		} ?? switch (path) {
 			'setting.scanAirconQr' => '扫描空调二维码',
 			'setting.pickAirconQrImage' => '从相册选择二维码图片',
 			'setting.airconCameraUnavailable' => '当前平台不支持相机扫码，请选择二维码图片或手动输入 IMEI',
@@ -6533,6 +6455,8 @@ extension on Translations {
 			'setting.notificationPage.updateScheduleHint' => '根据最新的课程数据重新安排通知',
 			'setting.notificationPage.viewTheInstructions' => '查看使用说明',
 			'setting.notificationPage.viewTheInstructionsHint' => '查看更多使用说明确保您能看到程序发出的通知',
+			_ => null,
+		} ?? switch (path) {
 			'setting.notificationPage.deleteAllSchedule' => '删除通知日程',
 			'setting.notificationPage.deleteAllScheduleHint' => '这个操作会删除所有已经安排的日程，但是您可以再次点击更新通知日程来重新添加',
 			'setting.notificationPage.deleteAllSuccess' => '删除操作成功',

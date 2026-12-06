@@ -42,11 +42,6 @@ class _HomeworkBuilderState extends State<HomeworkBuilder>
         _scope = HomeworkRuntime.currentScope;
         _future = HomeworkRuntime.open();
       });
-      unawaited(
-        _future
-            .then((controller) => controller.rescheduleReminders())
-            .catchError((Object _) {}),
-      );
     }
   }
 

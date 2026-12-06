@@ -6,7 +6,6 @@ import 'package:synchronized/synchronized.dart';
 import 'package:watermeter/controller/homework_controller.dart';
 import 'package:watermeter/repository/ids_session/learning_session.dart';
 import 'package:watermeter/repository/preference.dart' as preference;
-import 'package:watermeter/repository/notification/homework_reminder_service.dart';
 
 class HomeworkRuntime {
   static final _lock = Lock();
@@ -34,9 +33,7 @@ class HomeworkRuntime {
         fetchSnapshot: () => LearningSession().getHomework(
           isCurrent: () => currentScope == scope,
         ),
-        updateNotifications: HomeworkReminderService.instance.update,
       );
-      await _controller!.rescheduleReminders();
     }
     return _controller!;
   });
@@ -52,6 +49,5 @@ class HomeworkRuntime {
             .toList()) {
       await prefs.remove(key);
     }
-    await HomeworkReminderService.instance.cancelHomeworkNotifications();
   });
 }
