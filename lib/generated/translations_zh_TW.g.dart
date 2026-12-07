@@ -1667,8 +1667,11 @@ class _Translations$ruisi$common$zh_TW extends Translations$ruisi$common$zh {
 	@override String get loggedOut => '已退出登錄';
 	@override String get submit => '提交';
 	@override String get uploadImage => '上傳圖片';
-	@override String get imageFileType => '僅支援 jpg、jpeg、png 圖片';
-	@override String get imageUploadHint => '檔案尺寸：大小不限制；可用副檔名：jpg, jpeg, png';
+	@override String get imageFileType => '僅支援 JPG、JPEG、PNG 格式的圖片';
+	@override String get imageUploadHint => '檔案大小不限；可用副檔名：jpg、jpeg、png';
+	@override String get imageUploadNotSupported => '目前板塊暫不支援上傳圖片';
+	@override String get imageReadFailed => '讀取圖片失敗';
+	@override String imageUploadFailed({required Object error}) => '圖片上傳失敗：${error}';
 }
 
 // Path: ruisi.about
@@ -3212,8 +3215,11 @@ extension on TranslationsZhTw {
 			'ruisi.common.loggedOut' => '已退出登錄',
 			'ruisi.common.submit' => '提交',
 			'ruisi.common.uploadImage' => '上傳圖片',
-			'ruisi.common.imageFileType' => '僅支援 jpg、jpeg、png 圖片',
-			'ruisi.common.imageUploadHint' => '檔案尺寸：大小不限制；可用副檔名：jpg, jpeg, png',
+			'ruisi.common.imageFileType' => '僅支援 JPG、JPEG、PNG 格式的圖片',
+			'ruisi.common.imageUploadHint' => '檔案大小不限；可用副檔名：jpg、jpeg、png',
+			'ruisi.common.imageUploadNotSupported' => '目前板塊暫不支援上傳圖片',
+			'ruisi.common.imageReadFailed' => '讀取圖片失敗',
+			'ruisi.common.imageUploadFailed' => ({required Object error}) => '圖片上傳失敗：${error}',
 			'ruisi.about.title' => '關於',
 			'ruisi.about.appName' => '睿思',
 			'ruisi.about.subtitle' => '西安電子科技大學校園論壇客戶端',
@@ -3537,11 +3543,11 @@ extension on TranslationsZhTw {
 			'setting.changeColorDialog.pink' => '櫻花粉',
 			'setting.changeBrightnessDialog.title' => '亮度設置',
 			'setting.changeBrightnessDialog.followSetting' => '跟隨系統',
-			_ => null,
-		} ?? switch (path) {
 			'setting.changeBrightnessDialog.dayMode' => '淺色',
 			'setting.changeBrightnessDialog.nightMode' => '深色',
 			'setting.changeSwiftDialog.title' => '課程偏移設置',
+			_ => null,
+		} ?? switch (path) {
 			'setting.changeSwiftDialog.inputHint' => '請在此輸入數字',
 			'setting.changeSwiftDialog.invalidNumber' => '請輸入有效的整數',
 			'setting.changeElectricityTitle' => '修改電費帳號',

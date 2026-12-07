@@ -82,9 +82,9 @@ class _NewPostPageState extends State<NewPostPage> {
 
   Future<void> _pickAndUploadImage() async {
     if (!_canUpload) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('当前板块暂不支持上传图片')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.t.ruisi.common.imageUploadNotSupported)),
+      );
       return;
     }
 
@@ -103,9 +103,9 @@ class _NewPostPageState extends State<NewPostPage> {
     final data = await file.readAsBytes();
     if (!mounted) return;
     if (data.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('读取图片失败')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.t.ruisi.common.imageReadFailed)),
+      );
       return;
     }
 
@@ -133,9 +133,11 @@ class _NewPostPageState extends State<NewPostPage> {
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('图片上传失败: $e')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(context.t.ruisi.common.imageUploadFailed(error: e)),
+        ),
+      );
     } finally {
       if (mounted) setState(() => _uploading = false);
     }

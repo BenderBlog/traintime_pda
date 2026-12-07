@@ -148,9 +148,9 @@ class _TopicDetailPageState extends State<TopicDetailPage> {
     final data = await file.readAsBytes();
     if (!mounted) return;
     if (data.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('读取图片失败')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.t.ruisi.common.imageReadFailed)),
+      );
       return;
     }
 
@@ -177,9 +177,11 @@ class _TopicDetailPageState extends State<TopicDetailPage> {
       });
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('图片上传失败: $e')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(context.t.ruisi.common.imageUploadFailed(error: e)),
+        ),
+      );
     } finally {
       if (mounted) setState(() => _replyUploading = false);
     }
@@ -371,7 +373,7 @@ class _TopicDetailPageState extends State<TopicDetailPage> {
                                       ),
                                     )
                                   : const Icon(Icons.image_outlined),
-                              tooltip: '上传图片',
+                              tooltip: context.t.ruisi.common.uploadImage,
                               onPressed: _replyUploading || _replySubmitting
                                   ? null
                                   : _pickReplyImage,
