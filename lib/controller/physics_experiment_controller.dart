@@ -181,7 +181,7 @@ class PhysicsExperimentController {
   });
 
   late final isFinishedPhysicsExperimentComputedSignal = computed(() {
-    final now = GlobalTimerController.i.currentTimeSignal.value.add(1.days);
+    final now = GlobalTimerController.i.currentTimeSignal.value;
     List<ExperimentData> toReturn = [];
 
     bool isQualified((DateTime, DateTime) timeRange) =>
@@ -199,7 +199,7 @@ class PhysicsExperimentController {
   });
 
   late final isNotStartedPhysicsExperimentComputedSignal = computed(() {
-    final now = GlobalTimerController.i.currentTimeSignal.value.add(1.days);
+    final now = GlobalTimerController.i.currentTimeSignal.value;
     List<ExperimentData> toReturn = [];
 
     bool isQualified((DateTime, DateTime) timeRange) =>
@@ -217,7 +217,7 @@ class PhysicsExperimentController {
   });
 
   late final isDoingPhysicsExperimentComputedSignal = computed(() {
-    final now = GlobalTimerController.i.currentTimeSignal.value.add(1.days);
+    final now = GlobalTimerController.i.currentTimeSignal.value;
     List<ExperimentData> toReturn = [];
 
     bool isQualified((DateTime, DateTime) timeRange) =>

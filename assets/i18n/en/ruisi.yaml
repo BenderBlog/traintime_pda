@@ -12,6 +12,12 @@ common:
   logout: Log out
   logged_out: Logged out
   submit: Submit
+  upload_image: Upload image
+  image_file_type: Only JPG, JPEG, and PNG images are supported
+  image_upload_hint: 'No file-size limit; allowed extensions: jpg, jpeg, png'
+  image_upload_not_supported: This forum does not support image uploads
+  image_read_failed: Failed to read the image
+  image_upload_failed: 'Image upload failed: {error}'
 about:
   title: About
   app_name: Ruisi

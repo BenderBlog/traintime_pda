@@ -137,7 +137,6 @@ class _ClassTableSheetState extends State<ClassTableSheet> {
             ClassTableTimeColumnLayout.of(context);
         final double timeColumnWidth = timeColumnLayout.width;
         final double blockUnit = classTableBlockUnit(
-          context,
           available,
           minimumUnit: timeColumnLayout.minimumBlockHeight,
         );

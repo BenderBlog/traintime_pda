@@ -91,12 +91,8 @@ const midRowHeight = 54.0;
 
 /// The shortest one of the 61 blocks of a day may get.
 ///
-/// A day is drawn with 61 blocks, of which a phone shows 48 at once, so a
-/// block measures `(height - midRowHeight) / 48`. In a short window — a
-/// floating window, a split screen, the landscape orientation — that would
-/// squeeze a class into a couple of pixels and the text of its card would be
-/// cut off, so the blocks keep this height and the table simply scrolls
-/// further instead.
+/// If the available grid height divided by 61 would make a block shorter
+/// than this, the grid keeps the minimum height and scrolls.
 const double minBlockUnitHeight = 9.0;
 
 /// The width below which a class card switches to smaller text.
