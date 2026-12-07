@@ -75,21 +75,65 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
+  Future<void> _removeSearchHistory(String keyword) async {
+    try {
+      final history = await _ruisiService.settings.removeSearchHistory(keyword);
+      if (mounted) setState(() => _searchHistory = history);
+    } catch (_) {}
+  }
+
+  Future<void> _clearSearchHistory() async {
+    try {
+      final history = await _ruisiService.settings.clearSearchHistory();
+      if (mounted) setState(() => _searchHistory = history);
+    } catch (_) {}
+  }
+
   @override
   Widget build(BuildContext context) {
     final historyView = _searchHistory.isEmpty
         ? Center(child: Text(context.t.ruisi.search.inputHint))
-        : ListView(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            children: _searchHistory
-                .map(
-                  (keyword) => ListTile(
-                    leading: const Icon(Icons.history),
-                    title: Text(keyword),
-                    onTap: () => _submitSearch(keyword),
-                  ),
-                )
-                .toList(),
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 8, 0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        context.t.ruisi.search.historyTitle,
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () => unawaited(_clearSearchHistory()),
+                      child: Text(context.t.ruisi.search.clearAll),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  children: _searchHistory
+                      .map(
+                        (keyword) => ListTile(
+                          leading: const Icon(Icons.history),
+                          title: Text(keyword),
+                          trailing: IconButton(
+                            tooltip: context.t.ruisi.search.deleteTooltip,
+                            icon: const Icon(Icons.close),
+                            onPressed: () =>
+                                unawaited(_removeSearchHistory(keyword)),
+                          ),
+                          onTap: () => _submitSearch(keyword),
+                        ),
+                      )
+                      .toList(),
+                ),
+              ),
+            ],
           );
 
     return Scaffold(

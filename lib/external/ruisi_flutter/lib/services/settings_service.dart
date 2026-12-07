@@ -82,6 +82,7 @@ class SettingsService {
     await _prefs.remove(_keyUsername);
     await _prefs.remove(_keyFormhash);
     await _prefs.remove(_keyPassword);
+    await _prefs.remove(_keySearchHistory);
   }
 
   Future<void> updateFormhash(String formhash) async {
@@ -103,5 +104,22 @@ class SettingsService {
 
     await _prefs.setString(_keySearchHistory, jsonEncode(history));
     return List.unmodifiable(history);
+  }
+
+  Future<List<String>> removeSearchHistory(String keyword) async {
+    final normalized = keyword.trim();
+    if (normalized.isEmpty) return searchHistory;
+
+    final current = searchHistory;
+    final history = current.where((item) => item != normalized).toList();
+    if (history.length == current.length) return current;
+
+    await _prefs.setString(_keySearchHistory, jsonEncode(history));
+    return List.unmodifiable(history);
+  }
+
+  Future<List<String>> clearSearchHistory() async {
+    await _prefs.remove(_keySearchHistory);
+    return const [];
   }
 }

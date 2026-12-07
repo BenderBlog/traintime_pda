@@ -1833,6 +1833,9 @@ class _Translations$ruisi$search$en extends Translations$ruisi$search$zh {
 	@override String get hint => 'Search topics...';
 	@override String get inputHint => 'Enter keywords to search';
 	@override String get noResults => 'No results';
+	@override String get historyTitle => 'Search history';
+	@override String get clearAll => 'Clear all';
+	@override String get deleteTooltip => 'Delete this entry';
 }
 
 // Path: ruisi.settings
@@ -3298,6 +3301,9 @@ extension on TranslationsEn {
 			'ruisi.search.hint' => 'Search topics...',
 			'ruisi.search.inputHint' => 'Enter keywords to search',
 			'ruisi.search.noResults' => 'No results',
+			'ruisi.search.historyTitle' => 'Search history',
+			'ruisi.search.clearAll' => 'Clear all',
+			'ruisi.search.deleteTooltip' => 'Delete this entry',
 			'ruisi.settings.title' => 'Settings',
 			'ruisi.settings.sectionProxy' => 'Proxy',
 			'ruisi.settings.proxyEnable' => 'Enable Proxy',

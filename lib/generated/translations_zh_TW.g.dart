@@ -1833,6 +1833,9 @@ class _Translations$ruisi$search$zh_TW extends Translations$ruisi$search$zh {
 	@override String get hint => '搜索帖子...';
 	@override String get inputHint => '輸入關鍵詞搜索';
 	@override String get noResults => '無搜索結果';
+	@override String get historyTitle => '搜索歷史';
+	@override String get clearAll => '全部清除';
+	@override String get deleteTooltip => '刪除此記錄';
 }
 
 // Path: ruisi.settings
@@ -3298,6 +3301,9 @@ extension on TranslationsZhTw {
 			'ruisi.search.hint' => '搜索帖子...',
 			'ruisi.search.inputHint' => '輸入關鍵詞搜索',
 			'ruisi.search.noResults' => '無搜索結果',
+			'ruisi.search.historyTitle' => '搜索歷史',
+			'ruisi.search.clearAll' => '全部清除',
+			'ruisi.search.deleteTooltip' => '刪除此記錄',
 			'ruisi.settings.title' => '設置',
 			'ruisi.settings.sectionProxy' => '代理',
 			'ruisi.settings.proxyEnable' => '啟用代理',
