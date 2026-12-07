@@ -3481,6 +3481,24 @@ class Translations$ruisi$common$zh {
 
 	/// zh: '提交'
 	String get submit => '提交';
+
+	/// zh: '上传图片'
+	String get uploadImage => '上传图片';
+
+	/// zh: '仅支持 JPG、JPEG、PNG 格式的图片'
+	String get imageFileType => '仅支持 JPG、JPEG、PNG 格式的图片';
+
+	/// zh: '文件大小不限；可用扩展名：jpg、jpeg、png'
+	String get imageUploadHint => '文件大小不限；可用扩展名：jpg、jpeg、png';
+
+	/// zh: '当前板块暂不支持上传图片'
+	String get imageUploadNotSupported => '当前板块暂不支持上传图片';
+
+	/// zh: '读取图片失败'
+	String get imageReadFailed => '读取图片失败';
+
+	/// zh: '图片上传失败：{error}'
+	String imageUploadFailed({required Object error}) => '图片上传失败：${error}';
 }
 
 // Path: ruisi.about
@@ -5894,6 +5912,12 @@ extension on Translations {
 			'ruisi.common.logout' => '退出登录',
 			'ruisi.common.loggedOut' => '已退出登录',
 			'ruisi.common.submit' => '提交',
+			'ruisi.common.uploadImage' => '上传图片',
+			'ruisi.common.imageFileType' => '仅支持 JPG、JPEG、PNG 格式的图片',
+			'ruisi.common.imageUploadHint' => '文件大小不限；可用扩展名：jpg、jpeg、png',
+			'ruisi.common.imageUploadNotSupported' => '当前板块暂不支持上传图片',
+			'ruisi.common.imageReadFailed' => '读取图片失败',
+			'ruisi.common.imageUploadFailed' => ({required Object error}) => '图片上传失败：${error}',
 			'ruisi.about.title' => '关于',
 			'ruisi.about.appName' => '睿思',
 			'ruisi.about.subtitle' => '西安电子科技大学校园论坛客户端',

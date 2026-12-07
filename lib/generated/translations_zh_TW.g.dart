@@ -1666,6 +1666,12 @@ class _Translations$ruisi$common$zh_TW extends Translations$ruisi$common$zh {
 	@override String get logout => '退出登錄';
 	@override String get loggedOut => '已退出登錄';
 	@override String get submit => '提交';
+	@override String get uploadImage => '上傳圖片';
+	@override String get imageFileType => '僅支援 JPG、JPEG、PNG 格式的圖片';
+	@override String get imageUploadHint => '檔案大小不限；可用副檔名：jpg、jpeg、png';
+	@override String get imageUploadNotSupported => '目前板塊暫不支援上傳圖片';
+	@override String get imageReadFailed => '讀取圖片失敗';
+	@override String imageUploadFailed({required Object error}) => '圖片上傳失敗：${error}';
 }
 
 // Path: ruisi.about
@@ -3208,6 +3214,12 @@ extension on TranslationsZhTw {
 			'ruisi.common.logout' => '退出登錄',
 			'ruisi.common.loggedOut' => '已退出登錄',
 			'ruisi.common.submit' => '提交',
+			'ruisi.common.uploadImage' => '上傳圖片',
+			'ruisi.common.imageFileType' => '僅支援 JPG、JPEG、PNG 格式的圖片',
+			'ruisi.common.imageUploadHint' => '檔案大小不限；可用副檔名：jpg、jpeg、png',
+			'ruisi.common.imageUploadNotSupported' => '目前板塊暫不支援上傳圖片',
+			'ruisi.common.imageReadFailed' => '讀取圖片失敗',
+			'ruisi.common.imageUploadFailed' => ({required Object error}) => '圖片上傳失敗：${error}',
 			'ruisi.about.title' => '關於',
 			'ruisi.about.appName' => '睿思',
 			'ruisi.about.subtitle' => '西安電子科技大學校園論壇客戶端',
