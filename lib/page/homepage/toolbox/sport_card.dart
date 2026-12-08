@@ -18,21 +18,21 @@ class SportCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SmallFunctionCard(
-      onPressed: () async {
-        bool isGood = true;
-        if (preference.getString(preference.Preference.sportPassword).isEmpty) {
-          isGood =
-              await showPasswordSettingSheet(
-                context: context,
-                preferenceKey: preference.Preference.sportPassword,
-                titleKey: 'setting.change_sport_title',
-              ) ??
-              false;
+      beforeNavigate: () async {
+        if (preference
+            .getString(preference.Preference.sportPassword)
+            .isNotEmpty) {
+          return true;
         }
-        if (context.mounted && isGood) {
-          context.pushReplacementNamed(Routes.sport);
-        }
+        final saved = await showPasswordSettingSheet(
+          context: context,
+          preferenceKey: preference.Preference.sportPassword,
+          titleKey: 'setting.change_sport_title',
+          waitForDismissal: true,
+        );
+        return saved ?? false;
       },
+      onPressed: () => context.pushReplacementNamed(Routes.sport),
       icon: MingCuteIcons.mgc_run_fill,
       name: context.t.homepage.toolbox.sport,
     );

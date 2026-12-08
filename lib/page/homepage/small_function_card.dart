@@ -2,6 +2,8 @@
 // Copyright 2025 Traintime PDA authors.
 // SPDX-License-Identifier: MPL-2.0
 
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'package:styled_widget/styled_widget.dart';
@@ -10,13 +12,19 @@ import 'package:watermeter/page/homepage/home_card_padding.dart';
 class SmallFunctionCard extends StatelessWidget {
   final IconData icon;
   final String name;
-  final void Function()? onPressed;
+  final FutureOr<void> Function()? onPressed;
+
+  /// If provided, await this check before capturing the card and navigating.
+  final FutureOr<bool> Function()? beforeNavigate;
+  final bool enableContainerTransform;
 
   const SmallFunctionCard({
     super.key,
     required this.icon,
     required this.name,
     this.onPressed,
+    this.beforeNavigate,
+    this.enableContainerTransform = true,
   });
 
   @override
@@ -32,6 +40,11 @@ class SmallFunctionCard extends StatelessWidget {
         ]
         .toColumn(mainAxisAlignment: MainAxisAlignment.center)
         .alignment(Alignment.center)
-        .withHomeCardStyle(context, onPressed: onPressed);
+        .withHomeCardStyle(
+          context,
+          onPressed: onPressed,
+          beforeNavigate: beforeNavigate,
+          enableContainerTransform: enableContainerTransform,
+        );
   }
 }
