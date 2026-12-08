@@ -4,12 +4,52 @@
 import 'package:watermeter/generated/translations.g.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:synchronized/synchronized.dart';
+import 'package:watermeter/repository/ids_session/learning_session.dart';
+import 'package:watermeter/repository/preference.dart' as preference;
 import 'package:watermeter/model/xidian_ids/homework.dart';
 import 'package:watermeter/repository/homework_store.dart';
 import 'package:watermeter/repository/homework_settings_store.dart';
 import 'package:watermeter/model/xidian_ids/homework_settings.dart';
 
 class HomeworkController extends ChangeNotifier {
+  static final _lock = Lock();
+  static HomeworkController? _shared;
+  static String? _scope;
+  static String get currentScope =>
+      '${preference.getString(preference.Preference.idsAccount)}|${preference.getString(preference.Preference.currentSemester)}';
+
+  static Future<HomeworkController> open() => _lock.synchronized(() async {
+    final account = preference.getString(preference.Preference.idsAccount);
+    final semester = preference.getString(
+      preference.Preference.currentSemester,
+    );
+    final scope = '$account|$semester';
+    final prefs = await SharedPreferences.getInstance();
+    if (_scope != scope || _shared == null) {
+      _shared?.dispose();
+      _shared = null;
+      _scope = scope;
+      await prefs.reload();
+      _shared = HomeworkController(
+        prefs: prefs,
+        account: account,
+        semester: semester,
+        refreshInterval: const Duration(minutes: 1),
+        isCurrent: () => currentScope == scope,
+      );
+    }
+    return _shared!;
+  });
+
+  static Future<void> clear() => _lock.synchronized(() async {
+    _shared?.dispose();
+    _shared = null;
+    _scope = null;
+    await HomeworkStore.clearAll(await SharedPreferences.getInstance());
+  });
+
+  final LearningSession session = LearningSession();
   HomeworkStore store;
   final SharedPreferences _prefs;
   final String _account;
@@ -66,16 +106,15 @@ class HomeworkController extends ChangeNotifier {
       return;
     }
     _lastAttempt = now;
-    if (fetch == null && fetchSnapshot == null) {
-      error = t.homework.syncUnavailable;
-      _notify();
-      return;
-    }
     loading = true;
     error = null;
     _notify();
     try {
-      final snapshot = await fetchSnapshot?.call();
+      final snapshot = fetchSnapshot != null
+          ? await fetchSnapshot!()
+          : fetch == null
+          ? await session.getHomework(isCurrent: () => isActive)
+          : null;
       final data = snapshot?.items ?? await fetch!();
       if (!isActive) return;
       final destination = snapshot == null

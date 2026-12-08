@@ -1,7 +1,7 @@
 // Copyright 2026 Traintime PDA Authours, originally by BenderBlog Rodriguez.
 // SPDX-License-Identifier: MPL-2.0
 
-import 'package:watermeter/repository/homework_runtime.dart';
+import 'package:watermeter/controller/homework_controller.dart';
 import 'package:watermeter/generated/translations.g.dart';
 import 'dart:io';
 
@@ -171,7 +171,7 @@ class CoreSection extends StatelessWidget {
 
                       /// Clean user information
                       try {
-                        await HomeworkRuntime.clear();
+                        await HomeworkController.clear();
                       } catch (e, s) {
                         log.error('退出登录时作业本地数据清理失败：$e', s);
                       }

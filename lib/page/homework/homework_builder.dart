@@ -5,7 +5,6 @@ import 'package:watermeter/generated/translations.g.dart';
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:watermeter/controller/homework_controller.dart';
-import 'package:watermeter/repository/homework_runtime.dart';
 
 class HomeworkBuilder extends StatefulWidget {
   final Widget Function(BuildContext, HomeworkController) builder;
@@ -16,8 +15,8 @@ class HomeworkBuilder extends StatefulWidget {
 
 class _HomeworkBuilderState extends State<HomeworkBuilder>
     with WidgetsBindingObserver {
-  late Future<HomeworkController> _future = HomeworkRuntime.open();
-  String _scope = HomeworkRuntime.currentScope;
+  late Future<HomeworkController> _future = HomeworkController.open();
+  String _scope = HomeworkController.currentScope;
   Timer? _timer;
   @override
   void initState() {
@@ -26,9 +25,9 @@ class _HomeworkBuilderState extends State<HomeworkBuilder>
     _timer = Timer.periodic(const Duration(minutes: 1), (_) {
       if (mounted) {
         setState(() {
-          if (_scope != HomeworkRuntime.currentScope) {
-            _scope = HomeworkRuntime.currentScope;
-            _future = HomeworkRuntime.open();
+          if (_scope != HomeworkController.currentScope) {
+            _scope = HomeworkController.currentScope;
+            _future = HomeworkController.open();
           }
         });
       }
@@ -39,8 +38,8 @@ class _HomeworkBuilderState extends State<HomeworkBuilder>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       setState(() {
-        _scope = HomeworkRuntime.currentScope;
-        _future = HomeworkRuntime.open();
+        _scope = HomeworkController.currentScope;
+        _future = HomeworkController.open();
       });
     }
   }

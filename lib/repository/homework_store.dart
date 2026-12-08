@@ -14,6 +14,16 @@ class HomeworkCache {
 }
 
 class HomeworkStore {
+  static Future<void> clearAll(SharedPreferences prefs) async {
+    for (final key
+        in prefs
+            .getKeys()
+            .where((key) => key.startsWith('homework.'))
+            .toList()) {
+      await prefs.remove(key);
+    }
+  }
+
   final SharedPreferences prefs;
   final String _key;
   HomeworkStore(this.prefs, {required String account, required String semester})
