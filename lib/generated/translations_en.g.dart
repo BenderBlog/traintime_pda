@@ -54,6 +54,7 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$experimentController$en experimentController = _Translations$experimentController$en._(_root);
 	@override late final _Translations$guessBook$en guessBook = _Translations$guessBook$en._(_root);
 	@override late final _Translations$homepage$en homepage = _Translations$homepage$en._(_root);
+	@override late final _Translations$homework$en homework = _Translations$homework$en._(_root);
 	@override late final _Translations$library$en library = _Translations$library$en._(_root);
 	@override late final _Translations$libraryCard$en libraryCard = _Translations$libraryCard$en._(_root);
 	@override late final _Translations$login$en login = _Translations$login$en._(_root);
@@ -544,6 +545,90 @@ class _Translations$homepage$en extends Translations$homepage$zh {
 	@override late final _Translations$homepage$schoolNet$en schoolNet = _Translations$homepage$schoolNet$en._(_root);
 	@override late final _Translations$homepage$clubPromotion$en clubPromotion = _Translations$homepage$clubPromotion$en._(_root);
 	@override late final _Translations$homepage$airconCard$en airconCard = _Translations$homepage$airconCard$en._(_root);
+}
+
+// Path: homework
+class _Translations$homework$en extends Translations$homework$zh {
+	_Translations$homework$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Assignments';
+	@override String get summary => 'Assignment overview';
+	@override String get openPlatform => 'Open in Xidian Learning';
+	@override String get syncCooldown => 'Please wait one minute before syncing again';
+	@override String get syncUnavailable => 'Assignment sync is unavailable. View assignments in Xidian Learning.';
+	@override String get semesterSaveError => 'Could not save the learning-platform semester';
+	@override String get syncFailed => 'Sync failed. Please try again later.';
+	@override String get syncCached => 'Sync failed. Showing the last cached data.';
+	@override String get cacheReadError => 'Could not read local assignment data';
+	@override String get notSynced => 'Assignments · Not synced yet';
+	@override String get tapToView => 'Tap to view assignments';
+	@override String get noUrgent => 'No urgent assignments';
+	@override String get openError => 'Could not open Xidian Learning. Please try again later.';
+	@override String get detailTitle => 'Assignment information';
+	@override String get course => 'Course';
+	@override String get platformStatus => 'Platform status';
+	@override String get pending => 'Not submitted';
+	@override String get submitted => 'Awaiting grading';
+	@override String get completed => 'Completed';
+	@override String get unknown => 'Unknown';
+	@override String get assignedAt => 'Assigned at';
+	@override String get deadline => 'Due at';
+	@override String get score => 'Score';
+	@override String get localHandled => 'Handled locally';
+	@override String get saveError => 'Could not save. Please try again.';
+	@override String get important => 'Important and urgent';
+	@override String get urgent => 'Urgent';
+	@override String get otherPending => 'Other pending assignments';
+	@override String get overdue => 'Overdue';
+	@override String get handled => 'Handled';
+	@override String get unknownStatus => 'Unknown status';
+	@override String get search => 'Search assignment titles';
+	@override String get allCourses => 'All courses';
+	@override String get allExceptOverdue => 'All (excluding overdue)';
+	@override String get noMatches => 'No matching assignments';
+	@override String get importantDaysTitle => 'Days before required assignments become important and urgent';
+	@override String get urgentDaysTitle => 'Days before assignments become urgent';
+	@override String get dueToday => 'Due date only';
+	@override String get noSyncData => 'No synced data. Pull down or tap Sync to load this semester\'s assignments.';
+	@override String get syncing => 'Syncing…';
+	@override String get sync => 'Sync assignments';
+	@override String get scopeChanged => 'The signed-in account has changed or the app is offline';
+	@override String get redirectMissing => 'Assignment redirect URL is missing';
+	@override String get redirectLimit => 'Too many assignment page redirects';
+	@override String get syncError => 'Assignment sync failed';
+	@override String get invalidRoute => 'Assignment URL is not a supported read-only endpoint';
+	@override String get semesterUnknown => 'Could not identify the current learning-platform semester';
+	@override String get coursesMissing => 'Could not load this semester\'s courses';
+	@override String get courseLinkMissing => 'Course link is missing';
+	@override String get courseIdentityMissing => 'Course ID or name is missing';
+	@override String get courseParametersMissing => 'Course parameters are missing. Please sync again.';
+	@override String get courseMismatch => 'Course page does not match the request';
+	@override String get assignmentLinkMissing => 'Assignment link is missing';
+	@override String get listsMismatch => 'Assignment lists do not match. Please try again later.';
+	@override String get datesUnrecognized => 'Could not parse the assignment dates list';
+	@override String get dateIdInvalid => 'Assignment date IDs are missing or duplicated';
+	@override String get dateInvalid => 'Invalid assignment date format';
+	@override String get listUnrecognized => 'Could not parse the assignment list';
+	@override String get itemIncomplete => 'Assignment ID, title or status is missing';
+	@override String get cacheSaveError => 'Could not save the local assignment cache';
+	@override String get handledSaveError => 'Could not save the local handled status';
+	@override String get invalidDays => 'Invalid assignment urgency days';
+	@override String cardCounts({required Object pending, required Object important}) => 'Pending ${pending} · Important and urgent ${important}';
+	@override String cardDeadline({required Object title, required Object deadline, required Object days}) => '${title} · ${deadline} · ${days} days left';
+	@override String daysLabel({required Object days}) => '${days} days';
+	@override String urgentDaysDescription({required Object days}) => '${days} days · Calendar days; 0 means the due date';
+	@override String importantDaysDescription({required Object days}) => '${days} days · Limited to urgency days; reduced together when needed';
+	@override String lastSynced({required Object time}) => 'Local cache · Last synced: ${time}';
+	@override String listDates({required Object course, required Object assigned, required Object deadline}) => '${course}\nAssigned: ${assigned}\nDue: ${deadline}';
+	@override String scoreLine({required Object score}) => 'Score: ${score}';
+	@override String groupCount({required Object label, required Object count}) => '${label} · ${count}';
+	@override String get classificationSettings => 'Assignment classification';
+	@override String get settingsError => 'Could not update assignment settings. Please try again.';
+	@override String get settingsSaveError => 'Could not update assignment settings. Please try again.';
+	@override String get localHandledDescription => 'Only affects this device\'s list, not the platform submission status';
 }
 
 // Path: library
@@ -3092,6 +3177,81 @@ extension on TranslationsEn {
 			'homepage.airconCard.fetching' => 'Fetching aircon status',
 			'homepage.airconCard.error' => 'Unable to fetch aircon status',
 			'homepage.airconCard.openRemote' => 'Tap to open the aircon remote',
+			'homework.title' => 'Assignments',
+			'homework.summary' => 'Assignment overview',
+			'homework.openPlatform' => 'Open in Xidian Learning',
+			'homework.syncCooldown' => 'Please wait one minute before syncing again',
+			'homework.syncUnavailable' => 'Assignment sync is unavailable. View assignments in Xidian Learning.',
+			'homework.semesterSaveError' => 'Could not save the learning-platform semester',
+			'homework.syncFailed' => 'Sync failed. Please try again later.',
+			'homework.syncCached' => 'Sync failed. Showing the last cached data.',
+			'homework.cacheReadError' => 'Could not read local assignment data',
+			'homework.notSynced' => 'Assignments · Not synced yet',
+			'homework.tapToView' => 'Tap to view assignments',
+			'homework.noUrgent' => 'No urgent assignments',
+			'homework.openError' => 'Could not open Xidian Learning. Please try again later.',
+			'homework.detailTitle' => 'Assignment information',
+			'homework.course' => 'Course',
+			'homework.platformStatus' => 'Platform status',
+			'homework.pending' => 'Not submitted',
+			'homework.submitted' => 'Awaiting grading',
+			'homework.completed' => 'Completed',
+			'homework.unknown' => 'Unknown',
+			'homework.assignedAt' => 'Assigned at',
+			'homework.deadline' => 'Due at',
+			'homework.score' => 'Score',
+			'homework.localHandled' => 'Handled locally',
+			'homework.saveError' => 'Could not save. Please try again.',
+			'homework.important' => 'Important and urgent',
+			'homework.urgent' => 'Urgent',
+			'homework.otherPending' => 'Other pending assignments',
+			'homework.overdue' => 'Overdue',
+			'homework.handled' => 'Handled',
+			'homework.unknownStatus' => 'Unknown status',
+			'homework.search' => 'Search assignment titles',
+			'homework.allCourses' => 'All courses',
+			'homework.allExceptOverdue' => 'All (excluding overdue)',
+			'homework.noMatches' => 'No matching assignments',
+			'homework.importantDaysTitle' => 'Days before required assignments become important and urgent',
+			'homework.urgentDaysTitle' => 'Days before assignments become urgent',
+			'homework.dueToday' => 'Due date only',
+			'homework.noSyncData' => 'No synced data. Pull down or tap Sync to load this semester\'s assignments.',
+			'homework.syncing' => 'Syncing…',
+			'homework.sync' => 'Sync assignments',
+			'homework.scopeChanged' => 'The signed-in account has changed or the app is offline',
+			'homework.redirectMissing' => 'Assignment redirect URL is missing',
+			'homework.redirectLimit' => 'Too many assignment page redirects',
+			'homework.syncError' => 'Assignment sync failed',
+			'homework.invalidRoute' => 'Assignment URL is not a supported read-only endpoint',
+			'homework.semesterUnknown' => 'Could not identify the current learning-platform semester',
+			'homework.coursesMissing' => 'Could not load this semester\'s courses',
+			'homework.courseLinkMissing' => 'Course link is missing',
+			'homework.courseIdentityMissing' => 'Course ID or name is missing',
+			'homework.courseParametersMissing' => 'Course parameters are missing. Please sync again.',
+			'homework.courseMismatch' => 'Course page does not match the request',
+			'homework.assignmentLinkMissing' => 'Assignment link is missing',
+			'homework.listsMismatch' => 'Assignment lists do not match. Please try again later.',
+			'homework.datesUnrecognized' => 'Could not parse the assignment dates list',
+			'homework.dateIdInvalid' => 'Assignment date IDs are missing or duplicated',
+			'homework.dateInvalid' => 'Invalid assignment date format',
+			'homework.listUnrecognized' => 'Could not parse the assignment list',
+			'homework.itemIncomplete' => 'Assignment ID, title or status is missing',
+			'homework.cacheSaveError' => 'Could not save the local assignment cache',
+			'homework.handledSaveError' => 'Could not save the local handled status',
+			'homework.invalidDays' => 'Invalid assignment urgency days',
+			'homework.cardCounts' => ({required Object pending, required Object important}) => 'Pending ${pending} · Important and urgent ${important}',
+			'homework.cardDeadline' => ({required Object title, required Object deadline, required Object days}) => '${title} · ${deadline} · ${days} days left',
+			'homework.daysLabel' => ({required Object days}) => '${days} days',
+			'homework.urgentDaysDescription' => ({required Object days}) => '${days} days · Calendar days; 0 means the due date',
+			'homework.importantDaysDescription' => ({required Object days}) => '${days} days · Limited to urgency days; reduced together when needed',
+			'homework.lastSynced' => ({required Object time}) => 'Local cache · Last synced: ${time}',
+			'homework.listDates' => ({required Object course, required Object assigned, required Object deadline}) => '${course}\nAssigned: ${assigned}\nDue: ${deadline}',
+			'homework.scoreLine' => ({required Object score}) => 'Score: ${score}',
+			'homework.groupCount' => ({required Object label, required Object count}) => '${label} · ${count}',
+			'homework.classificationSettings' => 'Assignment classification',
+			'homework.settingsError' => 'Could not update assignment settings. Please try again.',
+			'homework.settingsSaveError' => 'Could not update assignment settings. Please try again.',
+			'homework.localHandledDescription' => 'Only affects this device\'s list, not the platform submission status',
 			'library.title' => 'Library Information',
 			'library.borrowStateTitle' => 'Borrowing Status',
 			'library.searchBookTitle' => 'Search Books',
@@ -3465,6 +3625,8 @@ extension on TranslationsEn {
 			'setting.notificationPage.loadFailed' => ({required Object error}) => 'Failed to load settings: ${error}',
 			'setting.notificationPage.functionSection' => 'Notification Function',
 			'setting.notificationPage.enableNotification' => 'Enable Pre-class Reminders',
+			_ => null,
+		} ?? switch (path) {
 			'setting.notificationPage.notificationScheduled' => ({required Object count}) => '${count} notifications scheduled',
 			'setting.notificationPage.notificationDisabledHint' => 'All scheduled notifications will be cancelled when disabled',
 			'setting.notificationPage.updateSchedule' => 'Update Notification Schedule',
@@ -3546,8 +3708,6 @@ extension on TranslationsEn {
 			'setting.changeBrightnessDialog.dayMode' => 'Light',
 			'setting.changeBrightnessDialog.nightMode' => 'Dark',
 			'setting.changeSwiftDialog.title' => 'Class schedule offset setting',
-			_ => null,
-		} ?? switch (path) {
 			'setting.changeSwiftDialog.inputHint' => 'Please input number here',
 			'setting.changeSwiftDialog.invalidNumber' => 'Please enter a valid whole number',
 			'setting.changeElectricityTitle' => 'Modify electricity account',
