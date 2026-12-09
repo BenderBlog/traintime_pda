@@ -3716,6 +3716,24 @@ class Translations$ruisi$common$zh {
 
 	/// zh: '提交'
 	String get submit => '提交';
+
+	/// zh: '上传图片'
+	String get uploadImage => '上传图片';
+
+	/// zh: '仅支持 JPG、JPEG、PNG 格式的图片'
+	String get imageFileType => '仅支持 JPG、JPEG、PNG 格式的图片';
+
+	/// zh: '文件大小不限；可用扩展名：jpg、jpeg、png'
+	String get imageUploadHint => '文件大小不限；可用扩展名：jpg、jpeg、png';
+
+	/// zh: '当前板块暂不支持上传图片'
+	String get imageUploadNotSupported => '当前板块暂不支持上传图片';
+
+	/// zh: '读取图片失败'
+	String get imageReadFailed => '读取图片失败';
+
+	/// zh: '图片上传失败：{error}'
+	String imageUploadFailed({required Object error}) => '图片上传失败：${error}';
 }
 
 // Path: ruisi.about
@@ -6204,6 +6222,12 @@ extension on Translations {
 			'ruisi.common.logout' => '退出登录',
 			'ruisi.common.loggedOut' => '已退出登录',
 			'ruisi.common.submit' => '提交',
+			'ruisi.common.uploadImage' => '上传图片',
+			'ruisi.common.imageFileType' => '仅支持 JPG、JPEG、PNG 格式的图片',
+			'ruisi.common.imageUploadHint' => '文件大小不限；可用扩展名：jpg、jpeg、png',
+			'ruisi.common.imageUploadNotSupported' => '当前板块暂不支持上传图片',
+			'ruisi.common.imageReadFailed' => '读取图片失败',
+			'ruisi.common.imageUploadFailed' => ({required Object error}) => '图片上传失败：${error}',
 			'ruisi.about.title' => '关于',
 			'ruisi.about.appName' => '睿思',
 			'ruisi.about.subtitle' => '西安电子科技大学校园论坛客户端',
@@ -6449,14 +6473,14 @@ extension on Translations {
 			'setting.notificationPage.loadFailed' => ({required Object error}) => '加载设置失败: ${error}',
 			'setting.notificationPage.functionSection' => '通知功能',
 			'setting.notificationPage.enableNotification' => '启用课前通知',
+			_ => null,
+		} ?? switch (path) {
 			'setting.notificationPage.notificationScheduled' => ({required Object count}) => '已安排 ${count} 个通知',
 			'setting.notificationPage.notificationDisabledHint' => '关闭后将取消所有已安排的通知',
 			'setting.notificationPage.updateSchedule' => '更新通知日程',
 			'setting.notificationPage.updateScheduleHint' => '根据最新的课程数据重新安排通知',
 			'setting.notificationPage.viewTheInstructions' => '查看使用说明',
 			'setting.notificationPage.viewTheInstructionsHint' => '查看更多使用说明确保您能看到程序发出的通知',
-			_ => null,
-		} ?? switch (path) {
 			'setting.notificationPage.deleteAllSchedule' => '删除通知日程',
 			'setting.notificationPage.deleteAllScheduleHint' => '这个操作会删除所有已经安排的日程，但是您可以再次点击更新通知日程来重新添加',
 			'setting.notificationPage.deleteAllSuccess' => '删除操作成功',

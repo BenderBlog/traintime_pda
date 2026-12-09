@@ -12,7 +12,6 @@ import 'package:watermeter/page/classtable/class_table_view/class_table_time_col
 import 'package:watermeter/page/classtable/class_table_view/glass_blur.dart';
 import 'package:watermeter/page/classtable/model/style_config/glass_style_config.dart';
 import 'package:watermeter/page/classtable/model/classtable_constant.dart';
-import 'package:watermeter/page/public_widget/public_widget.dart';
 
 /// The height of one of the 61 blocks of a day.
 ///
@@ -23,14 +22,8 @@ import 'package:watermeter/page/public_widget/public_widget.dart';
 /// screen, the landscape orientation — scaling alone would squeeze a class into a couple of pixels
 /// and the text of its card would be cut off; the table then grows past the window and scrolls
 /// instead. The time line measures the least room its own labels need and hands it in.
-double classTableBlockUnit(
-  BuildContext context,
-  double available, {
-  double minimumUnit = 0,
-}) => math.max(
-  (available - midRowHeight) / (isPhone(context) ? 48 : 61),
-  minimumUnit,
-);
+double classTableBlockUnit(double available, {double minimumUnit = 0}) =>
+    math.max((available - midRowHeight) / 61, minimumUnit);
 
 /// The time line: the period numbers with their start and end times.
 ///

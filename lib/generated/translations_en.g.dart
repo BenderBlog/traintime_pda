@@ -1751,6 +1751,12 @@ class _Translations$ruisi$common$en extends Translations$ruisi$common$zh {
 	@override String get logout => 'Log out';
 	@override String get loggedOut => 'Logged out';
 	@override String get submit => 'Submit';
+	@override String get uploadImage => 'Upload image';
+	@override String get imageFileType => 'Only JPG, JPEG, and PNG images are supported';
+	@override String get imageUploadHint => 'No file-size limit; allowed extensions: jpg, jpeg, png';
+	@override String get imageUploadNotSupported => 'This forum does not support image uploads';
+	@override String get imageReadFailed => 'Failed to read the image';
+	@override String imageUploadFailed({required Object error}) => 'Image upload failed: ${error}';
 }
 
 // Path: ruisi.about
@@ -3368,6 +3374,12 @@ extension on TranslationsEn {
 			'ruisi.common.logout' => 'Log out',
 			'ruisi.common.loggedOut' => 'Logged out',
 			'ruisi.common.submit' => 'Submit',
+			'ruisi.common.uploadImage' => 'Upload image',
+			'ruisi.common.imageFileType' => 'Only JPG, JPEG, and PNG images are supported',
+			'ruisi.common.imageUploadHint' => 'No file-size limit; allowed extensions: jpg, jpeg, png',
+			'ruisi.common.imageUploadNotSupported' => 'This forum does not support image uploads',
+			'ruisi.common.imageReadFailed' => 'Failed to read the image',
+			'ruisi.common.imageUploadFailed' => ({required Object error}) => 'Image upload failed: ${error}',
 			'ruisi.about.title' => 'About',
 			'ruisi.about.appName' => 'Ruisi',
 			'ruisi.about.subtitle' => 'Xidian University Campus Forum Client',
@@ -3613,14 +3625,14 @@ extension on TranslationsEn {
 			'setting.notificationPage.loadFailed' => ({required Object error}) => 'Failed to load settings: ${error}',
 			'setting.notificationPage.functionSection' => 'Notification Function',
 			'setting.notificationPage.enableNotification' => 'Enable Pre-class Reminders',
+			_ => null,
+		} ?? switch (path) {
 			'setting.notificationPage.notificationScheduled' => ({required Object count}) => '${count} notifications scheduled',
 			'setting.notificationPage.notificationDisabledHint' => 'All scheduled notifications will be cancelled when disabled',
 			'setting.notificationPage.updateSchedule' => 'Update Notification Schedule',
 			'setting.notificationPage.updateScheduleHint' => 'Reschedule notifications based on the latest course data',
 			'setting.notificationPage.deleteAllSchedule' => 'Delete All Scheduled Reminder',
 			'setting.notificationPage.deleteAllScheduleHint' => 'This action will delete all scheduled events, but you can click \'Update Notification Schedule\' again to re-add them.',
-			_ => null,
-		} ?? switch (path) {
 			'setting.notificationPage.deleteAllSuccess' => 'Delete successfully',
 			'setting.notificationPage.viewTheInstructions' => 'View the instructions',
 			'setting.notificationPage.viewTheInstructionsHint' => 'Check more instructions to ensure that you can see the notifications sent by the program',
