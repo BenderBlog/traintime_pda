@@ -160,7 +160,9 @@ class _ClassTableSheetState extends State<ClassTableSheet> {
             /// glow, because the stretch scales its child and a scaled subtree breaks every backdrop
             /// filter inside it — the frost would blink out on each top and bottom pull.
             ScrollConfiguration(
-              behavior: const _ClassTableScrollBehavior(),
+              behavior: const _ClassTableScrollBehavior().copyWith(
+                dragDevices: ScrollConfiguration.of(context).dragDevices,
+              ),
               child: SingleChildScrollView(
                 controller: _verticalControl,
                 physics: !widget.enableVerticalScrolling
