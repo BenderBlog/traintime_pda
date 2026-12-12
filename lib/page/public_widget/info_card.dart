@@ -36,16 +36,20 @@ class InfoCard extends StatelessWidget {
                     color: Theme.of(context).colorScheme.onPrimary,
                     size: 20,
                   ).padding(right: 12),
-                Text(
-                  title,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.onPrimary,
-                    textBaseline: TextBaseline.ideographic,
-                    fontSize: 16,
+                Expanded(
+                  child: Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: Theme.of(context).colorScheme.onPrimary,
+                      textBaseline: TextBaseline.ideographic,
+                      fontSize: 16,
+                    ),
                   ),
                 ),
                 if (onTap != null) ...[
-                  const Spacer(),
+                  const SizedBox(width: 8),
                   FilledButton.icon(
                     onPressed: onTap,
                     icon: Icon(icon!, size: 20),
