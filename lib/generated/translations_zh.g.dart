@@ -3819,6 +3819,15 @@ class Translations$ruisi$search$zh {
 
 	/// zh: '无搜索结果'
 	String get noResults => '无搜索结果';
+
+	/// zh: '搜索历史'
+	String get historyTitle => '搜索历史';
+
+	/// zh: '全部清除'
+	String get clearAll => '全部清除';
+
+	/// zh: '删除这条记录'
+	String get deleteTooltip => '删除这条记录';
 }
 
 // Path: ruisi.settings
@@ -6008,6 +6017,9 @@ extension on Translations {
 			'ruisi.search.hint' => '搜索帖子...',
 			'ruisi.search.inputHint' => '输入关键词搜索',
 			'ruisi.search.noResults' => '无搜索结果',
+			'ruisi.search.historyTitle' => '搜索历史',
+			'ruisi.search.clearAll' => '全部清除',
+			'ruisi.search.deleteTooltip' => '删除这条记录',
 			'ruisi.settings.title' => '设置',
 			'ruisi.settings.sectionProxy' => '代理',
 			'ruisi.settings.proxyEnable' => '启用代理',

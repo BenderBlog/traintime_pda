@@ -132,6 +132,9 @@ search:
   hint: 搜索帖子...
   input_hint: 輸入關鍵詞搜索
   no_results: 無搜索結果
+  history_title: 搜索歷史
+  clear_all: 全部清除
+  delete_tooltip: 刪除此記錄
 settings:
   title: 設置
   section_proxy: 代理

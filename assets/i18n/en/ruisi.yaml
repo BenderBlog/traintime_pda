@@ -138,6 +138,9 @@ search:
   hint: Search topics...
   input_hint: Enter keywords to search
   no_results: No results
+  history_title: Search history
+  clear_all: Clear all
+  delete_tooltip: Delete this entry
 settings:
   title: Settings
   section_proxy: Proxy
