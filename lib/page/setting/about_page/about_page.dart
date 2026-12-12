@@ -130,31 +130,44 @@ class _AboutPageState extends State<AboutPage> {
                     remainingWidget: [
                       Padding(
                         padding: const EdgeInsets.only(top: 4),
-                        child: Row(
-                          spacing: 8,
+                        child: Column(
                           children: [
-                            Expanded(
-                              child: M3EButton(
-                                style: M3EButtonStyle.tonal,
-                                onPressed: () => launchUrl(
-                                  Uri.parse(urlPingu),
-                                  mode: LaunchMode.externalApplication,
+                            Row(
+                              spacing: 8,
+                              children: [
+                                Expanded(
+                                  child: M3EButton(
+                                    style: M3EButtonStyle.tonal,
+                                    onPressed: () => launchUrl(
+                                      Uri.parse(urlPingu),
+                                      mode: LaunchMode.externalApplication,
+                                    ),
+                                    child: const Text('Pingu Family'),
+                                  ),
                                 ),
-                                child: const Text('Pingu'),
-                              ),
-                            ),
-                            Expanded(
-                              child: M3EButton(
-                                style: M3EButtonStyle.tonal,
-                                onPressed: () => launchUrl(
-                                  Uri.parse(urlAnotherPenguin),
-                                  mode: LaunchMode.externalApplication,
+                                Expanded(
+                                  child: M3EButton(
+                                    style: M3EButtonStyle.tonal,
+                                    onPressed: () => launchUrl(
+                                      Uri.parse(urlAnotherPenguin),
+                                      mode: LaunchMode.externalApplication,
+                                    ),
+                                    child: const Text('Penguin Squad'),
+                                  ),
                                 ),
-                                child: const Text('Penguin Squad'),
-                              ),
+                              ],
                             ),
                           ],
                         ),
+                      ),
+                      SizedBox(height: 8),
+                      M3EButton(
+                        style: M3EButtonStyle.tonal,
+                        onPressed: () => launchUrl(
+                          Uri.parse(urlSavePenguin),
+                          mode: LaunchMode.externalApplication,
+                        ),
+                        child: const Text('Save Penguins!'),
                       ),
                     ],
                   ),

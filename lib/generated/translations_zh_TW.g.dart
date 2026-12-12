@@ -2263,6 +2263,7 @@ class _Translations$setting$aboutPage$zh_TW extends Translations$setting$aboutPa
 	@override String get lqsyH => '支持：推文宣傳圖片製作';
 	@override String get lsy223622 => '設計：iOS 和 Android 圖標 / 支持：冠名 XDYou';
 	@override String get lumdust => '開發：校園通知查詢';
+	@override String get muhan => '開發：優化課表高度，盡量完整顯示全天課程';
 	@override String get mrbrilliant2046 => '支持：提供網絡服務使用說明文檔 / 國際化：優化英語翻譯';
 	@override String get nancunchild => '開發：圖書館搜索功能 / 國際化：優化英語翻譯';
 	@override String get nkanf => '開發：課程表時間進度展示（初版方案） / 支持：MacOS 構建支持';
@@ -3543,6 +3544,8 @@ extension on TranslationsZhTw {
 			'setting.changeColorDialog.title' => '顏色設置',
 			'setting.changeColorDialog.kDefault' => '默認顏色',
 			'setting.changeColorDialog.blue' => '聰明藍',
+			_ => null,
+		} ?? switch (path) {
 			'setting.changeColorDialog.deepPurple' => '基佬紫',
 			'setting.changeColorDialog.green' => '春風綠',
 			'setting.changeColorDialog.orange' => '明日香橙',
@@ -3552,8 +3555,6 @@ extension on TranslationsZhTw {
 			'setting.changeBrightnessDialog.dayMode' => '淺色',
 			'setting.changeBrightnessDialog.nightMode' => '深色',
 			'setting.changeSwiftDialog.title' => '課程偏移設置',
-			_ => null,
-		} ?? switch (path) {
 			'setting.changeSwiftDialog.inputHint' => '請在此輸入數字',
 			'setting.changeSwiftDialog.invalidNumber' => '請輸入有效的整數',
 			'setting.changeElectricityTitle' => '修改電費帳號',
@@ -3656,6 +3657,7 @@ extension on TranslationsZhTw {
 			'setting.aboutPage.lqsyH' => '支持：推文宣傳圖片製作',
 			'setting.aboutPage.lsy223622' => '設計：iOS 和 Android 圖標 / 支持：冠名 XDYou',
 			'setting.aboutPage.lumdust' => '開發：校園通知查詢',
+			'setting.aboutPage.muhan' => '開發：優化課表高度，盡量完整顯示全天課程',
 			'setting.aboutPage.mrbrilliant2046' => '支持：提供網絡服務使用說明文檔 / 國際化：優化英語翻譯',
 			'setting.aboutPage.nancunchild' => '開發：圖書館搜索功能 / 國際化：優化英語翻譯',
 			'setting.aboutPage.nkanf' => '開發：課程表時間進度展示（初版方案） / 支持：MacOS 構建支持',

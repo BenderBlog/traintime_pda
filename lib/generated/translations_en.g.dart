@@ -2263,6 +2263,7 @@ class _Translations$setting$aboutPage$en extends Translations$setting$aboutPage$
 	@override String get lqsyH => 'Support: Promotion Picture';
 	@override String get lsy223622 => 'Design: iOS and Android icons / Support: titled XDYou';
 	@override String get lumdust => 'Development: campus notice search';
+	@override String get muhan => 'Development: adapt timetable height to fit the full day';
 	@override String get mrbrilliant2046 => 'Support: Provided the school net user guide / Internationalization: English correction';
 	@override String get nancunchild => 'Development: library search function / Internationalization: English correction';
 	@override String get nkanf => 'Development: Class progress indicator (original) / Support: MacOS build support';
@@ -3543,6 +3544,8 @@ extension on TranslationsEn {
 			'setting.changeColorDialog.title' => 'Color setting',
 			'setting.changeColorDialog.kDefault' => 'Default',
 			'setting.changeColorDialog.blue' => 'Sky Blue',
+			_ => null,
+		} ?? switch (path) {
 			'setting.changeColorDialog.deepPurple' => 'Deep Purple',
 			'setting.changeColorDialog.green' => 'Spring Green',
 			'setting.changeColorDialog.orange' => 'Asuka Orange',
@@ -3552,8 +3555,6 @@ extension on TranslationsEn {
 			'setting.changeBrightnessDialog.dayMode' => 'Light',
 			'setting.changeBrightnessDialog.nightMode' => 'Dark',
 			'setting.changeSwiftDialog.title' => 'Class schedule offset setting',
-			_ => null,
-		} ?? switch (path) {
 			'setting.changeSwiftDialog.inputHint' => 'Please input number here',
 			'setting.changeSwiftDialog.invalidNumber' => 'Please enter a valid whole number',
 			'setting.changeElectricityTitle' => 'Modify electricity account',
@@ -3656,6 +3657,7 @@ extension on TranslationsEn {
 			'setting.aboutPage.lqsyH' => 'Support: Promotion Picture',
 			'setting.aboutPage.lsy223622' => 'Design: iOS and Android icons / Support: titled XDYou',
 			'setting.aboutPage.lumdust' => 'Development: campus notice search',
+			'setting.aboutPage.muhan' => 'Development: adapt timetable height to fit the full day',
 			'setting.aboutPage.mrbrilliant2046' => 'Support: Provided the school net user guide / Internationalization: English correction',
 			'setting.aboutPage.nancunchild' => 'Development: library search function / Internationalization: English correction',
 			'setting.aboutPage.nkanf' => 'Development: Class progress indicator (original) / Support: MacOS build support',

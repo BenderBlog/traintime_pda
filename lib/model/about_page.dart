@@ -10,6 +10,8 @@ const String urlPingu = "https://www.bilibili.com/bangumi/play/ss45814";
 const String urlAnotherPenguin =
     "https://www.bilibili.com/video/BV1qx411N7LM/?p=21";
 
+const String urlSavePenguin = "https://pingus.github.io/index.html";
+
 enum LinkName { homepage, code }
 
 class Link {
@@ -243,6 +245,12 @@ final List<Developer> getDevelopers = [
     "https://avatars.githubusercontent.com/u/94728421?v=4",
     (t) => t.setting.aboutPage.mrbrilliant2046,
     "https://github.com/MrBrilliant2046",
+  ),
+  Developer(
+    "muhan-ad",
+    "https://avatars.githubusercontent.com/u/244671870",
+    (t) => t.setting.aboutPage.muhan,
+    "https://github.com/muhan-ad",
   ),
   Developer(
     "NanCunChild",

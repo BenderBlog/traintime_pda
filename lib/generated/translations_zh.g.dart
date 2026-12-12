@@ -4696,6 +4696,9 @@ class Translations$setting$aboutPage$zh {
 	/// zh: '开发：校园通知查询'
 	String get lumdust => '开发：校园通知查询';
 
+	/// zh: '开发：优化课表高度，尽量完整显示全天课程'
+	String get muhan => '开发：优化课表高度，尽量完整显示全天课程';
+
 	/// zh: '支持：提供网络服务使用说明文档 / 国际化：优化英语翻译'
 	String get mrbrilliant2046 => '支持：提供网络服务使用说明文档 / 国际化：优化英语翻译';
 
@@ -6247,6 +6250,8 @@ extension on Translations {
 			'setting.changeColorDialog.title' => '颜色设置',
 			'setting.changeColorDialog.kDefault' => '默认颜色',
 			'setting.changeColorDialog.blue' => '聪明蓝',
+			_ => null,
+		} ?? switch (path) {
 			'setting.changeColorDialog.deepPurple' => '基佬紫',
 			'setting.changeColorDialog.green' => '春风绿',
 			'setting.changeColorDialog.orange' => '明日香橙',
@@ -6256,8 +6261,6 @@ extension on Translations {
 			'setting.changeBrightnessDialog.dayMode' => '浅色',
 			'setting.changeBrightnessDialog.nightMode' => '深色',
 			'setting.changeSwiftDialog.title' => '课程偏移设置',
-			_ => null,
-		} ?? switch (path) {
 			'setting.changeSwiftDialog.inputHint' => '请在此输入数字',
 			'setting.changeSwiftDialog.invalidNumber' => '请输入有效的整数',
 			'setting.changeElectricityTitle' => '修改电费帐号',
@@ -6360,6 +6363,7 @@ extension on Translations {
 			'setting.aboutPage.lqsyH' => '支持：推文宣传图片制作',
 			'setting.aboutPage.lsy223622' => '设计：iOS 和 Android 图标 / 支持：冠名 XDYou',
 			'setting.aboutPage.lumdust' => '开发：校园通知查询',
+			'setting.aboutPage.muhan' => '开发：优化课表高度，尽量完整显示全天课程',
 			'setting.aboutPage.mrbrilliant2046' => '支持：提供网络服务使用说明文档 / 国际化：优化英语翻译',
 			'setting.aboutPage.nancunchild' => '开发：图书馆搜索功能 / 国际化：优化英语翻译',
 			'setting.aboutPage.nkanf' => '开发：课程表时间进度展示（初版方案） / 支持：MacOS 构建支持',
