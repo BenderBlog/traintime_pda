@@ -54,7 +54,11 @@ class FilmComponent extends StatelessWidget {
                           bottom: imageVerticalPadding,
                         ),
                         child: FilmFrame(
-                          image: Image.asset(pics[i], fit: BoxFit.fill),
+                          image: Image.asset(
+                            pics[i],
+                            width: double.infinity,
+                            fit: BoxFit.fitWidth,
+                          ),
                           text: description?[i],
                           sideWidth: sideWidth,
                         ),

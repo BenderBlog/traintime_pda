@@ -5,11 +5,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:watermeter/generated/translations.g.dart';
 
-const String urlOthers = "https://www.bilibili.com/video/BV1tW411n7eW";
+const String urlPingu = "https://www.bilibili.com/bangumi/play/ss45814";
 
-const String urlApple = "https://www.bilibili.com/video/BV1Dt411Y7a5";
-
-const String urlAll = "https://www.bilibili.com/video/BV1z57n6NETg?t=1094.5";
+const String urlAnotherPenguin =
+    "https://www.bilibili.com/video/BV1qx411N7LM/?p=21";
 
 enum LinkName { homepage, code }
 
