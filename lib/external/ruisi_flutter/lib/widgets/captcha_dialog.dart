@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:get_it/get_it.dart';
 
 import '../controller/ruisi_controller.dart';
+import '../services/api_service.dart';
 
 class CaptchaDialog extends StatefulWidget {
   const CaptchaDialog({super.key});
@@ -33,7 +34,7 @@ class _CaptchaDialogState extends State<CaptchaDialog> {
   bool _loading = false;
   String? _captchaError;
   bool _submitting = false;
-  String? _submitError;
+  RuisiLoginFailure? _submitFailure;
 
   RuisiService get _c => GetIt.instance<RuisiService>();
 
@@ -62,7 +63,7 @@ class _CaptchaDialogState extends State<CaptchaDialog> {
     if (hash == null) {
       setState(() {
         _loading = false;
-        _captchaError = '验证码不可用';
+        _captchaError = context.t.ruisi.login.captchaUnavailable;
       });
       return;
     }
@@ -73,7 +74,9 @@ class _CaptchaDialogState extends State<CaptchaDialog> {
     setState(() {
       _captchaImageBytes = bytes;
       _loading = false;
-      if (bytes == null) _captchaError = '验证码加载失败';
+      if (bytes == null) {
+        _captchaError = context.t.ruisi.login.captchaLoadFailed;
+      }
     });
   }
 
@@ -83,7 +86,7 @@ class _CaptchaDialogState extends State<CaptchaDialog> {
 
     setState(() {
       _submitting = true;
-      _submitError = null;
+      _submitFailure = null;
     });
 
     final ok = await _c.login(
@@ -100,7 +103,7 @@ class _CaptchaDialogState extends State<CaptchaDialog> {
     } else {
       setState(() {
         _submitting = false;
-        _submitError = _c.loginError.value ?? '登录失败';
+        _submitFailure = _c.loginError.value;
       });
       _captchaCtrl.clear();
       _loadCaptcha();
@@ -165,11 +168,12 @@ class _CaptchaDialogState extends State<CaptchaDialog> {
             onSubmitted: (_) => _handleSubmit(),
           ),
 
-          if (_submitError != null)
+          if (_submitFailure != null)
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                _submitError!,
+                _submitFailure?.localizedMessage(context) ??
+                    context.t.ruisi.login.loginFailed,
                 style: TextStyle(
                   color: Theme.of(context).colorScheme.error,
                   fontSize: 13,

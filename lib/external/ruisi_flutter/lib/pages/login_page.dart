@@ -9,6 +9,7 @@ import 'package:get_it/get_it.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
 import '../controller/ruisi_controller.dart';
+import '../services/api_service.dart';
 
 /// 登录页面
 class LoginPage extends StatefulWidget {
@@ -81,7 +82,7 @@ class _LoginPageState extends State<LoginPage> {
       if (!mounted) return;
       setState(() {
         _captchaLoading = false;
-        _captchaError = '验证码不可用';
+        _captchaError = context.t.ruisi.login.captchaUnavailable;
       });
       return;
     }
@@ -92,7 +93,7 @@ class _LoginPageState extends State<LoginPage> {
       _captchaImageBytes = bytes;
       _captchaLoading = false;
       if (_captchaImageBytes == null) {
-        _captchaError = '验证码加载失败';
+        _captchaError = context.t.ruisi.login.captchaLoadFailed;
       }
     });
   }
@@ -222,14 +223,14 @@ class _LoginPageState extends State<LoginPage> {
                 ),
 
               // 错误信息
-              ValueListenableBuilder<String?>(
+              ValueListenableBuilder<RuisiLoginFailure?>(
                 valueListenable: _c.loginError,
                 builder: (context, error, _) {
                   if (error == null) return const SizedBox.shrink();
                   return Padding(
                     padding: const EdgeInsets.only(top: 8),
                     child: Text(
-                      error,
+                      error.localizedMessage(context),
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.error,
                       ),

@@ -4,6 +4,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:talker_flutter/talker_flutter.dart';
+import 'package:watermeter/generated/translations.g.dart';
 
 import '../models/forum.dart';
 import '../models/topic.dart';
@@ -30,7 +31,7 @@ class RuisiService {
   }
 
   final loginLoading = ValueNotifier<bool>(false);
-  final loginError = ValueNotifier<String?>(null);
+  final loginError = ValueNotifier<RuisiLoginFailure?>(null);
   final _isLoggedIn = ValueNotifier<bool>(false);
   bool get isLoggedIn => _isLoggedIn.value;
   ValueNotifier<bool> get isLoggedInNotifier => _isLoggedIn;
@@ -81,9 +82,10 @@ class RuisiService {
     }
 
     talker.info('尝试静默刷新会话...');
-    final (ok, error) = await api.login(uname, password);
+    final (ok, failure) = await api.login(uname, password);
 
     if (ok) {
+      loginError.value = null;
       _isLoggedIn.value = true;
       talker.info('会话刷新成功');
       return SessionRefreshResult.success;
@@ -91,11 +93,13 @@ class RuisiService {
 
     final captchaHash = await api.fetchLoginCaptchaHash();
     if (captchaHash != null) {
+      loginError.value = null;
       talker.info('服务端要求验证码');
       return SessionRefreshResult.needCaptcha;
     }
 
-    talker.warning('会话刷新失败: $error');
+    loginError.value = failure;
+    talker.warning('会话刷新失败: $failure');
     return SessionRefreshResult.failed;
   }
 
@@ -156,6 +160,31 @@ class RuisiService {
       throw result.error!;
     }
     return result.topics;
+  }
+}
+
+extension RuisiLoginFailureText on RuisiLoginFailure {
+  String localizedMessage(BuildContext context) {
+    switch (error) {
+      case RuisiLoginError.pageUnavailable:
+        return context.t.ruisi.login.pageUnavailable;
+      case RuisiLoginError.formParseFailed:
+        return context.t.ruisi.login.formParseFailed;
+      case RuisiLoginError.requestFailed:
+        return context.t.ruisi.login.requestFailed;
+      case RuisiLoginError.captchaIncorrect:
+        return context.t.ruisi.login.captchaIncorrect;
+      case RuisiLoginError.credentialsIncorrect:
+        final remainingAttempts = this.remainingAttempts;
+        if (remainingAttempts != null) {
+          return context.t.ruisi.login.credentialsIncorrectWithAttempts(
+            count: remainingAttempts,
+          );
+        }
+        return context.t.ruisi.login.credentialsIncorrect;
+      case RuisiLoginError.tooManyAttempts:
+        return context.t.ruisi.login.tooManyAttempts;
+    }
   }
 }
 

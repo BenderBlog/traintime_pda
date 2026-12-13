@@ -72,6 +72,16 @@ login:
   password_hint: 请输入密码
   captcha: 验证码
   captcha_hint: 请输入验证码
+  captcha_unavailable: 验证码不可用
+  captcha_load_failed: 验证码加载失败
+  page_unavailable: 无法访问登录页面
+  form_parse_failed: 无法解析登录表单
+  request_failed: 登录请求失败
+  captcha_incorrect: 验证码填写错误
+  credentials_incorrect: 账号或密码错误
+  credentials_incorrect_with_attempts: 登录失败，您还可以尝试 {count} 次
+  too_many_attempts: 密码错误次数过多
+  login_failed: 登录失败
   back: 返回
   reset_login_state: 重置登录状态
   reset_confirm_title: 确认重置

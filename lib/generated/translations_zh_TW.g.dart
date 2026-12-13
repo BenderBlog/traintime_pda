@@ -1738,6 +1738,16 @@ class _Translations$ruisi$login$zh_TW extends Translations$ruisi$login$zh {
 	@override String get passwordHint => '請輸入密碼';
 	@override String get captcha => '驗證碼';
 	@override String get captchaHint => '請輸入驗證碼';
+	@override String get captchaUnavailable => '驗證碼不可用';
+	@override String get captchaLoadFailed => '驗證碼載入失敗';
+	@override String get pageUnavailable => '無法訪問登錄頁面';
+	@override String get formParseFailed => '無法解析登錄表單';
+	@override String get requestFailed => '登錄請求失敗';
+	@override String get captchaIncorrect => '驗證碼填寫錯誤';
+	@override String get credentialsIncorrect => '帳號或密碼錯誤';
+	@override String credentialsIncorrectWithAttempts({required Object count}) => '登錄失敗，您還可以嘗試 ${count} 次';
+	@override String get tooManyAttempts => '密碼錯誤次數過多';
+	@override String get loginFailed => '登錄失敗';
 	@override String get back => '返回';
 	@override String get resetLoginState => '重置登錄狀態';
 	@override String get resetConfirmTitle => '確認重置';
@@ -3263,6 +3273,16 @@ extension on TranslationsZhTw {
 			'ruisi.login.passwordHint' => '請輸入密碼',
 			'ruisi.login.captcha' => '驗證碼',
 			'ruisi.login.captchaHint' => '請輸入驗證碼',
+			'ruisi.login.captchaUnavailable' => '驗證碼不可用',
+			'ruisi.login.captchaLoadFailed' => '驗證碼載入失敗',
+			'ruisi.login.pageUnavailable' => '無法訪問登錄頁面',
+			'ruisi.login.formParseFailed' => '無法解析登錄表單',
+			'ruisi.login.requestFailed' => '登錄請求失敗',
+			'ruisi.login.captchaIncorrect' => '驗證碼填寫錯誤',
+			'ruisi.login.credentialsIncorrect' => '帳號或密碼錯誤',
+			'ruisi.login.credentialsIncorrectWithAttempts' => ({required Object count}) => '登錄失敗，您還可以嘗試 ${count} 次',
+			'ruisi.login.tooManyAttempts' => '密碼錯誤次數過多',
+			'ruisi.login.loginFailed' => '登錄失敗',
 			'ruisi.login.back' => '返回',
 			'ruisi.login.resetLoginState' => '重置登錄狀態',
 			'ruisi.login.resetConfirmTitle' => '確認重置',

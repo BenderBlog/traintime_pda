@@ -3644,6 +3644,36 @@ class Translations$ruisi$login$zh {
 	/// zh: '请输入验证码'
 	String get captchaHint => '请输入验证码';
 
+	/// zh: '验证码不可用'
+	String get captchaUnavailable => '验证码不可用';
+
+	/// zh: '验证码加载失败'
+	String get captchaLoadFailed => '验证码加载失败';
+
+	/// zh: '无法访问登录页面'
+	String get pageUnavailable => '无法访问登录页面';
+
+	/// zh: '无法解析登录表单'
+	String get formParseFailed => '无法解析登录表单';
+
+	/// zh: '登录请求失败'
+	String get requestFailed => '登录请求失败';
+
+	/// zh: '验证码填写错误'
+	String get captchaIncorrect => '验证码填写错误';
+
+	/// zh: '账号或密码错误'
+	String get credentialsIncorrect => '账号或密码错误';
+
+	/// zh: '登录失败，您还可以尝试 {count} 次'
+	String credentialsIncorrectWithAttempts({required Object count}) => '登录失败，您还可以尝试 ${count} 次';
+
+	/// zh: '密码错误次数过多'
+	String get tooManyAttempts => '密码错误次数过多';
+
+	/// zh: '登录失败'
+	String get loginFailed => '登录失败';
+
 	/// zh: '返回'
 	String get back => '返回';
 
@@ -5969,6 +5999,16 @@ extension on Translations {
 			'ruisi.login.passwordHint' => '请输入密码',
 			'ruisi.login.captcha' => '验证码',
 			'ruisi.login.captchaHint' => '请输入验证码',
+			'ruisi.login.captchaUnavailable' => '验证码不可用',
+			'ruisi.login.captchaLoadFailed' => '验证码加载失败',
+			'ruisi.login.pageUnavailable' => '无法访问登录页面',
+			'ruisi.login.formParseFailed' => '无法解析登录表单',
+			'ruisi.login.requestFailed' => '登录请求失败',
+			'ruisi.login.captchaIncorrect' => '验证码填写错误',
+			'ruisi.login.credentialsIncorrect' => '账号或密码错误',
+			'ruisi.login.credentialsIncorrectWithAttempts' => ({required Object count}) => '登录失败，您还可以尝试 ${count} 次',
+			'ruisi.login.tooManyAttempts' => '密码错误次数过多',
+			'ruisi.login.loginFailed' => '登录失败',
 			'ruisi.login.back' => '返回',
 			'ruisi.login.resetLoginState' => '重置登录状态',
 			'ruisi.login.resetConfirmTitle' => '确认重置',

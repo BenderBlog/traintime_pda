@@ -1738,6 +1738,16 @@ class _Translations$ruisi$login$en extends Translations$ruisi$login$zh {
 	@override String get passwordHint => 'Please enter password';
 	@override String get captcha => 'Captcha';
 	@override String get captchaHint => 'Please enter captcha';
+	@override String get captchaUnavailable => 'Captcha is unavailable';
+	@override String get captchaLoadFailed => 'Failed to load captcha';
+	@override String get pageUnavailable => 'Unable to access the login page';
+	@override String get formParseFailed => 'Unable to parse the login form';
+	@override String get requestFailed => 'Login request failed';
+	@override String get captchaIncorrect => 'Incorrect captcha';
+	@override String get credentialsIncorrect => 'Incorrect username or password';
+	@override String credentialsIncorrectWithAttempts({required Object count}) => 'Login failed. You have ${count} attempts remaining';
+	@override String get tooManyAttempts => 'Too many failed password attempts';
+	@override String get loginFailed => 'Login failed';
 	@override String get back => 'Back';
 	@override String get resetLoginState => 'Reset Login State';
 	@override String get resetConfirmTitle => 'Confirm Reset';
@@ -3263,6 +3273,16 @@ extension on TranslationsEn {
 			'ruisi.login.passwordHint' => 'Please enter password',
 			'ruisi.login.captcha' => 'Captcha',
 			'ruisi.login.captchaHint' => 'Please enter captcha',
+			'ruisi.login.captchaUnavailable' => 'Captcha is unavailable',
+			'ruisi.login.captchaLoadFailed' => 'Failed to load captcha',
+			'ruisi.login.pageUnavailable' => 'Unable to access the login page',
+			'ruisi.login.formParseFailed' => 'Unable to parse the login form',
+			'ruisi.login.requestFailed' => 'Login request failed',
+			'ruisi.login.captchaIncorrect' => 'Incorrect captcha',
+			'ruisi.login.credentialsIncorrect' => 'Incorrect username or password',
+			'ruisi.login.credentialsIncorrectWithAttempts' => ({required Object count}) => 'Login failed. You have ${count} attempts remaining',
+			'ruisi.login.tooManyAttempts' => 'Too many failed password attempts',
+			'ruisi.login.loginFailed' => 'Login failed',
 			'ruisi.login.back' => 'Back',
 			'ruisi.login.resetLoginState' => 'Reset Login State',
 			'ruisi.login.resetConfirmTitle' => 'Confirm Reset',

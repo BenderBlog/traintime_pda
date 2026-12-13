@@ -78,6 +78,16 @@ login:
   password_hint: Please enter password
   captcha: Captcha
   captcha_hint: Please enter captcha
+  captcha_unavailable: Captcha is unavailable
+  captcha_load_failed: Failed to load captcha
+  page_unavailable: Unable to access the login page
+  form_parse_failed: Unable to parse the login form
+  request_failed: Login request failed
+  captcha_incorrect: Incorrect captcha
+  credentials_incorrect: Incorrect username or password
+  credentials_incorrect_with_attempts: Login failed. You have {count} attempts remaining
+  too_many_attempts: Too many failed password attempts
+  login_failed: Login failed
   back: Back
   reset_login_state: Reset Login State
   reset_confirm_title: Confirm Reset

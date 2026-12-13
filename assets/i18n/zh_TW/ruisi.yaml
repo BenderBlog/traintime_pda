@@ -73,6 +73,16 @@ login:
   password_hint: 請輸入密碼
   captcha: 驗證碼
   captcha_hint: 請輸入驗證碼
+  captcha_unavailable: 驗證碼不可用
+  captcha_load_failed: 驗證碼載入失敗
+  page_unavailable: 無法訪問登錄頁面
+  form_parse_failed: 無法解析登錄表單
+  request_failed: 登錄請求失敗
+  captcha_incorrect: 驗證碼填寫錯誤
+  credentials_incorrect: 帳號或密碼錯誤
+  credentials_incorrect_with_attempts: 登錄失敗，您還可以嘗試 {count} 次
+  too_many_attempts: 密碼錯誤次數過多
+  login_failed: 登錄失敗
   back: 返回
   reset_login_state: 重置登錄狀態
   reset_confirm_title: 確認重置
