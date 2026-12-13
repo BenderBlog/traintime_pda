@@ -57,6 +57,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import io.github.benderblog.traintime_pda.R
+import io.github.benderblog.traintime_pda.model.ClassTableWidgetData
 import io.github.benderblog.traintime_pda.model.ClassTableWidgetKeys
 import io.github.benderblog.traintime_pda.model.ClassTableWidgetLoadState
 import io.github.benderblog.traintime_pda.model.Source
@@ -119,66 +120,30 @@ class ClassTableWidget : GlanceAppWidget() {
 
     @Composable
     private fun Content(currentState: HomeWidgetGlanceState) {
-        // Data Source
         val context = LocalContext.current
         val glanceId = LocalGlanceId.current
-        val dataProvider = remember { ClassTableWidgetDataProvider() }
-        Log.i(tag, "Content triggered.")
+        val isShowingToday = currentState.preferences.getBoolean(ClassTableWidgetKeys.SHOW_TODAY, true)
+        val provider = remember(glanceId, currentState, isShowingToday) {
+            ClassTableWidgetDataProvider(isShowingToday)
+        }
+        var data by remember(provider) { mutableStateOf(provider.loading) }
 
-        // Widget State
-        var isShowingToday by remember { mutableStateOf(false) }
-        var widgetState by remember { mutableStateOf(ClassTableWidgetLoadState.LOADING) }
-        var errorMessage by remember { mutableStateOf<String?>(null) }
-        Log.i(tag, "Content state initialized.")
-
-        // Check whether today or tomorrow's data should be loaded
-        val prefs = currentState.preferences
-        isShowingToday = prefs.getBoolean(ClassTableWidgetKeys.SHOW_TODAY, true)
-        Log.i(tag, "isShowingToday: $isShowingToday.")
-
-        LaunchedEffect(key1 = isShowingToday, key2=glanceId) {
-            widgetState = ClassTableWidgetLoadState.LOADING
-            errorMessage = null
-            Log.i(tag, "LaunchedEffect triggered by isShowingToday: $isShowingToday, with glaceId $glanceId")
-
-            // Load data
-            withContext(Dispatchers.IO) {
-                ClassTableDataHolder.loadData(context)
-                dataProvider.reloadData(isShowingToday, context)
+        LaunchedEffect(provider) {
+            data = withContext(Dispatchers.IO) {
+                val source = ClassTableDataHolder()
+                source.loadData(context)
+                provider.reloadData(context, source)
             }
-
-            // Read status from dataProvider
-            if (dataProvider.getLoadingState() != ClassTableWidgetLoadState.FINISHED) {
-                Log.e(tag, "Error during data loading prep: $errorMessage")
-                widgetState = dataProvider.getLoadingState()
-                errorMessage = dataProvider.getErrorMessage()
-                return@LaunchedEffect
-            }
-
-            widgetState = ClassTableWidgetLoadState.FINISHED
-            Log.i(tag, "LaunchedEffect finished.")
         }
 
-        ClassTableWidgetGlanceView(
-            widgetState,
-            errorMessage,
-            dataProvider.getWeekIndex(),
-            dataProvider.getCurrentTime(),
-            isShowingToday,
-            dataProvider.getTimeLineItems()
-        )
+        ClassTableWidgetGlanceView(data)
     }
 
     @Composable
-    private fun ClassTableWidgetGlanceView(
-        status: ClassTableWidgetLoadState,
-        errorMessage: String?,
-        weekIndex: Int,
-        time: LocalDateTime,
-        isShowingToday: Boolean,
-        schedules: List<TimeLineItem>,
-    ) {
+    private fun ClassTableWidgetGlanceView(data: ClassTableWidgetData) {
         val context = LocalContext.current
+        val status = data.status
+        val schedules = data.schedules
 
         // Format date
         val locale = Locale.current
@@ -213,12 +178,10 @@ class ClassTableWidget : GlanceAppWidget() {
                             )
 
                             Text(
-                                "${
-                                    time.format(formatter)
-                                } " + if (status != ClassTableWidgetLoadState.FINISHED) ""
-                                else if (weekIndex < 0) context.getString(R.string.widget_classtable_on_holiday)
+                                "${data.date.format(formatter)} " + if (status != ClassTableWidgetLoadState.FINISHED) ""
+                                else if (data.weekIndex < 0) context.getString(R.string.widget_classtable_on_holiday)
                                 else context.getString(
-                                    R.string.widget_classtable_week_identifier, weekIndex + 1
+                                    R.string.widget_classtable_week_identifier, data.weekIndex + 1
                                 ), style = TextStyle(
                                     fontWeight = FontWeight.Medium,
                                     fontSize = 10.sp,
@@ -232,7 +195,7 @@ class ClassTableWidget : GlanceAppWidget() {
                             ) {
                                 Image(
                                     provider = ImageProvider(
-                                        if (isShowingToday) {
+                                        if (data.isShowingToday) {
                                             R.drawable.ic_next_day
                                         } else {
                                             R.drawable.ic_prev_day
@@ -345,7 +308,7 @@ class ClassTableWidget : GlanceAppWidget() {
                                 )
                             }
                             Text(
-                                errorMessage ?: context.getString(
+                                data.errorMessage ?: context.getString(
                                     R.string.widget_classtable_unknown_error,
                                 ), style = TextStyle(
                                     fontSize = 13.sp, color = GlanceTheme.colors.primary
@@ -408,12 +371,12 @@ class ClassTableWidget : GlanceAppWidget() {
     @Composable
     fun NoSchedulePreview() {
         ClassTableWidgetGlanceView(
-            ClassTableWidgetLoadState.ERROR_COURSE_USER_DEFINED,
-            "测试错误信号发出",
-            -1,
-            LocalDateTime.now(),
-            true,
-            emptyList(),
+            ClassTableWidgetData(
+                date = LocalDateTime.now().toLocalDate(),
+                isShowingToday = true,
+                status = ClassTableWidgetLoadState.ERROR_COURSE_USER_DEFINED,
+                errorMessage = "测试错误信号发出"
+            )
         )
     }
 
@@ -424,63 +387,65 @@ class ClassTableWidget : GlanceAppWidget() {
     @Preview(widthDp = 349, heightDp = 337) // 3x2
     @Composable
     fun SchedulePreview() {
+        val now = LocalDateTime.now()
+        val schedules = listOf(
+            TimeLineItem(
+                type = Source.EXAM,
+                name = "哲学课程考试",
+                teacher = "56",
+                place = "B-102",
+                startTime = now,
+                endTime = now,
+                colorIndex = 0,
+            ), TimeLineItem(
+                type = Source.EXPERIMENT,
+                name = "关于对机器人进行调试和发电处理的实验课程",
+                teacher = "BenderBlog",
+                place = "B-102",
+                startTime = now,
+                endTime = now,
+                colorIndex = 1,
+            ), TimeLineItem(
+                type = Source.SCHOOL,
+                name = "女装和化妆练习课",
+                teacher = "小赵",
+                place = "B-102",
+                startTime = now,
+                endTime = now,
+                colorIndex = 2,
+            ), TimeLineItem(
+                type = Source.SCHOOL,
+                name = "英语课",
+                teacher = "不知道",
+                place = "EIII-102",
+                startTime = now,
+                endTime = now,
+                colorIndex = 3,
+            ), TimeLineItem(
+                type = Source.SCHOOL,
+                name = "英语课",
+                teacher = "不知道",
+                place = "EIII-102",
+                startTime = now,
+                endTime = now,
+                colorIndex = 4,
+            ), TimeLineItem(
+                type = Source.SCHOOL,
+                name = "英语课",
+                teacher = "不知道",
+                place = "EIII-102",
+                startTime = now,
+                endTime = now,
+                colorIndex = 5,
+            )
+        )
         ClassTableWidgetGlanceView(
-            ClassTableWidgetLoadState.FINISHED,
-            "测试错误信号发出",
-            -1,
-            LocalDateTime.now(),
-            true,
-            arrayOf(
-                TimeLineItem(
-                    type = Source.EXAM,
-                    name = "哲学课程考试",
-                    teacher = "56",
-                    place = "B-102",
-                    startTime = LocalDateTime.now(),
-                    endTime = LocalDateTime.now(),
-                    colorIndex = 0,
-                ), TimeLineItem(
-                    type = Source.EXPERIMENT,
-                    name = "关于对机器人进行调试和发电处理的实验课程",
-                    teacher = "BenderBlog",
-                    place = "B-102",
-                    startTime = LocalDateTime.now(),
-                    endTime = LocalDateTime.now(),
-                    colorIndex = 1,
-                ), TimeLineItem(
-                    type = Source.SCHOOL,
-                    name = "女装和化妆练习课",
-                    teacher = "小赵",
-                    place = "B-102",
-                    startTime = LocalDateTime.now(),
-                    endTime = LocalDateTime.now(),
-                    colorIndex = 2,
-                ), TimeLineItem(
-                    type = Source.SCHOOL,
-                    name = "英语课",
-                    teacher = "不知道",
-                    place = "EIII-102",
-                    startTime = LocalDateTime.now(),
-                    endTime = LocalDateTime.now(),
-                    colorIndex = 3,
-                ), TimeLineItem(
-                    type = Source.SCHOOL,
-                    name = "英语课",
-                    teacher = "不知道",
-                    place = "EIII-102",
-                    startTime = LocalDateTime.now(),
-                    endTime = LocalDateTime.now(),
-                    colorIndex = 4,
-                ), TimeLineItem(
-                    type = Source.SCHOOL,
-                    name = "英语课",
-                    teacher = "不知道",
-                    place = "EIII-102",
-                    startTime = LocalDateTime.now(),
-                    endTime = LocalDateTime.now(),
-                    colorIndex = 5,
-                )
-            ).toList(),
+            ClassTableWidgetData(
+                date = now.toLocalDate(),
+                isShowingToday = true,
+                status = ClassTableWidgetLoadState.FINISHED,
+                schedules = schedules
+            )
         )
     }
 }

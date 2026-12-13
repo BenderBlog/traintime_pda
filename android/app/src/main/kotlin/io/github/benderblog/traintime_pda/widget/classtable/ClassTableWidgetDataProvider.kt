@@ -9,6 +9,7 @@ import android.util.Log
 import io.github.benderblog.traintime_pda.R
 import io.github.benderblog.traintime_pda.model.ClassTableConstants
 import io.github.benderblog.traintime_pda.model.ClassTableData
+import io.github.benderblog.traintime_pda.model.ClassTableWidgetData
 import io.github.benderblog.traintime_pda.model.ClassTableWidgetLoadState
 import io.github.benderblog.traintime_pda.model.CustomClass
 import io.github.benderblog.traintime_pda.model.ExamData
@@ -19,416 +20,155 @@ import io.github.benderblog.traintime_pda.model.endTime
 import io.github.benderblog.traintime_pda.model.startTime
 import io.github.benderblog.traintime_pda.model.timeRanges
 import kotlinx.serialization.json.Json
-import java.time.LocalDateTime
+import java.time.Clock
+import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
 import java.time.temporal.ChronoUnit
-import java.util.Locale
 
-class ClassTableWidgetDataProvider {
-    private val timeLineItem = mutableListOf<TimeLineItem>()
-    private var currentTime: LocalDateTime = LocalDateTime.now()
-    private var dayIndex: Int = 0
-    private var weekIndex: Int = 0
+class ClassTableWidgetDataProvider(
+    isShowingToday: Boolean,
+    clock: Clock = Clock.systemDefaultZone(),
+) {
+    private val targetDate = LocalDate.now(clock).plusDays(if (isShowingToday) 0L else 1L)
+    val loading = ClassTableWidgetData(targetDate, isShowingToday)
 
-    private lateinit var classTableData: ClassTableData
-    private lateinit var examData: ExamData
-    private var experimentData: List<ExperimentData> = emptyList()
-    private var customClassData: List<CustomClass> = emptyList()
-
-    private var widgetState = ClassTableWidgetLoadState.LOADING
-    private var errorMessage: String? = null
-
-    private val tag = "[PDA ClassTableWidget][ClassTableWidgetDataProvider]"
-
-    fun reloadData(isShowingToday: Boolean, context: Context) {
-        Log.i("$tag[reloadData]", "reloadData() called.")
-        timeLineItem.clear()
-
-        widgetState = ClassTableWidgetLoadState.LOADING
-        errorMessage = null
-
-        currentTime = LocalDateTime.now()
-        
-        // Whether get tomorrow's timeline items
-        if (!isShowingToday) {
-            Log.i("$tag[reloadData]", "tomorrow data triggered")
-            currentTime = currentTime.plusDays(1)
-        }
-        dayIndex = -1
-        weekIndex = -1
-        Log.i("$tag[reloadData]", "currentTime is $currentTime")
-
-        // Check login state before loading data
-        if (!ClassTableDataHolder.isLoggedIn) {
-            Log.i("$tag[reloadData]", "User is not logged in")
-            widgetState = ClassTableWidgetLoadState.NOT_LOGGED_IN
-            return
-        }
-
-        // Loading data
-        loadBasicConfig(context)
-        if (widgetState != ClassTableWidgetLoadState.LOADING) {
-            return
-        }
-
-        Log.i(
-            "$tag[reloadData]",
-            "Loading data for ${if (isShowingToday) "today" else "tomorrow"} (Week: $weekIndex, Day: $dayIndex)"
-        )
-
-        try {
-            if (weekIndex >= 0 && dayIndex >= 0) {
-                loadOneDayClass()
-                loadOneDayExam()
-                loadOneDayExperiment()
-                loadOneDayCustomClass()
-                timeLineItem.sortBy { it.startTime }
-            }
-        } catch (e: Exception) {
-            Log.e("$tag[reloadData]", "Error during reloadData", e)
-            widgetState = ClassTableWidgetLoadState.ERROR_OTHER
-            errorMessage = context.getString(
-                R.string.widget_classtable_on_error,
-                "reloadData",
-                "${e.message ?: context.getString(R.string.widget_classtable_unknown_error)} at ${e.stackTrace.first()}"
-            )
-            timeLineItem.clear()
-            return
-        }
-
-        widgetState = ClassTableWidgetLoadState.FINISHED
-        Log.i("$tag[reloadData]", "reloadData() finished. Error: $errorMessage")
+    private companion object {
+        const val TAG = "[PDA ClassTableWidget][ClassTableWidgetDataProvider]"
+        val json = Json { ignoreUnknownKeys = true }
+        val dateFormat = DateTimeFormatter.ofPattern(ClassTableConstants.DATE_FORMAT_STR)
     }
 
-    fun getCurrentTime(): LocalDateTime = currentTime
-    fun getTimeLineItems(): List<TimeLineItem> = timeLineItem
-    fun getWeekIndex(): Int = weekIndex
-    fun getLoadingState(): ClassTableWidgetLoadState = widgetState
-    fun getErrorMessage(): String? = errorMessage
+    fun reloadData(context: Context, source: ClassTableDataHolder): ClassTableWidgetData {
+        if (!source.isLoggedIn) {
+            return loading.copy(status = ClassTableWidgetLoadState.NOT_LOGGED_IN)
+        }
 
-    private fun loadBasicConfig(context: Context) {
-        val lenientJson = Json { ignoreUnknownKeys = true }
-        try {
-            Log.i("$tag[loadBasicConfig]", "loadBasicConfig() triggered")
-
-            val schoolClassTableData = ClassTableDataHolder.schoolClassJsonData.getOrElse {
-                Log.e("$tag[loadBasicConfig]", "Failed to load schoolClassJsonData", it)
-                widgetState = ClassTableWidgetLoadState.ERROR_COURSE
-                errorMessage = it.localizedMessage ?: it.message
-                        ?: context.getString(R.string.widget_classtable_unknown_error)
-                return
-            }.let {
-                try {
-                    lenientJson.decodeFromString<ClassTableData>(it)
-                } catch (e: Exception) {
-                    Log.e("$tag[loadBasicConfig]", "Failed to parse schoolClassJsonData", e)
-                    widgetState = ClassTableWidgetLoadState.ERROR_COURSE
-                    errorMessage = e.localizedMessage ?: e.localizedMessage
-                            ?: context.getString(R.string.widget_classtable_unknown_error)
-                    return
-                }
-            }
-            Log.i(
-                "$tag[loadBasicConfig]",
-                "schoolClassTableData loaded, " + "semester code: ${schoolClassTableData.semesterCode}, " + "begin time: ${schoolClassTableData.termStartDay}, " + "semester length: ${schoolClassTableData.semesterLength}, " + "class detail length: ${schoolClassTableData.classDetail.size}, " + "time arrangement length: ${schoolClassTableData.timeArrangement.size}"
+        fun error(state: ClassTableWidgetLoadState, cause: Throwable): ClassTableWidgetData {
+            Log.e(TAG, "Failed to load widget data: $state", cause)
+            return loading.copy(
+                status = state,
+                errorMessage = cause.localizedMessage ?: context.getString(R.string.widget_classtable_unknown_error)
             )
+        }
 
-            examData = ClassTableDataHolder.examJsonData.getOrElse {
-                Log.e("$tag[loadBasicConfig]", "Failed to load examJsonData", it)
-                widgetState = ClassTableWidgetLoadState.ERROR_EXAM
-                errorMessage = it.localizedMessage ?: it.message
-                        ?: context.getString(R.string.widget_classtable_unknown_error)
-                return
-            }.let {
-                try {
-                    lenientJson.decodeFromString<ExamData>(it)
-                } catch (e: Exception) {
-                    Log.e("$tag[loadBasicConfig]", "Failed to parse examJsonData", e)
-                    widgetState = ClassTableWidgetLoadState.ERROR_EXAM
-                    errorMessage = e.localizedMessage ?: e.message
-                            ?: context.getString(R.string.widget_classtable_unknown_error)
-                    return
-                }
+        val table = source.schoolClassJsonData.mapCatching { json.decodeFromString<ClassTableData>(it) }
+            .getOrElse { return error(ClassTableWidgetLoadState.ERROR_COURSE, it) }
+        val exams = source.examJsonData.mapCatching { json.decodeFromString<ExamData>(it) }
+            .getOrElse { return error(ClassTableWidgetLoadState.ERROR_EXAM, it) }
+        val physics = source.physicsExperimentJsonData.decodeList<ExperimentData>()
+            .getOrElse { return error(ClassTableWidgetLoadState.ERROR_PHYSICS_EXPERIMENT, it) }
+        val other = source.otherExperimentJsonData.decodeList<ExperimentData>()
+            .getOrElse { return error(ClassTableWidgetLoadState.ERROR_OTHER_EXPERIMENT, it) }
+        val custom = source.customClassJsonData.decodeList<CustomClass>()
+            .getOrElse { return error(ClassTableWidgetLoadState.ERROR_COURSE_USER_DEFINED, it) }
+
+        val finished = loading.copy(status = ClassTableWidgetLoadState.FINISHED)
+        if (table.termStartDay.isBlank()) return finished
+
+        return try {
+            // Older caches can store midnight as noon.
+            val start = LocalDate.parse(table.termStartDay, dateFormat).plusWeeks(source.weekSwift)
+            if (targetDate < start) return finished
+
+            val weekIndex = ChronoUnit.WEEKS.between(start, targetDate).toInt()
+            Log.i(TAG, "Target date: $targetDate, start: $start, week index: $weekIndex")
+            val schedules = buildList {
+                addClasses(table, weekIndex)
+                addExams(exams)
+                addExperiments(physics + other)
+                addCustomClasses(custom)
+                sortBy { it.startTime }
             }
-            Log.i("$tag[loadBasicConfig]", "examJsonData loaded, subject length: ${examData.subject.size}")
-
-            val physicsExperimentData = ClassTableDataHolder.physicsExperimentJsonData.getOrElse {
-                Log.e("$tag[loadBasicConfig]", "Failed to load PhysicsExperimentData", it)
-                widgetState = ClassTableWidgetLoadState.ERROR_PHYSICS_EXPERIMENT
-                errorMessage = it.localizedMessage ?: it.message
-                        ?: context.getString(R.string.widget_classtable_unknown_error)
-                return
-            }?.takeIf {
-                Log.i("$tag[loadBasicConfig]", "physicsExperimentJsonData is not blank: ${it.isNotBlank()}")
-                it.isNotBlank()
-            }?.let {
-                try {
-                    lenientJson.decodeFromString<List<ExperimentData>>(it)
-                } catch (e: Exception) {
-                    Log.e("$tag[loadBasicConfig]", "Failed to parse PhysicsExperimentData", e)
-                    widgetState = ClassTableWidgetLoadState.ERROR_PHYSICS_EXPERIMENT
-                    errorMessage = e.localizedMessage ?: e.message
-                            ?: context.getString(R.string.widget_classtable_unknown_error)
-                    return
-                }
-            } ?: emptyList()
-            Log.i("$tag[loadBasicConfig]", "physicsExperimentJsonData loaded, data length: ${physicsExperimentData.size}")
-
-            val otherExperimentData = ClassTableDataHolder.otherExperimentJsonData.getOrElse {
-                Log.e("$tag[loadBasicConfig]", "Failed to load OtherExperimentData", it)
-                widgetState = ClassTableWidgetLoadState.ERROR_OTHER_EXPERIMENT
-                errorMessage = it.localizedMessage ?: it.message
-                        ?: context.getString(R.string.widget_classtable_unknown_error)
-                return
-            }?.takeIf {
-                Log.i("$tag[loadBasicConfig]", "otherExperimentJsonData is not blank: ${it.isNotBlank()}")
-                it.isNotBlank()
-            }?.let {
-                try {
-                    lenientJson.decodeFromString<List<ExperimentData>>(it)
-                } catch (e: Exception) {
-                    Log.e("$tag[loadBasicConfig]", "Failed to parse OtherExperimentData", e)
-                    widgetState = ClassTableWidgetLoadState.ERROR_OTHER_EXPERIMENT
-                    errorMessage = e.localizedMessage ?: e.message
-                            ?: context.getString(R.string.widget_classtable_unknown_error)
-                    return
-                }
-            } ?: emptyList()
-            Log.i("$tag[loadBasicConfig]", "otherExperimentJsonData loaded, data length: ${otherExperimentData.size}")
-
-            experimentData = physicsExperimentData + otherExperimentData
-
-            customClassData = ClassTableDataHolder.customClassJsonData.getOrElse {
-                Log.e("$tag[loadBasicConfig]", "Failed to load customClassJsonData", it)
-                widgetState = ClassTableWidgetLoadState.ERROR_COURSE_USER_DEFINED
-                errorMessage = it.localizedMessage ?: it.message
-                        ?: context.getString(R.string.widget_classtable_unknown_error)
-                return
-            }?.takeIf {
-                Log.i("$tag[loadBasicConfig]", "customClassJsonData is not blank: ${it.isNotBlank()}")
-                it.isNotBlank()
-            }?.let {
-                try {
-                    lenientJson.decodeFromString<List<CustomClass>>(it)
-                } catch (e: Exception) {
-                    Log.e("$tag[loadBasicConfig]", "Failed to parse customClassJsonData", e)
-                    widgetState = ClassTableWidgetLoadState.ERROR_COURSE_USER_DEFINED
-                    errorMessage = e.localizedMessage ?: e.message
-                            ?: context.getString(R.string.widget_classtable_unknown_error)
-                    return
-                }
-            } ?: emptyList()
-            Log.i("$tag[loadBasicConfig]", "customClassData loaded, data length: ${customClassData.size}")
-
-            classTableData = schoolClassTableData
-            Log.i("$tag[loadBasicConfig]", "Class table loaded.")
-
-            // calculate day index of today
-            val termStartDayStr = classTableData.termStartDay
-            if (termStartDayStr.isBlank()) {
-                if (classTableData == ClassTableData.EMPTY) {
-                    Log.w("$tag[loadBasicConfig]", "Term start day is blank and no class data loaded.")
-                } else {
-                    Log.e("$tag[loadBasicConfig]", "Term start day is blank, cannot calculate week/day index!")
-                    errorMessage =
-                        context.getString(R.string.widget_classtable_parse_term_start_time_error)
-                }
-                return
-            }
-            Log.i("$tag[loadBasicConfig]", "Term start day: $termStartDayStr")
-
-            try {
-                val weekOffset = ClassTableDataHolder.weekSwift
-                val dateFormat = DateTimeFormatter.ofPattern(
-                    ClassTableConstants.DATE_FORMAT_STR, Locale.getDefault()
-                )
-                val startDay =
-                    LocalDateTime.parse(termStartDayStr, dateFormat).plusWeeks(weekOffset)
-                Log.i("$tag[loadBasicConfig]", "Effective start day (after weekSwift $weekOffset): $startDay")
-
-                var deltaDays = ChronoUnit.DAYS.between(startDay, currentTime)
-                if (deltaDays < 0) {
-                    Log.w(
-                        "$tag[loadBasicConfig]",
-                        "Current date is before the effective start date. Delta days: $deltaDays. Applying original logic (delta=-7)."
-                    )
-                    deltaDays = -7
-                }
-
-                weekIndex = (deltaDays / 7).toInt()
-                dayIndex = currentTime.dayOfWeek.value
-                Log.i("$tag[loadBasicConfig]", "Calculation finished. curWeekIndex: $weekIndex, todayIndex: $dayIndex")
-            } catch (e: Exception) {
-                Log.e("$tag[loadBasicConfig]", "Error calculating date indices", e)
-                widgetState = ClassTableWidgetLoadState.ERROR_OTHER
-                errorMessage =
-                    e.message ?: context.getString(R.string.widget_classtable_unknown_error)
-                weekIndex = -1
-                dayIndex = -1
-            }
+            finished.copy(weekIndex = weekIndex, schedules = schedules)
         } catch (e: DateTimeParseException) {
-            Log.e(
-                "$tag[loadBasicConfig]",
-                "Error parsing term start date string: '${classTableData.termStartDay}' " + "with format '${ClassTableConstants.DATE_FORMAT_STR}'",
-                e
-            )
-            widgetState = ClassTableWidgetLoadState.ERROR_OTHER
-            errorMessage = context.getString(
-                R.string.widget_classtable_parse_term_start_time_error,
+            Log.e(TAG, "Invalid term start date", e)
+            loading.copy(
+                status = ClassTableWidgetLoadState.ERROR_OTHER,
+                errorMessage = context.getString(R.string.widget_classtable_parse_term_start_time_error)
             )
         } catch (e: Exception) {
-            Log.e("$tag[loadBasicConfig]", "Error calculating date indices (outer catch)", e)
-            widgetState = ClassTableWidgetLoadState.ERROR_OTHER
-            errorMessage =
-                "${e.message ?: context.getString(R.string.widget_classtable_unknown_error)} at ${e.stackTrace.first()}"
+            error(ClassTableWidgetLoadState.ERROR_OTHER, e)
         }
     }
 
-    private fun loadOneDayClass() {
-        if (weekIndex >= 0 && weekIndex < classTableData.semesterLength) {
-            for (arrangement in classTableData.timeArrangement) {
-                if (arrangement.weekList.size > weekIndex && arrangement.weekList[weekIndex] && arrangement.day == dayIndex) {
-                    val now = LocalDateTime.now()
-                    val startTimePoints =
-                        ClassTableConstants.CLASS_TIME_POINTS_PAIR[(arrangement.start - 1) * 2]
-                    val endTimePoints =
-                        ClassTableConstants.CLASS_TIME_POINTS_PAIR[(arrangement.stop - 1) * 2 + 1]
+    private inline fun <reified T> Result<String?>.decodeList(): Result<List<T>> =
+        mapCatching { if (it.isNullOrBlank()) emptyList() else json.decodeFromString<List<T>>(it) }
 
-                    timeLineItem.add(
-                        TimeLineItem(
-                            type = Source.SCHOOL,
-                            name = classTableData.getClassName(arrangement),
-                            teacher = arrangement.teacher ?: "未知教师",
-                            place = arrangement.classroom ?: "未安排教室",
-                            startTime = now.withHour(startTimePoints[0])
-                                .withMinute(startTimePoints[1]).withSecond(0).withNano(0),
-                            endTime = now.withHour(endTimePoints[0]).withMinute(endTimePoints[1])
-                                .withSecond(0).withNano(0),
-                            colorIndex = arrangement.index
-                        )
-                    )
-                }
-            }
+    private fun MutableList<TimeLineItem>.addClasses(table: ClassTableData, weekIndex: Int) {
+        if (weekIndex >= table.semesterLength) return
+        val times = ClassTableConstants.CLASS_TIME_POINTS_PAIR
+        for (slot in table.timeArrangement) {
+            if (slot.day != targetDate.dayOfWeek.value || slot.weekList.getOrNull(weekIndex) != true) continue
+            val start = times[(slot.start - 1) * 2]
+            val end = times[(slot.stop - 1) * 2 + 1]
+            add(
+                TimeLineItem(
+                    type = Source.SCHOOL,
+                    name = table.getClassName(slot),
+                    teacher = slot.teacher ?: "未知教师",
+                    place = slot.classroom ?: "未安排教室",
+                    startTime = targetDate.atTime(start[0], start[1]),
+                    endTime = targetDate.atTime(end[0], end[1]),
+                    colorIndex = slot.index
+                )
+            )
         }
     }
 
-    private fun loadOneDayExam() {
-        val curYear: Int = currentTime.year
-        val curMonth: Int = currentTime.monthValue
-        val curDay: Int = currentTime.dayOfMonth
-        Log.i(
-            "$tag[loadOneDayExam]",
-            "curTime: $curYear-$curMonth-$curDay",
-        )
-        for (subject in examData.subject) {
-            val startTime = subject.startTime.getOrElse {
-                Log.e(
-                    "$tag[loadOneDayExam]",
-                    "Failed to get startTime from subject $subject on loadOneDayExam, this subject will be omitted",
-                    it
+    private fun MutableList<TimeLineItem>.addExams(exams: ExamData) {
+        for ((index, subject) in exams.subject.withIndex()) {
+            val start = subject.startTime.getOrNull() ?: continue
+            if (start.toLocalDate() != targetDate) continue
+            val end = subject.endTime.getOrNull() ?: continue
+            add(
+                TimeLineItem(
+                    type = Source.EXAM,
+                    name = subject.subject,
+                    teacher = subject.seat ?: "未知",
+                    place = subject.place,
+                    startTime = start,
+                    endTime = end,
+                    colorIndex = index
                 )
-                continue
-            }
-            val endTime = subject.endTime.getOrElse {
-                Log.e(
-                    "$tag[loadOneDayExam]",
-                    "Failed to get endTime from subject $subject on loadOneDayExam, this subject will be omitted",
-                    it
-                )
-                continue
-            }
-            if (startTime.year == curYear && startTime.monthValue == curMonth && startTime.dayOfMonth == curDay) {
-                Log.i(
-                    "$tag[loadOneDayExam]",
-                    "Adding data $subject",
-                )
-                timeLineItem.add(
+            )
+        }
+    }
+
+    private fun MutableList<TimeLineItem>.addExperiments(experiments: List<ExperimentData>) {
+        for ((index, experiment) in experiments.withIndex()) {
+            for ((start, end) in experiment.timeRanges) {
+                if (start.toLocalDate() != targetDate) continue
+                add(
                     TimeLineItem(
-                        type = Source.EXAM,
-                        name = subject.subject,
-                        teacher = subject.seat ?: "未知",
-                        place = subject.place,
-                        startTime = startTime,
-                        endTime = endTime,
-                        colorIndex = examData.subject.indexOf(subject)
+                        type = Source.EXPERIMENT,
+                        name = experiment.name,
+                        teacher = experiment.teacher,
+                        place = experiment.classroom,
+                        startTime = start,
+                        endTime = end,
+                        colorIndex = index
                     )
-                )
-            } else {
-                Log.i(
-                    "$tag[loadOneDayExam]",
-                    "$subject is not at the current day",
                 )
             }
         }
     }
 
-    private fun loadOneDayExperiment() {
-        val curYear: Int = currentTime.year
-        val curMonth: Int = currentTime.monthValue
-        val curDay: Int = currentTime.dayOfMonth
-        Log.i(
-            "$tag[loadOneDayExperiment]",
-            "curTime: $curYear-$curMonth-$curDay",
-        )
-        for (data in experimentData) {
-            for (timeRange in data.timeRanges) {
-                if (timeRange.first.year == curYear && timeRange.first.monthValue == curMonth && timeRange.first.dayOfMonth == curDay) {
-                    Log.i(
-                        "$tag[loadOneDayExperiment]",
-                        "Adding data $data at date ${timeRange.first}",
+    private fun MutableList<TimeLineItem>.addCustomClasses(classes: List<CustomClass>) {
+        for ((index, course) in classes.withIndex()) {
+            for (range in course.timeRanges) {
+                if (range.startTime.toLocalDate() != targetDate) continue
+                add(
+                    TimeLineItem(
+                        type = Source.USER,
+                        name = course.name,
+                        teacher = course.teacher ?: "未知教师",
+                        place = course.classroom ?: "未安排教室",
+                        startTime = range.startTime,
+                        endTime = range.endTime,
+                        colorIndex = index
                     )
-                    timeLineItem.add(
-                        TimeLineItem(
-                            type = Source.EXPERIMENT,
-                            name = data.name,
-                            teacher = data.teacher,
-                            place = data.classroom,
-                            startTime = timeRange.first,
-                            endTime = timeRange.second,
-                            colorIndex = experimentData.indexOf(data),
-                        )
-                    )
-                } else {
-                    Log.i(
-                        "$tag[loadOneDayExperiment]",
-                        "$data is not the same day as today",
-                    )
-                }
-            }
-        }
-    }
-
-    private fun loadOneDayCustomClass() {
-        val curYear: Int = currentTime.year
-        val curMonth: Int = currentTime.monthValue
-        val curDay: Int = currentTime.dayOfMonth
-        Log.i(
-            "$tag[loadOneDayCustomClass]",
-            "curTime: $curYear-$curMonth-$curDay",
-        )
-        for ((index, cc) in customClassData.withIndex()) {
-            for (tr in cc.timeRanges) {
-                if (tr.startTime.year == curYear &&
-                    tr.startTime.monthValue == curMonth &&
-                    tr.startTime.dayOfMonth == curDay
-                ) {
-                    Log.i(
-                        "$tag[loadOneDayCustomClass]",
-                        "Adding custom class $cc at date ${tr.startTime}",
-                    )
-                    timeLineItem.add(
-                        TimeLineItem(
-                            type = Source.USER,
-                            name = cc.name,
-                            teacher = cc.teacher ?: "未知教师",
-                            place = cc.classroom ?: "未安排教室",
-                            startTime = tr.startTime,
-                            endTime = tr.endTime,
-                            colorIndex = index,
-                        )
-                    )
-                }
+                )
             }
         }
     }

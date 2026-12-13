@@ -19,37 +19,23 @@ import kotlinx.serialization.json.boolean
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
-object ClassTableDataHolder {
+private const val TAG = "[PDA ClassTableWidget][ClassTableDataHolder]"
 
-    @JvmStatic
+class ClassTableDataHolder {
+
     var isLoggedIn: Boolean = false
-        @Synchronized set
 
-    @JvmStatic
     var schoolClassJsonData: Result<String> = Result.success("")
-        @Synchronized set
 
-    @JvmStatic
     var examJsonData: Result<String> = Result.success("")
-        @Synchronized set
 
-    @JvmStatic
     var physicsExperimentJsonData: Result<String?> = Result.success(null)
-        @Synchronized set
 
-    @JvmStatic
     var otherExperimentJsonData: Result<String?> = Result.success(null)
-        @Synchronized set
 
-    @JvmStatic
     var customClassJsonData: Result<String?> = Result.success(null)
-        @Synchronized set
 
-    @JvmStatic
     var weekSwift: Long = 0
-        @Synchronized set
-
-    private const val TAG = "[PDA ClassTableWidget][ClassTableDataHolder]"
 
     suspend fun loadData(context: Context) {
         withContext(Dispatchers.IO) {

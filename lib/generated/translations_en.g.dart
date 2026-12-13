@@ -1004,13 +1004,13 @@ class _Translations$weekday$en extends Translations$weekday$zh {
 	final TranslationsEn _root; // ignore: unused_field
 
 	// Translations
-	@override String get monday => 'Mon.';
-	@override String get tuesday => 'Tue.';
-	@override String get wednesday => 'Wed.';
-	@override String get thursday => 'Thu.';
-	@override String get friday => 'Fri.';
-	@override String get saturday => 'Sat.';
-	@override String get sunday => 'Sun.';
+	@override String get monday => 'Mon';
+	@override String get tuesday => 'Tue';
+	@override String get wednesday => 'Wed';
+	@override String get thursday => 'Thu';
+	@override String get friday => 'Fri';
+	@override String get saturday => 'Sat';
+	@override String get sunday => 'Sun';
 }
 
 // Path: xduPlanet
@@ -3825,13 +3825,13 @@ extension on TranslationsEn {
 			'toolbox.noticeIncomplete' => 'Some sources could not be fully searched',
 			'toolbox.noticeEmpty' => 'No matches in the lists checked',
 			'toolbox.noticeOpenError' => 'Could not open the original notice',
-			'weekday.monday' => 'Mon.',
-			'weekday.tuesday' => 'Tue.',
-			'weekday.wednesday' => 'Wed.',
-			'weekday.thursday' => 'Thu.',
-			'weekday.friday' => 'Fri.',
-			'weekday.saturday' => 'Sat.',
-			'weekday.sunday' => 'Sun.',
+			'weekday.monday' => 'Mon',
+			'weekday.tuesday' => 'Tue',
+			'weekday.wednesday' => 'Wed',
+			'weekday.thursday' => 'Thu',
+			'weekday.friday' => 'Fri',
+			'weekday.saturday' => 'Sat',
+			'weekday.sunday' => 'Sun',
 			'xduPlanet.all' => 'All',
 			'xduPlanet.loading' => 'Loading, please wait <(=ω=)>',
 			'xduPlanet.unknownAuthor' => 'Unknown author',

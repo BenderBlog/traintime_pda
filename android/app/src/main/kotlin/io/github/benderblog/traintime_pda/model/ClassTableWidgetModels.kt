@@ -4,6 +4,17 @@
 
 package io.github.benderblog.traintime_pda.model
 
+import java.time.LocalDate
+
+data class ClassTableWidgetData(
+    val date: LocalDate,
+    val isShowingToday: Boolean,
+    val status: ClassTableWidgetLoadState = ClassTableWidgetLoadState.LOADING,
+    val weekIndex: Int = -1,
+    val schedules: List<TimeLineItem> = emptyList(),
+    val errorMessage: String? = null,
+)
+
 enum class ClassTableWidgetLoadState {
     LOADING,
     NOT_LOGGED_IN,
