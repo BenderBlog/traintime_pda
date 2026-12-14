@@ -59,5 +59,8 @@ app.*.map.json
 /Ruisi-*
 *.csv
 docs/superpowers/plans/2026-07-26-aircon-meter-logger.md
+
 # Widget Preview related
 .widget_preview/
+android/app/src/test/kotlin/io/github/benderblog/traintime_pda/widget/classtable/ClassTableWidgetDataProviderTest.kt
+android/app/src/test/resources/classtable/mac-2026-09.json

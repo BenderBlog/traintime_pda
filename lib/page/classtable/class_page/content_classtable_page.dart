@@ -63,23 +63,8 @@ class _ContentClassTablePageState extends State<ContentClassTablePage> {
   /// it can be dragged freely, instead of snapping from one week button to the next.
   late ScrollController rowControl;
 
-  /// Set while [ClasstableWidgetState.chosenWeek] changes because the table itself was dragged.
-  ///
-  /// Such a change waits until the page settles, so the week row does not rebuild during the drag.
+  /// Prevent a swipe from starting another page animation.
   bool _chosenWeekFromTable = false;
-
-  /// Set while the week row's highlight is waiting for the pages to come to rest before it redraws.
-  ///
-  /// A week change redraws the week row and every week page with it, which is easily a frame's worth
-  /// of work. Doing that in the middle of a drag is what made the table itself stutter, so it waits
-  /// until the pages are still, where the very same work costs nothing anyone can see.
-  bool _weekRowRefreshPending = false;
-
-  /// Whether a frame callback is already watching for the pages to stop.
-  bool _settleWatchScheduled = false;
-
-  /// The page offset the watch last saw, which is how it tells "still moving" from "stopped".
-  double _lastPagePixels = 0;
 
   /// The week on show. Published as a listenable so the week bar's highlight can follow it
   /// without the bar being rebuilt on the last frame of a swipe.
@@ -105,36 +90,11 @@ class _ContentClassTablePageState extends State<ContentClassTablePage> {
       ? topRowHeightBig
       : topRowHeightSmall;
 
-  /// Rebuilds and repositions the week row once the pages have stopped moving.
-  void _watchPageSettle(double pixels) {
-    _lastPagePixels = pixels;
-    if (_settleWatchScheduled) {
-      return;
-    }
-    _settleWatchScheduled = true;
-    WidgetsBinding.instance.addPostFrameCallback(_onSettleWatchFrame);
-  }
-
-  void _onSettleWatchFrame(Duration _) {
-    _settleWatchScheduled = false;
-    if (!mounted || !_weekRowRefreshPending) {
-      return;
-    }
-    if (pageControl.hasClients) {
-      final double pixels = pageControl.position.pixels;
-      if ((pixels - _lastPagePixels).abs() > 0.01) {
-        /// Still moving: look again on the next frame.
-        _watchPageSettle(pixels);
-        return;
-      }
-    }
-    _weekRowRefreshPending = false;
-    final double? offset = _weekRowOffset(
-      classTableState.chosenWeek.toDouble(),
-    );
-    if (offset != null) {
-      rowControl.jumpTo(offset);
-    }
+  /// Catch up on swipes made while the week bar was hidden.
+  void _syncWeekRowAfterLayout() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _syncWeekRowToTable();
+    });
   }
 
   /// The week row offset that shows the week [weeks] weeks into the semester.
@@ -153,16 +113,8 @@ class _ContentClassTablePageState extends State<ContentClassTablePage> {
         .toDouble();
   }
 
-  /// Keeps the week row on the same week as the table while the table moves.
-  ///
-  /// One table page is one week and one row item is one week, so the row's offset is the page's
-  /// progress in weeks times [weekChoiceItemExtent]. Following the page frame by frame is what gives
-  /// the row its easing: it rides the page's own animation curve when the week is picked elsewhere,
-  /// and it stays under the finger when the table itself is dragged.
+  /// Follow the table's scroll position during a swipe.
   void _syncWeekRowToTable() {
-    /// While the page is running a week change picked elsewhere, the row is left where it is so the
-    /// highlight can visibly slide from the old week to the new one. Only the table's own drag moves
-    /// the row along. Also skip when the week bar is collapsed and hidden.
     if (isTopRowLocked || !_weekBarVisible) {
       return;
     }
@@ -196,15 +148,7 @@ class _ContentClassTablePageState extends State<ContentClassTablePage> {
     /// First thing, whatever else happens: the highlight follows this directly.
     _chosenWeek.value = classTableState.chosenWeek;
 
-    /// A week picked by dragging the table is already moving on screen. Defer the week row update
-    /// until the page settles so the drag does not rebuild the overview buttons on every page tick.
     if (_chosenWeekFromTable) {
-      _weekRowRefreshPending = true;
-      if (!_settleWatchScheduled &&
-          pageControl.hasClients &&
-          pageControl.position.hasPixels) {
-        _watchPageSettle(pageControl.position.pixels);
-      }
       return;
     }
 
@@ -469,12 +413,7 @@ class _ContentClassTablePageState extends State<ContentClassTablePage> {
   Widget _weekRow() {
     return ClipRect(
       child: ScrollConfiguration(
-        behavior: ScrollConfiguration.of(context).copyWith(
-          overscroll: false,
-          physics: const BouncingScrollPhysics(
-            parent: AlwaysScrollableScrollPhysics(),
-          ),
-        ),
+        behavior: ScrollConfiguration.of(context).copyWith(overscroll: false),
         child: Stack(
           clipBehavior: Clip.hardEdge,
           children: [
@@ -489,9 +428,6 @@ class _ContentClassTablePageState extends State<ContentClassTablePage> {
             ),
             ListView.builder(
               controller: rowControl,
-              physics: const BouncingScrollPhysics(
-                parent: AlwaysScrollableScrollPhysics(),
-              ),
               scrollDirection: Axis.horizontal,
               padding: EdgeInsets.zero,
               itemExtent: weekChoiceItemExtent,
@@ -581,6 +517,7 @@ class _ContentClassTablePageState extends State<ContentClassTablePage> {
         _weekBarOffstage = false;
       }
     });
+    if (!collapsed) _syncWeekRowAfterLayout();
   }
 
   /// What the collapsed bar reduces to in the app bar: the week number, as a rounded chip.
@@ -605,6 +542,7 @@ class _ContentClassTablePageState extends State<ContentClassTablePage> {
                     }
                     _weekBarExpanded = !_weekBarExpanded;
                   });
+                  if (_weekBarExpanded) _syncWeekRowAfterLayout();
                 },
                 child: Container(
                   height: 32,
@@ -1105,23 +1043,13 @@ class _ContentClassTablePageState extends State<ContentClassTablePage> {
 
   /// Keeps [classTableState.chosenWeek] in step with the week pages.
   void _onPageChanged(int value) {
-    /// When [pageControl.animateTo] triggered,
-    /// page view will try to refresh the [chosenWeek] everytime the page
-    /// view changed into a new page. Because animateTo will load every page
-    /// it passed.
-    ///
-    /// So that's the [isTopRowLocked] is used for. When week choice row is
-    /// locked, it will not refresh the [chosenWeek]. And when [chosenWeek]
-    /// is equal to the current page, unlock the [isTopRowLocked].
-    if (isTopRowLocked == false) {
-      /// Flagged so [_switchPage] leaves the table to finish its own gesture instead of animating
-      /// a page the user is still dragging. The row is repositioned after the page settles.
-      _chosenWeekFromTable = true;
-      try {
-        classTableState.chosenWeek = value;
-      } finally {
-        _chosenWeekFromTable = false;
-      }
+    // Skip intermediate pages when a week button starts an animation.
+    if (isTopRowLocked) return;
+    _chosenWeekFromTable = true;
+    try {
+      classTableState.chosenWeek = value;
+    } finally {
+      _chosenWeekFromTable = false;
     }
   }
 }

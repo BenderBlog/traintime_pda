@@ -40,12 +40,7 @@ class ClassTableSheet extends StatefulWidget {
   final ValueChanged<int>? onPageChanged;
   final bool enableVerticalScrolling;
 
-  /// Overrides the physics of the sheet's own vertical scroll.
-  ///
-  /// The timetable pulls against [classTableBounceOverscroll] because the pull itself is its
-  /// feedback, but the settings preview is a small pane inside a page that already scrolls, so
-  /// there the same pull would fight the page and it clamps instead. Null keeps the timetable's
-  /// own behaviour.
+  /// Null uses the platform's default vertical scroll physics.
   final ScrollPhysics? verticalPhysics;
 
   /// The room kept after the last period, for the bottom of the display.
@@ -62,8 +57,6 @@ class ClassTableSheet extends StatefulWidget {
 }
 
 class _ClassTableSheetState extends State<ClassTableSheet> {
-  final ScrollController _verticalControl = ScrollController();
-
   /// The floating date row, measured so the sheet can reserve its height and indicator clearance.
   ///
   /// Measuring beats a constant because the row grows with the system font scale, and the
@@ -77,12 +70,6 @@ class _ClassTableSheetState extends State<ClassTableSheet> {
     /// changing the scrollable table's height or shifting the time axis.
     final double clearance = CurrentTimeIndicatorConfig.labelHeight / 2 - 3;
     return clearance > 0 ? clearance : 0;
-  }
-
-  @override
-  void dispose() {
-    _verticalControl.dispose();
-    super.dispose();
   }
 
   void _measureDateRow(Duration _) {
@@ -153,24 +140,16 @@ class _ClassTableSheetState extends State<ClassTableSheet> {
         final Widget content = Stack(
           fit: StackFit.expand,
           children: [
-            /// The sheet fills the whole area, so its content slides underneath the date row
-            /// instead of being cut off at a hard edge below it.
-            ///
-            /// Under [_ClassTableScrollBehavior]: the platform's overscroll indicator is diverted to the
-            /// glow, because the stretch scales its child and a scaled subtree breaks every backdrop
-            /// filter inside it — the frost would blink out on each top and bottom pull.
+            // Avoid Android's overscroll stretch so the blur stays visible.
             ScrollConfiguration(
-              behavior: const _ClassTableScrollBehavior().copyWith(
-                dragDevices: ScrollConfiguration.of(context).dragDevices,
-              ),
+              behavior: ScrollConfiguration.of(
+                context,
+              ).copyWith(overscroll: false),
               child: SingleChildScrollView(
-                controller: _verticalControl,
-                physics: !widget.enableVerticalScrolling
-                    ? const NeverScrollableScrollPhysics()
-                    : widget.verticalPhysics ??
-                          (classTableBounceOverscroll
-                              ? const BouncingScrollPhysics()
-                              : null),
+                primary: false,
+                physics: widget.enableVerticalScrolling
+                    ? widget.verticalPhysics
+                    : const NeverScrollableScrollPhysics(),
                 child: Column(
                   children: [
                     /// Room for the floating date row and the top of the time-indicator capsule.
@@ -278,7 +257,7 @@ class _ClassTableSheetState extends State<ClassTableSheet> {
     }
     return PageView.builder(
       controller: control,
-      physics: const ClassTablePageScrollPhysics(),
+      allowImplicitScrolling: true,
       onPageChanged: widget.onPageChanged,
       itemCount: widget.semesterLength,
       itemBuilder: (context, index) => ClassTableView(
@@ -288,130 +267,6 @@ class _ClassTableSheetState extends State<ClassTableSheet> {
         maxWidth: maxWidth,
       ),
     );
-  }
-}
-
-/// Custom scroll physics for week page swiping in the class table.
-///
-/// Reduces accidental page flips caused by slight diagonal drags or tiny release flings
-/// when scrolling vertically.
-///
-/// - For a quick flick to turn pages, the user must exceed a deliberate velocity threshold
-///   ([_kMinFlingVelocity]) AND have moved at least [_kMinDragFractionForFling] of the page in
-///   that direction.
-/// - For a slow drag without a quick flick, the page must be dragged past
-///   [_kSlowDragCommitThreshold] (the midpoint) in either direction to settle onto the
-///   neighbouring page, otherwise it springs back.
-class ClassTablePageScrollPhysics extends PageScrollPhysics {
-  const ClassTablePageScrollPhysics({super.parent});
-
-  @override
-  ClassTablePageScrollPhysics applyTo(ScrollPhysics? ancestor) {
-    return ClassTablePageScrollPhysics(parent: buildParent(ancestor));
-  }
-
-  /// Minimum fling velocity in logical pixels/second required to flip page
-  /// with a short swipe.
-  static const double _kMinFlingVelocity = 400.0;
-
-  /// Minimum fraction of page width dragged before a flick is allowed to flip pages.
-  static const double _kMinDragFractionForFling = 0.20;
-
-  /// Fraction of page width dragged required to commit to flipping page during slow dragging.
-  ///
-  /// The physics only sees where the pages are, not which page the drag started on, so this is the
-  /// point where the drag lands on the nearer page. Only 0.5 is symmetric: any other value would
-  /// make one direction need more than this and the other direction less (at 0.6, forward needed
-  /// 60% while backward flipped at 40%).
-  static const double _kSlowDragCommitThreshold = 0.5;
-
-  @override
-  SpringDescription get spring => SpringDescription.withDampingRatio(
-    mass: 0.8,
-    stiffness: 120.0,
-    ratio: 1.2,
-  );
-
-  @override
-  Simulation? createBallisticSimulation(
-    ScrollMetrics position,
-    double velocity,
-  ) {
-    if (!position.hasPixels || position.viewportDimension <= 0) {
-      return null;
-    }
-
-    if ((velocity <= 0.0 && position.pixels <= position.minScrollExtent) ||
-        (velocity >= 0.0 && position.pixels >= position.maxScrollExtent)) {
-      return super.createBallisticSimulation(position, velocity);
-    }
-
-    final double page = position.pixels / position.viewportDimension;
-    final int pageFloor = page.floor();
-    final double fraction = page - pageFloor;
-
-    final int targetPage;
-    if (velocity > _kMinFlingVelocity) {
-      targetPage = fraction >= _kMinDragFractionForFling
-          ? pageFloor + 1
-          : pageFloor;
-    } else if (velocity < -_kMinFlingVelocity) {
-      targetPage = fraction <= (1.0 - _kMinDragFractionForFling)
-          ? pageFloor
-          : pageFloor + 1;
-    } else {
-      // Slow drag: settle onto whichever page is more than half in view, in either direction.
-      targetPage = fraction >= _kSlowDragCommitThreshold
-          ? pageFloor + 1
-          : pageFloor;
-    }
-
-    final Tolerance tolerance = toleranceFor(position);
-    final double targetPixels = (targetPage * position.viewportDimension).clamp(
-      position.minScrollExtent,
-      position.maxScrollExtent,
-    );
-
-    if (targetPixels != position.pixels) {
-      return ScrollSpringSimulation(
-        spring,
-        position.pixels,
-        targetPixels,
-        velocity,
-        tolerance: tolerance,
-      );
-    }
-    return null;
-  }
-}
-
-/// Whether the table pulls out past its ends and springs back, instead of using the platform's
-/// overscroll indicator.
-///
-/// A bounce only moves the content, which the frosted controls handle like any other scroll, so the
-/// blur survives the pull and the table still answers the finger. The platform's stretch scales its
-/// child instead, and a scaled subtree breaks the backdrop filters underneath it: with the stretch
-/// the blur disappears for the length of the pull. Set this to false to go back to it.
-const bool classTableBounceOverscroll = true;
-
-/// The table's overscroll feedback.
-///
-/// With [classTableBounceOverscroll] the pull itself is the feedback, so no indicator is drawn; that
-/// is also the only way the blur survives, since every platform indicator either scales the content
-/// or paints a layer over it. Set the flag to false to get the platform default back.
-class _ClassTableScrollBehavior extends MaterialScrollBehavior {
-  const _ClassTableScrollBehavior();
-
-  @override
-  Widget buildOverscrollIndicator(
-    BuildContext context,
-    Widget child,
-    ScrollableDetails details,
-  ) {
-    if (classTableBounceOverscroll) {
-      return child;
-    }
-    return super.buildOverscrollIndicator(context, child, details);
   }
 }
 
@@ -440,40 +295,24 @@ class _CurrentTimeIndicatorLayer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ClasstableWidgetState controllers = ClasstableScope.of(context);
+    final pages = pageControl;
 
-    if (pageControl == null) {
-      return ListenableBuilder(
-        listenable: controllers.now,
-        builder: (context, _) {
-          final int currentWeek = controllers.currentWeek;
-          final indicator = _buildIndicator(
-            context: context,
-            controllers: controllers,
-            currentWeek: currentWeek,
-          );
-          if (indicator == null) return const SizedBox.shrink();
-          return _fadeIndicator(indicator, visible: singleIndex == currentWeek);
-        },
-      );
-    }
-
-    final PageController pages = pageControl!;
-
-    return AnimatedBuilder(
-      animation: Listenable.merge([
-        pages,
+    return ListenableBuilder(
+      listenable: Listenable.merge([
         controllers.now,
-        if (pages.hasClients) pages.position.isScrollingNotifier,
+        if (pages != null && pages.hasClients)
+          pages.position.isScrollingNotifier,
       ]),
       builder: (context, _) {
         final int currentWeek = controllers.currentWeek;
-        final double? page = pages.hasClients && pages.position.hasPixels
+        final double? page = pages != null && pages.hasClients
             ? pages.page
             : null;
-        final bool isCurrentWeekSettled =
-            page != null &&
-            !pages.position.isScrollingNotifier.value &&
-            (page - currentWeek).abs() <= 0.001;
+        final bool visible = pages == null
+            ? singleIndex == currentWeek
+            : page != null &&
+                  !pages.position.isScrollingNotifier.value &&
+                  (page - currentWeek).abs() <= 0.001;
 
         final Positioned? indicator = _buildIndicator(
           context: context,
@@ -485,7 +324,7 @@ class _CurrentTimeIndicatorLayer extends StatelessWidget {
           return const SizedBox.shrink();
         }
 
-        return _fadeIndicator(indicator, visible: isCurrentWeekSettled);
+        return _fadeIndicator(indicator, visible: visible);
       },
     );
   }
