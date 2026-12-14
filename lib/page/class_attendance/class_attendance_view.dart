@@ -82,17 +82,24 @@ class ClassAttendanceView extends StatelessWidget {
   }
 
   Widget _buildCardView(BuildContext context, ClassAttendanceState state) {
+    final normalizedTimes = <String, int>{};
+    for (final entry in state.classTimes.entries) {
+      final name = entry.key.replaceAll('（', '(').replaceAll('）', ')');
+      if (name.isNotEmpty) normalizedTimes[name] ??= entry.value;
+    }
+
     final courseCards = state.courses.map((classAttendance) {
-      int? times = state.classTimes[classAttendance.courseName];
-      if (times == null) {
-        String suspeciousClassName = state.classTimes.keys.firstWhere(
-          (str) =>
-              str.contains(classAttendance.courseName) ||
-              classAttendance.courseName.contains(str),
-          orElse: () => "",
-        );
-        if (suspeciousClassName.isNotEmpty) {
-          times = state.classTimes[suspeciousClassName];
+      final name = classAttendance.courseName;
+      int? times;
+      if (name.isNotEmpty) {
+        final key = name.replaceAll('（', '(').replaceAll('）', ')');
+        times = state.classTimes[name] ?? normalizedTimes[key];
+        if (times == null) {
+          final match = normalizedTimes.keys.firstWhere(
+            (str) => str.contains(key) || key.contains(str),
+            orElse: () => "",
+          );
+          times = normalizedTimes[match];
         }
       }
       return CourseCard(course: classAttendance, totalTimes: times);
