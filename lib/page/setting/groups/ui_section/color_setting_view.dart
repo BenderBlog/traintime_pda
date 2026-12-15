@@ -21,7 +21,8 @@ class ColorSettingView extends StatelessWidget {
   Widget build(BuildContext context) {
     return SignalBuilder(
       builder: (context) {
-        final currentColor = ThemeController.i.colorSignal.value.first.primary;
+        // The active chip shows the color actually used by the current theme.
+        final currentColor = Theme.of(context).colorScheme.primary;
         // iOS has no system wallpaper palette, so this option is Android-only.
         final showDynamicColor = !Platform.isIOS;
         final seeds = ColorSeed.values
@@ -47,12 +48,12 @@ class ColorSettingView extends StatelessWidget {
                 label: context.t.resolveKey(
                   'setting.change_color_dialog.${colorSeed.label}',
                 ),
-                // The system supplies this color. A neutral swatch keeps it
-                // distinct from every fixed seed, including the default one.
-                color: colorSeed == ColorSeed.dynamic
-                    ? Colors.grey
-                    : index == selectedColor
-                        ? currentColor
+                // The system supplies this color. A neutral swatch keeps the
+                // unselected option distinct from every fixed seed.
+                color: index == selectedColor
+                    ? currentColor
+                    : colorSeed == ColorSeed.dynamic
+                        ? Colors.grey
                         : pdaColorScheme[index * 2].primary,
               );
             }).toList(),
