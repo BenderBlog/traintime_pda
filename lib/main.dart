@@ -150,8 +150,9 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return DynamicColorBuilder(
       builder: (lightDynamic, darkDynamic) {
+        appTheme.dynamicColorSignal.value;
         final useDynamicColor =
-            ThemeController.i.isDynamicColor &&
+            appTheme.dynamicColorSignal.value &&
             lightDynamic != null &&
             darkDynamic != null;
         final lightColorScheme = useDynamicColor

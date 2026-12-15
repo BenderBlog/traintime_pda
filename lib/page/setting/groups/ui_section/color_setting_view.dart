@@ -19,8 +19,11 @@ class ColorSettingView extends StatelessWidget {
   Widget build(BuildContext context) {
     return SignalBuilder(
       builder: (context) {
+        ThemeController.i.dynamicColorSignal.value;
         final currentColor = ThemeController.i.colorSignal.value.first.primary;
-        final selectedColor = preference.getInt(preference.Preference.color);
+        final selectedColor = ThemeController.i.dynamicColorSignal.value
+            ? ColorSeed.dynamic.colorOffset
+            : preference.getInt(preference.Preference.color);
 
         return SettingControlTile(
           leading: Icons.color_lens_outlined,
