@@ -150,20 +150,18 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return DynamicColorBuilder(
       builder: (lightDynamic, darkDynamic) {
-        appTheme.dynamicColorSignal.value;
-        final useDynamicColor =
-            appTheme.dynamicColorSignal.value &&
-            lightDynamic != null &&
-            darkDynamic != null;
-        final lightColorScheme = useDynamicColor
-            ? lightDynamic.harmonized()
-            : null;
-        final darkColorScheme = useDynamicColor
-            ? darkDynamic.harmonized()
-            : null;
-
         return SignalBuilder(
           builder: (context) {
+            final useDynamicColor =
+                appTheme.dynamicColorSignal.value &&
+                lightDynamic != null &&
+                darkDynamic != null;
+            final lightColorScheme = useDynamicColor
+                ? lightDynamic.harmonized()
+                : null;
+            final darkColorScheme = useDynamicColor
+                ? darkDynamic.harmonized()
+                : null;
             final color = appTheme.colorSignal.value;
             final themeMode = appTheme.colorStateSignal.value;
             final fontScale = appTheme.fontScaleSignal.value;
