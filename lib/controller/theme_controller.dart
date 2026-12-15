@@ -29,9 +29,19 @@ class ThemeController {
 
   final savedLocale = signal<Localization>(Localization.undefined);
 
+  /// Whether the user chose the system (Monet) color option.
+  bool get isDynamicColor =>
+      preference.getInt(preference.Preference.color) ==
+      ColorSeed.dynamic.colorOffset;
+
   void updateTheme() {
     log.info("[ThemeController] Changing color...");
     int index = preference.getInt(preference.Preference.color);
+    // The dynamic color option has no static scheme pair; keep the default
+    // one as the fallback when the platform provides no dynamic colors.
+    if (index < 0 || index * 2 + 1 >= pdaColorScheme.length) {
+      index = ColorSeed.indigo.colorOffset;
+    }
     colorSignal.value = pdaColorScheme.sublist(index * 2, index * 2 + 1);
 
     log.info("[ThemeController] Changing brightness...");

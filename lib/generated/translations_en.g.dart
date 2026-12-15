@@ -2111,6 +2111,7 @@ class _Translations$setting$changeColorDialog$en extends Translations$setting$ch
 	@override String get green => 'Spring Green';
 	@override String get orange => 'Asuka Orange';
 	@override String get pink => 'Sakura Pink';
+	@override String get dynamic => 'Dynamic Color';
 }
 
 // Path: setting.changeBrightnessDialog
@@ -3554,6 +3555,8 @@ extension on TranslationsEn {
 			'setting.clearAndRestartDialog.title' => 'Restart confirmation',
 			'setting.clearAndRestartDialog.content' => 'Are you sure to clear cache and restart the program?',
 			'setting.clearAndRestartDialog.cleaning' => 'Clearing cache...',
+			_ => null,
+		} ?? switch (path) {
 			'setting.clearAndRestartDialog.clear' => 'Cache has been cleared',
 			'setting.logout' => 'Log out and restart the app',
 			'setting.logoutDialog.title' => 'Logout confirmation',
@@ -3564,12 +3567,11 @@ extension on TranslationsEn {
 			'setting.changeColorDialog.title' => 'Color setting',
 			'setting.changeColorDialog.kDefault' => 'Default',
 			'setting.changeColorDialog.blue' => 'Sky Blue',
-			_ => null,
-		} ?? switch (path) {
 			'setting.changeColorDialog.deepPurple' => 'Deep Purple',
 			'setting.changeColorDialog.green' => 'Spring Green',
 			'setting.changeColorDialog.orange' => 'Asuka Orange',
 			'setting.changeColorDialog.pink' => 'Sakura Pink',
+			'setting.changeColorDialog.dynamic' => 'Dynamic Color',
 			'setting.changeBrightnessDialog.title' => 'Brightness settings',
 			'setting.changeBrightnessDialog.followSetting' => 'Follow system',
 			'setting.changeBrightnessDialog.dayMode' => 'Light',

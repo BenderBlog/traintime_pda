@@ -4365,6 +4365,9 @@ class Translations$setting$changeColorDialog$zh {
 
 	/// zh: '樱花粉'
 	String get pink => '樱花粉';
+
+	/// zh: '莫奈取色'
+	String get dynamic => '莫奈取色';
 }
 
 // Path: setting.changeBrightnessDialog
@@ -6280,6 +6283,8 @@ extension on Translations {
 			'setting.clearAndRestartDialog.title' => '确认对话框',
 			'setting.clearAndRestartDialog.content' => '确定清除缓存后重启程序？',
 			'setting.clearAndRestartDialog.cleaning' => '正在清理缓存',
+			_ => null,
+		} ?? switch (path) {
 			'setting.clearAndRestartDialog.clear' => '缓存已被清除',
 			'setting.logout' => '退出登录并重启应用',
 			'setting.logoutDialog.title' => '确认对话框',
@@ -6290,12 +6295,11 @@ extension on Translations {
 			'setting.changeColorDialog.title' => '颜色设置',
 			'setting.changeColorDialog.kDefault' => '默认颜色',
 			'setting.changeColorDialog.blue' => '聪明蓝',
-			_ => null,
-		} ?? switch (path) {
 			'setting.changeColorDialog.deepPurple' => '基佬紫',
 			'setting.changeColorDialog.green' => '春风绿',
 			'setting.changeColorDialog.orange' => '明日香橙',
 			'setting.changeColorDialog.pink' => '樱花粉',
+			'setting.changeColorDialog.dynamic' => '莫奈取色',
 			'setting.changeBrightnessDialog.title' => '亮度设置',
 			'setting.changeBrightnessDialog.followSetting' => '跟随系统',
 			'setting.changeBrightnessDialog.dayMode' => '浅色',

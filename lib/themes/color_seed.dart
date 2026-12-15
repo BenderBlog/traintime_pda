@@ -49,7 +49,8 @@ enum ColorSeed {
   deepPurple('deepPurple', 2),
   green('green', 3),
   orange('orange', 4),
-  pink('pink', 5);
+  pink('pink', 5),
+  dynamic('dynamic', 6);
 
   const ColorSeed(this.label, this.colorOffset);
   final String label;

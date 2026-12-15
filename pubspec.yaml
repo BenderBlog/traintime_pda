@@ -38,6 +38,7 @@ dependencies:
   m3e_core: ^1.1.4
   cupertino_ui: ^1.1.0
   flex_color_scheme: ^9.0.0
+  dynamic_color: ^2.1.0
   # Others
   url_launcher: ^6.1.6
   time: ^2.1.5

@@ -31,12 +31,19 @@ class ColorSettingView extends StatelessWidget {
               final colorSeed = ColorSeed.values[index];
               return SettingColorChoice<int>(
                 value: index,
-                label: context.t.resolveKey(
-                  'setting.change_color_dialog.${colorSeed.label}',
-                ),
+                label: colorSeed == ColorSeed.dynamic
+                    ? context.t.resolveKey(
+                        'setting.change_color_dialog.dynamic',
+                      )
+                    : context.t.resolveKey(
+                        'setting.change_color_dialog.${colorSeed.label}',
+                      ),
                 color: index == selectedColor
                     ? currentColor
-                    : pdaColorScheme[index * 2].primary,
+                    : pdaColorScheme[colorSeed == ColorSeed.dynamic
+                              ? ColorSeed.indigo.colorOffset * 2
+                              : index * 2]
+                          .primary,
               );
             }),
             onChanged: (value) async {

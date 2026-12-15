@@ -2111,6 +2111,7 @@ class _Translations$setting$changeColorDialog$zh_TW extends Translations$setting
 	@override String get green => '春風綠';
 	@override String get orange => '明日香橙';
 	@override String get pink => '櫻花粉';
+	@override String get dynamic => '莫奈取色';
 }
 
 // Path: setting.changeBrightnessDialog
@@ -3554,6 +3555,8 @@ extension on TranslationsZhTw {
 			'setting.clearAndRestartDialog.title' => '確認對話框',
 			'setting.clearAndRestartDialog.content' => '確定清除緩存後重啟程序？',
 			'setting.clearAndRestartDialog.cleaning' => '正在清理緩存',
+			_ => null,
+		} ?? switch (path) {
 			'setting.clearAndRestartDialog.clear' => '緩存已被清除',
 			'setting.logout' => '退出登錄並重啟應用',
 			'setting.logoutDialog.title' => '確認對話框',
@@ -3564,12 +3567,11 @@ extension on TranslationsZhTw {
 			'setting.changeColorDialog.title' => '顏色設置',
 			'setting.changeColorDialog.kDefault' => '默認顏色',
 			'setting.changeColorDialog.blue' => '聰明藍',
-			_ => null,
-		} ?? switch (path) {
 			'setting.changeColorDialog.deepPurple' => '基佬紫',
 			'setting.changeColorDialog.green' => '春風綠',
 			'setting.changeColorDialog.orange' => '明日香橙',
 			'setting.changeColorDialog.pink' => '櫻花粉',
+			'setting.changeColorDialog.dynamic' => '莫奈取色',
 			'setting.changeBrightnessDialog.title' => '亮度設置',
 			'setting.changeBrightnessDialog.followSetting' => '跟隨系統',
 			'setting.changeBrightnessDialog.dayMode' => '淺色',
