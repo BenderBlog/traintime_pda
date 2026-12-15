@@ -1,6 +1,8 @@
 // Copyright 2026 Traintime PDA Authours, originally by BenderBlog Rodriguez.
 // SPDX-License-Identifier: MPL-2.0
 
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -20,34 +22,40 @@ class ColorSettingView extends StatelessWidget {
     return SignalBuilder(
       builder: (context) {
         final currentColor = ThemeController.i.colorSignal.value.first.primary;
-        final selectedColor = ThemeController.i.dynamicColorSignal.value
-            ? ColorSeed.dynamic.colorOffset
-            : preference.getInt(preference.Preference.color);
+        // iOS has no system wallpaper palette, so this option is Android-only.
+        final showDynamicColor = !Platform.isIOS;
+        final seeds = ColorSeed.values
+            .where((seed) => showDynamicColor || seed != ColorSeed.dynamic)
+            .toList();
+        final savedColor = preference.getInt(preference.Preference.color);
+        final selectedColor =
+            showDynamicColor && ThemeController.i.dynamicColorSignal.value
+                ? ColorSeed.dynamic.colorOffset
+                : seeds.any((seed) => seed.colorOffset == savedColor)
+                    ? savedColor
+                    : ColorSeed.indigo.colorOffset;
 
         return SettingControlTile(
           leading: Icons.color_lens_outlined,
           title: context.t.setting.colorSetting,
           child: SettingColorChoices<int>(
             value: selectedColor,
-            options: List.generate(ColorSeed.values.length, (index) {
-              final colorSeed = ColorSeed.values[index];
+            options: seeds.map((colorSeed) {
+              final index = colorSeed.colorOffset;
               return SettingColorChoice<int>(
                 value: index,
-                label: colorSeed == ColorSeed.dynamic
-                    ? context.t.resolveKey(
-                        'setting.change_color_dialog.dynamic',
-                      )
-                    : context.t.resolveKey(
-                        'setting.change_color_dialog.${colorSeed.label}',
-                      ),
-                color: index == selectedColor
-                    ? currentColor
-                    : pdaColorScheme[colorSeed == ColorSeed.dynamic
-                              ? ColorSeed.indigo.colorOffset * 2
-                              : index * 2]
-                          .primary,
+                label: context.t.resolveKey(
+                  'setting.change_color_dialog.${colorSeed.label}',
+                ),
+                // The system supplies this color. A neutral swatch keeps it
+                // distinct from every fixed seed, including the default one.
+                color: colorSeed == ColorSeed.dynamic
+                    ? Colors.grey
+                    : index == selectedColor
+                        ? currentColor
+                        : pdaColorScheme[index * 2].primary,
               );
-            }),
+            }).toList(),
             onChanged: (value) async {
               await preference.setInt(preference.Preference.color, value);
               ThemeController.i.updateTheme();

@@ -2111,7 +2111,7 @@ class _Translations$setting$changeColorDialog$zh_TW extends Translations$setting
 	@override String get green => '春風綠';
 	@override String get orange => '明日香橙';
 	@override String get pink => '櫻花粉';
-	@override String get dynamic => '莫奈取色';
+	@override String get dynamic => '動態取色';
 }
 
 // Path: setting.changeBrightnessDialog
@@ -3571,7 +3571,7 @@ extension on TranslationsZhTw {
 			'setting.changeColorDialog.green' => '春風綠',
 			'setting.changeColorDialog.orange' => '明日香橙',
 			'setting.changeColorDialog.pink' => '櫻花粉',
-			'setting.changeColorDialog.dynamic' => '莫奈取色',
+			'setting.changeColorDialog.dynamic' => '動態取色',
 			'setting.changeBrightnessDialog.title' => '亮度設置',
 			'setting.changeBrightnessDialog.followSetting' => '跟隨系統',
 			'setting.changeBrightnessDialog.dayMode' => '淺色',

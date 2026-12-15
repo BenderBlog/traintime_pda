@@ -144,7 +144,7 @@ change_color_dialog:
   green: 春風綠
   orange: 明日香橙
   pink: 櫻花粉
-  dynamic: 莫奈取色
+  dynamic: 動態取色
 change_brightness_dialog:
   title: 亮度設置
   follow_setting: 跟隨系統

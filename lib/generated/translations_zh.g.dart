@@ -4366,8 +4366,8 @@ class Translations$setting$changeColorDialog$zh {
 	/// zh: '樱花粉'
 	String get pink => '樱花粉';
 
-	/// zh: '莫奈取色'
-	String get dynamic => '莫奈取色';
+	/// zh: '动态取色'
+	String get dynamic => '动态取色';
 }
 
 // Path: setting.changeBrightnessDialog
@@ -6299,7 +6299,7 @@ extension on Translations {
 			'setting.changeColorDialog.green' => '春风绿',
 			'setting.changeColorDialog.orange' => '明日香橙',
 			'setting.changeColorDialog.pink' => '樱花粉',
-			'setting.changeColorDialog.dynamic' => '莫奈取色',
+			'setting.changeColorDialog.dynamic' => '动态取色',
 			'setting.changeBrightnessDialog.title' => '亮度设置',
 			'setting.changeBrightnessDialog.followSetting' => '跟随系统',
 			'setting.changeBrightnessDialog.dayMode' => '浅色',
