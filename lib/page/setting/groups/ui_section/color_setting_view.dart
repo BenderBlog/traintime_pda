@@ -1,6 +1,8 @@
 // Copyright 2026 Traintime PDA Authours, originally by BenderBlog Rodriguez.
 // SPDX-License-Identifier: MPL-2.0
 
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -19,26 +21,42 @@ class ColorSettingView extends StatelessWidget {
   Widget build(BuildContext context) {
     return SignalBuilder(
       builder: (context) {
-        final currentColor = ThemeController.i.colorSignal.value.first.primary;
-        final selectedColor = preference.getInt(preference.Preference.color);
+        // The active chip shows the color actually used by the current theme.
+        final currentColor = Theme.of(context).colorScheme.primary;
+        // iOS has no system wallpaper palette, so this option is Android-only.
+        final showDynamicColor = !Platform.isIOS;
+        final seeds = ColorSeed.values
+            .where((seed) => showDynamicColor || seed != ColorSeed.dynamic)
+            .toList();
+        final savedColor = preference.getInt(preference.Preference.color);
+        final selectedColor =
+            showDynamicColor && ThemeController.i.dynamicColorSignal.value
+                ? ColorSeed.dynamic.colorOffset
+                : seeds.any((seed) => seed.colorOffset == savedColor)
+                    ? savedColor
+                    : ColorSeed.indigo.colorOffset;
 
         return SettingControlTile(
           leading: Icons.color_lens_outlined,
           title: context.t.setting.colorSetting,
           child: SettingColorChoices<int>(
             value: selectedColor,
-            options: List.generate(ColorSeed.values.length, (index) {
-              final colorSeed = ColorSeed.values[index];
+            options: seeds.map((colorSeed) {
+              final index = colorSeed.colorOffset;
               return SettingColorChoice<int>(
                 value: index,
                 label: context.t.resolveKey(
                   'setting.change_color_dialog.${colorSeed.label}',
                 ),
+                // The system supplies this color. A neutral swatch keeps the
+                // unselected option distinct from every fixed seed.
                 color: index == selectedColor
                     ? currentColor
-                    : pdaColorScheme[index * 2].primary,
+                    : colorSeed == ColorSeed.dynamic
+                        ? Colors.grey
+                        : pdaColorScheme[index * 2].primary,
               );
-            }),
+            }).toList(),
             onChanged: (value) async {
               await preference.setInt(preference.Preference.color, value);
               ThemeController.i.updateTheme();

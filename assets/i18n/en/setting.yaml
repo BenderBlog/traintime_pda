@@ -154,6 +154,7 @@ change_color_dialog:
   green: Spring Green
   orange: Asuka Orange
   pink: Sakura Pink
+  dynamic: Dynamic Color
 change_brightness_dialog:
   title: Brightness settings
   follow_setting: Follow system
