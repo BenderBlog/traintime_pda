@@ -4,6 +4,7 @@
 // The class table sheet: the static time line and date row, plus the week pages.
 
 import 'package:flutter/material.dart';
+import 'package:watermeter/page/classtable/class_table_view/class_table_page_view.dart';
 import 'package:watermeter/page/classtable/class_table_view/class_table_time_column_layout.dart';
 import 'package:watermeter/page/classtable/class_table_view/class_table_time_line.dart';
 import 'package:watermeter/page/classtable/class_table_view/class_table_view.dart';
@@ -255,9 +256,8 @@ class _ClassTableSheetState extends State<ClassTableSheet> {
         maxWidth: maxWidth,
       );
     }
-    return PageView.builder(
+    return ClassTablePageView(
       controller: control,
-      allowImplicitScrolling: true,
       onPageChanged: widget.onPageChanged,
       itemCount: widget.semesterLength,
       itemBuilder: (context, index) => ClassTableView(
