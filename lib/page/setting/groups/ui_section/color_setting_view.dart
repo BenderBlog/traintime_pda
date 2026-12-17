@@ -21,7 +21,6 @@ class ColorSettingView extends StatelessWidget {
   Widget build(BuildContext context) {
     return SignalBuilder(
       builder: (context) {
-        // The active chip shows the color actually used by the current theme.
         final currentColor = Theme.of(context).colorScheme.primary;
         // iOS has no system wallpaper palette, so this option is Android-only.
         final showDynamicColor = !Platform.isIOS;
@@ -31,10 +30,10 @@ class ColorSettingView extends StatelessWidget {
         final savedColor = preference.getInt(preference.Preference.color);
         final selectedColor =
             showDynamicColor && ThemeController.i.dynamicColorSignal.value
-                ? ColorSeed.dynamic.colorOffset
-                : seeds.any((seed) => seed.colorOffset == savedColor)
-                    ? savedColor
-                    : ColorSeed.indigo.colorOffset;
+            ? ColorSeed.dynamic.colorOffset
+            : seeds.any((seed) => seed.colorOffset == savedColor)
+            ? savedColor
+            : ColorSeed.indigo.colorOffset;
 
         return SettingControlTile(
           leading: Icons.color_lens_outlined,
@@ -48,13 +47,29 @@ class ColorSettingView extends StatelessWidget {
                 label: context.t.resolveKey(
                   'setting.change_color_dialog.${colorSeed.label}',
                 ),
-                // The system supplies this color. A neutral swatch keeps the
-                // unselected option distinct from every fixed seed.
-                color: index == selectedColor
-                    ? currentColor
-                    : colorSeed == ColorSeed.dynamic
-                        ? Colors.grey
-                        : pdaColorScheme[index * 2].primary,
+                avatar: colorSeed == ColorSeed.dynamic
+                    ? Container(
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: SweepGradient(
+                            colors: [
+                              Colors.red,
+                              Colors.orange,
+                              Colors.yellow,
+                              Colors.green,
+                              Colors.cyan,
+                              Colors.blue,
+                              Colors.purple,
+                              Colors.red,
+                            ],
+                          ),
+                        ),
+                      )
+                    : CircleAvatar(
+                        backgroundColor: index == selectedColor
+                            ? currentColor
+                            : pdaColorScheme[index * 2].primary,
+                      ),
               );
             }).toList(),
             onChanged: (value) async {

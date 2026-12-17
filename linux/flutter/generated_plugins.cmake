@@ -4,6 +4,7 @@
 
 list(APPEND FLUTTER_PLUGIN_LIST
   charset_converter
+  dynamic_color
   file_selector_linux
   restart_app
   url_launcher_linux

@@ -4,6 +4,7 @@
 
 list(APPEND FLUTTER_PLUGIN_LIST
   charset_converter
+  dynamic_color
   file_selector_windows
   permission_handler_windows
   restart_app

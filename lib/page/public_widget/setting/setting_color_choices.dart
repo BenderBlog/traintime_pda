@@ -7,11 +7,11 @@ class SettingColorChoice<T> {
   const SettingColorChoice({
     required this.value,
     required this.label,
-    required this.color,
+    required this.avatar,
   });
   final T value;
   final String label;
-  final Color color;
+  final Widget avatar;
 }
 
 class SettingColorChoices<T> extends StatelessWidget {
@@ -34,7 +34,7 @@ class SettingColorChoices<T> extends StatelessWidget {
       children: options
           .map(
             (option) => ChoiceChip(
-              avatar: CircleAvatar(backgroundColor: option.color),
+              avatar: option.avatar,
               label: Text(option.label),
               selected: option.value == value,
               showCheckmark: true,
