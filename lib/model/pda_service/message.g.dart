@@ -15,6 +15,7 @@ UpdateMessage _$UpdateMessageFromJson(Map<String, dynamic> json) =>
       ioslink: json['ioslink'] as String,
       github: json['github'] as String,
       fdroid: json['fdroid'] as String,
+      xdumirror: json['xdumirror'] as String,
     );
 
 Map<String, dynamic> _$UpdateMessageToJson(UpdateMessage instance) =>
@@ -24,4 +25,5 @@ Map<String, dynamic> _$UpdateMessageToJson(UpdateMessage instance) =>
       'ioslink': instance.ioslink,
       'github': instance.github,
       'fdroid': instance.fdroid,
+      'xdumirror': instance.xdumirror,
     };

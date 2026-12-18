@@ -23,6 +23,7 @@ class UpdateDialog extends StatelessWidget {
       text += "${i + 1}.${updateMessage.update[i]}\n";
     }
     return AlertDialog(
+      scrollable: true,
       title: Text(context.t.setting.updateDialog.newVersion),
       content: Text(text),
       actions: [
@@ -35,12 +36,17 @@ class UpdateDialog extends StatelessWidget {
             onPressed: () => launchUrlString(updateMessage.ioslink),
             child: Text(context.t.setting.updateDialog.appStore),
           )
-        else if (Platform.isAndroid)
+        else if (Platform.isAndroid) ...[
+          if (updateMessage.xdumirror != null)
+            TextButton(
+              onPressed: () => launchUrlString(updateMessage.xdumirror!),
+              child: Text(context.t.setting.updateDialog.downloadApkInSchool),
+            ),
           TextButton(
             onPressed: () => launchUrlString(updateMessage.fdroid),
             child: Text(context.t.setting.updateDialog.downloadApk),
-          )
-        else
+          ),
+        ] else
           TextButton(
             onPressed: () => launchUrlString(updateMessage.github),
             child: Text(context.t.setting.updateDialog.githubRelease),

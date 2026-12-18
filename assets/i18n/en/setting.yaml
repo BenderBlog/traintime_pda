@@ -228,6 +228,7 @@ update_dialog:
   not_now: Not now
   app_store: Update from App Store
   download_apk: Download APK
+  download_apk_in_school: Download from campus mirror
   github_release: Go to Git Release
   new_content: 'New features from version {code}:
 

@@ -2221,6 +2221,7 @@ class _Translations$setting$updateDialog$zh_TW extends Translations$setting$upda
 	@override String get notNow => '暫不更新';
 	@override String get appStore => 'App Store 更新';
 	@override String get downloadApk => '下載安裝包';
+	@override String get downloadApkInSchool => '校內鏡像下載';
 	@override String get githubRelease => '去 Git Release';
 	@override String newContent({required Object code}) => '版本號 ${code} 新增內容：\n';
 }
@@ -3641,6 +3642,7 @@ extension on TranslationsZhTw {
 			'setting.updateDialog.notNow' => '暫不更新',
 			'setting.updateDialog.appStore' => 'App Store 更新',
 			'setting.updateDialog.downloadApk' => '下載安裝包',
+			'setting.updateDialog.downloadApkInSchool' => '校內鏡像下載',
 			'setting.updateDialog.githubRelease' => '去 Git Release',
 			'setting.updateDialog.newContent' => ({required Object code}) => '版本號 ${code} 新增內容：\n',
 			'setting.localizationDialog.title' => '修改語言',

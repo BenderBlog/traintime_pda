@@ -1,19 +1,42 @@
 targets:
   $default:
     sources:
-      - $package$ # 包的元数据
-      - lib/$lib$ # lib 目录的元数据
-      - lib/** # lib 下的所有文件
-      - tool/** # tool 下的所有文件（包含生成器）
-      - assets/** # assets 下的所有文件（包含图片）
-      - pubspec.yaml # 用作触发器
+      - $package$ 
+      - lib/$lib$
+      - lib/** 
+      - tool/**
+      - assets/**
+      - pubspec.yaml
     builders:
       json_serializable|json_serializable:
-        enabled: true # 必须是 true 或默认
+        enabled: true
       watermeter|score_hashes:
         enabled: true
         generate_for:
-          - pubspec.yaml # 当 pubspec.yaml 改变时触发
+          - pubspec.yaml
+      slang_build_runner:
+        enabled: true
+        options:
+          base_locale: zh
+          input_directory: assets/i18n
+          input_file_pattern: .yaml
+          string_interpolation: braces
+          output_directory: lib/generated
+          output_file_name: translations.g.dart
+          namespaces: true
+          lazy: false
+          fallback_strategy: base_locale
+  
+          # 符合 Flutter 语法规范的 API 清洗
+          key_case: camel # 函数
+          key_map_case: pascal # 对象
+          param_case: snake # 参数
+  
+          # 命名清洗，使用了关键字的 key 会被加上 k 的前缀
+          sanitization:
+            enabled: true
+            prefix: k
+            case: camel
 
 builders:
   score_hashes:

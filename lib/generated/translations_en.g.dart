@@ -2221,6 +2221,7 @@ class _Translations$setting$updateDialog$en extends Translations$setting$updateD
 	@override String get notNow => 'Not now';
 	@override String get appStore => 'Update from App Store';
 	@override String get downloadApk => 'Download APK';
+	@override String get downloadApkInSchool => 'Download from campus mirror';
 	@override String get githubRelease => 'Go to Git Release';
 	@override String newContent({required Object code}) => 'New features from version ${code}:\n';
 }
@@ -3641,6 +3642,7 @@ extension on TranslationsEn {
 			'setting.updateDialog.notNow' => 'Not now',
 			'setting.updateDialog.appStore' => 'Update from App Store',
 			'setting.updateDialog.downloadApk' => 'Download APK',
+			'setting.updateDialog.downloadApkInSchool' => 'Download from campus mirror',
 			'setting.updateDialog.githubRelease' => 'Go to Git Release',
 			'setting.updateDialog.newContent' => ({required Object code}) => 'New features from version ${code}:\n',
 			'setting.localizationDialog.title' => 'Languages',

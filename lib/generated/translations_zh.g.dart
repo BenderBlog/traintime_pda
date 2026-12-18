@@ -4606,6 +4606,9 @@ class Translations$setting$updateDialog$zh {
 	/// zh: '下载安装包'
 	String get downloadApk => '下载安装包';
 
+	/// zh: '校内镜像下载'
+	String get downloadApkInSchool => '校内镜像下载';
+
 	/// zh: '去 Git Release'
 	String get githubRelease => '去 Git Release';
 
@@ -6371,6 +6374,7 @@ extension on Translations {
 			'setting.updateDialog.notNow' => '暂不更新',
 			'setting.updateDialog.appStore' => 'App Store 更新',
 			'setting.updateDialog.downloadApk' => '下载安装包',
+			'setting.updateDialog.downloadApkInSchool' => '校内镜像下载',
 			'setting.updateDialog.githubRelease' => '去 Git Release',
 			'setting.updateDialog.newContent' => ({required Object code}) => '版本号 ${code} 新增内容：\n',
 			'setting.localizationDialog.title' => '修改语言',

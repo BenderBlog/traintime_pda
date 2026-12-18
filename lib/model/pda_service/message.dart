@@ -13,6 +13,7 @@ class UpdateMessage {
   final String ioslink;
   final String github;
   final String fdroid;
+  final String? xdumirror;
 
   UpdateMessage({
     required this.code,
@@ -20,6 +21,7 @@ class UpdateMessage {
     required this.ioslink,
     required this.github,
     required this.fdroid,
+    this.xdumirror,
   });
 
   factory UpdateMessage.fromJson(Map<String, dynamic> json) =>

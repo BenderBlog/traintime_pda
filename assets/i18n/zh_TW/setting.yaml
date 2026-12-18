@@ -218,6 +218,7 @@ update_dialog:
   not_now: 暫不更新
   app_store: App Store 更新
   download_apk: 下載安裝包
+  download_apk_in_school: 校內鏡像下載
   github_release: 去 Git Release
   new_content: '版本號 {code} 新增內容：
 
