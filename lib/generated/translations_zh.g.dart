@@ -1979,17 +1979,17 @@ class Translations$sponsorship$zh {
 
 	// Translations
 
-	/// zh: '欢迎使用 XDYou 的鸿蒙版本'
-	String get title => '欢迎使用 XDYou 的鸿蒙版本';
+	/// zh: '感谢西电镜像站的校内下载加速支持'
+	String get title => '感谢西电镜像站的校内下载加速支持';
 
 	/// zh: '详细信息'
 	String get dialogTitle => '详细信息';
 
-	/// zh: '25级学生SixTeenForever使用AI技术将我程序移植到了鸿蒙系统，基本上就是使用本程序的代码，把我程序重新编译了一遍。好像是添加了一个原生小组件，但是我没看到源代码，所以我也不清楚。如果他公开了源代码，预计接下来的维护由我接手一段时间。 注意：由于上架限制，部分功能被迫移除。 另外，本程序彩蛋是某个抱枕。 BenderBlog Rodriguez 4/10/2026'
-	String get dialogContent => '25级学生SixTeenForever使用AI技术将我程序移植到了鸿蒙系统，基本上就是使用本程序的代码，把我程序重新编译了一遍。好像是添加了一个原生小组件，但是我没看到源代码，所以我也不清楚。如果他公开了源代码，预计接下来的维护由我接手一段时间。\n\n注意：由于上架限制，部分功能被迫移除。\n\n另外，本程序彩蛋是某个抱枕。\n\nBenderBlog Rodriguez 4/10/2026';
+	/// zh: '感谢西安电子科技大学开源软件镜像站的校内下载加速支持！ 本镜像目前镜像了绝大多数常用的软件源，比如 Archlinux、CentOS、Ubuntu 等，同时速度很快，欢迎各位用户使用！ 本版本 Pingu 名称是我问本程序小红书用户问到的，感谢各位小红书用户支持，我也从中学到了很多。 祝各位用户期末考试顺利！ BenderBlog Rodriguez 18/12/2026'
+	String get dialogContent => '感谢西安电子科技大学开源软件镜像站的校内下载加速支持！\n\n本镜像目前镜像了绝大多数常用的软件源，比如 Archlinux、CentOS、Ubuntu 等，同时速度很快，欢迎各位用户使用！\n\n本版本 Pingu 名称是我问本程序小红书用户问到的，感谢各位小红书用户支持，我也从中学到了很多。\n\n祝各位用户期末考试顺利！\n\nBenderBlog Rodriguez 18/12/2026';
 
-	/// zh: '华为应用商店网址'
-	String get button => '华为应用商店网址';
+	/// zh: '镜像站访问'
+	String get button => '镜像站访问';
 }
 
 // Path: sport
@@ -6518,10 +6518,10 @@ extension on Translations {
 			'setting.classTableStylePage.completedBorderAlpha' => ({required Object value}) => '边框不透明度: ${value}',
 			'setting.classTableStylePage.completedInnerAlpha' => ({required Object value}) => '底色不透明度: ${value}',
 			'setting.classSwiftExplain' => '正数错后开学日期 负数提前开学日期',
-			'sponsorship.title' => '欢迎使用 XDYou 的鸿蒙版本',
+			'sponsorship.title' => '感谢西电镜像站的校内下载加速支持',
 			'sponsorship.dialogTitle' => '详细信息',
-			'sponsorship.dialogContent' => '25级学生SixTeenForever使用AI技术将我程序移植到了鸿蒙系统，基本上就是使用本程序的代码，把我程序重新编译了一遍。好像是添加了一个原生小组件，但是我没看到源代码，所以我也不清楚。如果他公开了源代码，预计接下来的维护由我接手一段时间。\n\n注意：由于上架限制，部分功能被迫移除。\n\n另外，本程序彩蛋是某个抱枕。\n\nBenderBlog Rodriguez 4/10/2026',
-			'sponsorship.button' => '华为应用商店网址',
+			'sponsorship.dialogContent' => '感谢西安电子科技大学开源软件镜像站的校内下载加速支持！\n\n本镜像目前镜像了绝大多数常用的软件源，比如 Archlinux、CentOS、Ubuntu 等，同时速度很快，欢迎各位用户使用！\n\n本版本 Pingu 名称是我问本程序小红书用户问到的，感谢各位小红书用户支持，我也从中学到了很多。\n\n祝各位用户期末考试顺利！\n\nBenderBlog Rodriguez 18/12/2026',
+			'sponsorship.button' => '镜像站访问',
 			'sport.title' => '体育查询',
 			'sport.classInfo' => '课程信息',
 			'sport.emptyClassInfo' => '未查询到课程信息',

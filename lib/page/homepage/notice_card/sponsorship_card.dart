@@ -24,9 +24,8 @@ class SponsorshipCard extends StatelessWidget {
                 content: Text(context.t.sponsorship.dialogContent).scrollable(),
                 actions: [
                   TextButton(
-                    onPressed: () => launchUrlString(
-                      "https://appgallery.huawei.com/app/detail?id=com.xdyou.hmos",
-                    ),
+                    onPressed: () =>
+                        launchUrlString("https://linux.xidian.edu.cn"),
                     child: Text(context.t.sponsorship.button),
                   ),
                 ],

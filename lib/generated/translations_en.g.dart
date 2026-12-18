@@ -916,10 +916,10 @@ class _Translations$sponsorship$en extends Translations$sponsorship$zh {
 	final TranslationsEn _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Welcome to XDYou for HarmonyOS';
+	@override String get title => 'Thanks to Xidian Mirrors for faster downloads on campus';
 	@override String get dialogTitle => 'More information';
-	@override String get dialogContent => 'The HarmonyOS version of this app was ported by SixTeenForever, a student from 2025 grade, with the help of AI. The app was recompiled for HarmonyOS, using the same code as mine. It seems a native widget was added, but I have not seen the source code, so I am not sure. If the source code is made public, I expect to take over maintenance for a while.\n\nNote: Some features had to be removed due to app store submission requirements.\n\nAlso, the app\'s Easter egg is inspired by a certain dakimakura.\n\nBenderBlog Rodriguez 4/10/2026';
-	@override String get button => 'Huawei AppGallery';
+	@override String get dialogContent => 'Thanks to Xidian University’s open source mirror site for speeding up downloads on campus!\n\nThe site mirrors most popular software repositories, including Arch Linux, CentOS, and Ubuntu. Downloads are fast, so give it a try!\n\nI asked XDYou users on Xiaohongshu to suggest a name for this release, and that’s how we got Pingu. Thanks for all your support. I learned a lot from you!\n\nGood luck with your finals!\n\nBenderBlog Rodriguez 18/12/2026';
+	@override String get button => 'Visit Xidian Mirrors';
 }
 
 // Path: sport
@@ -3788,10 +3788,10 @@ extension on TranslationsEn {
 			'setting.classTableStylePage.completedBorderAlpha' => ({required Object value}) => 'Border opacity: ${value}',
 			'setting.classTableStylePage.completedInnerAlpha' => ({required Object value}) => 'Fill opacity: ${value}',
 			'setting.classSwiftExplain' => 'Positive number delays the start date, negative number advances the start date',
-			'sponsorship.title' => 'Welcome to XDYou for HarmonyOS',
+			'sponsorship.title' => 'Thanks to Xidian Mirrors for faster downloads on campus',
 			'sponsorship.dialogTitle' => 'More information',
-			'sponsorship.dialogContent' => 'The HarmonyOS version of this app was ported by SixTeenForever, a student from 2025 grade, with the help of AI. The app was recompiled for HarmonyOS, using the same code as mine. It seems a native widget was added, but I have not seen the source code, so I am not sure. If the source code is made public, I expect to take over maintenance for a while.\n\nNote: Some features had to be removed due to app store submission requirements.\n\nAlso, the app\'s Easter egg is inspired by a certain dakimakura.\n\nBenderBlog Rodriguez 4/10/2026',
-			'sponsorship.button' => 'Huawei AppGallery',
+			'sponsorship.dialogContent' => 'Thanks to Xidian University’s open source mirror site for speeding up downloads on campus!\n\nThe site mirrors most popular software repositories, including Arch Linux, CentOS, and Ubuntu. Downloads are fast, so give it a try!\n\nI asked XDYou users on Xiaohongshu to suggest a name for this release, and that’s how we got Pingu. Thanks for all your support. I learned a lot from you!\n\nGood luck with your finals!\n\nBenderBlog Rodriguez 18/12/2026',
+			'sponsorship.button' => 'Visit Xidian Mirrors',
 			'sport.title' => 'Sport Query',
 			'sport.classInfo' => 'Class information',
 			'sport.emptyClassInfo' => 'No class information found',

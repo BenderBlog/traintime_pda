@@ -916,10 +916,10 @@ class _Translations$sponsorship$zh_TW extends Translations$sponsorship$zh {
 	final TranslationsZhTw _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => '歡迎使用 XDYou 的鴻蒙版本';
+	@override String get title => '感謝西電鏡像站提供校內下載加速服務';
 	@override String get dialogTitle => '詳細資訊';
-	@override String get dialogContent => '25 級學生 SixTeenForever 使用 AI 技術將本程式移植到鴻蒙系統，基本上就是重新編譯了一遍。似乎還新增了一個原生小工具，但我沒有看過原始碼，所以也不清楚。如果他公開原始碼，預計接下來會由我接手維護一段時間。\n\n注意：由於上架限制，部分功能不得不移除。\n\n另外，本程式的彩蛋是某個抱枕。\n\nBenderBlog Rodriguez 4/10/2026';
-	@override String get button => '華為應用程式商店';
+	@override String get dialogContent => '感謝西安電子科技大學開放原始碼軟體鏡像站提供校內下載加速服務！\n\n鏡像站目前收錄了絕大多數常用的軟體套件庫，包括 Arch Linux、CentOS、Ubuntu 等，下載速度也很快，歡迎大家使用！\n\n這個版本的名稱「Pingu」是我在小紅書上向本程式的使用者徵求建議後取的。感謝各位小紅書使用者的支持，我也從中學到了很多。\n\n祝大家期末考試順利！\n\nBenderBlog Rodriguez 18/12/2026';
+	@override String get button => '前往鏡像站';
 }
 
 // Path: sport
@@ -3788,10 +3788,10 @@ extension on TranslationsZhTw {
 			'setting.classTableStylePage.completedBorderAlpha' => ({required Object value}) => '邊框不透明度: ${value}',
 			'setting.classTableStylePage.completedInnerAlpha' => ({required Object value}) => '底色不透明度: ${value}',
 			'setting.classSwiftExplain' => '正數錯後開學日期 負數提前開學日期',
-			'sponsorship.title' => '歡迎使用 XDYou 的鴻蒙版本',
+			'sponsorship.title' => '感謝西電鏡像站提供校內下載加速服務',
 			'sponsorship.dialogTitle' => '詳細資訊',
-			'sponsorship.dialogContent' => '25 級學生 SixTeenForever 使用 AI 技術將本程式移植到鴻蒙系統，基本上就是重新編譯了一遍。似乎還新增了一個原生小工具，但我沒有看過原始碼，所以也不清楚。如果他公開原始碼，預計接下來會由我接手維護一段時間。\n\n注意：由於上架限制，部分功能不得不移除。\n\n另外，本程式的彩蛋是某個抱枕。\n\nBenderBlog Rodriguez 4/10/2026',
-			'sponsorship.button' => '華為應用程式商店',
+			'sponsorship.dialogContent' => '感謝西安電子科技大學開放原始碼軟體鏡像站提供校內下載加速服務！\n\n鏡像站目前收錄了絕大多數常用的軟體套件庫，包括 Arch Linux、CentOS、Ubuntu 等，下載速度也很快，歡迎大家使用！\n\n這個版本的名稱「Pingu」是我在小紅書上向本程式的使用者徵求建議後取的。感謝各位小紅書使用者的支持，我也從中學到了很多。\n\n祝大家期末考試順利！\n\nBenderBlog Rodriguez 18/12/2026',
+			'sponsorship.button' => '前往鏡像站',
 			'sport.title' => '體育查詢',
 			'sport.classInfo' => '課程信息',
 			'sport.emptyClassInfo' => '未查詢到課程信息',

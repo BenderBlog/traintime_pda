@@ -222,7 +222,7 @@ class _MainPageState extends State<MainPage> with TickerProviderStateMixin {
           padding: const EdgeInsets.all(8),
           children: [
             const UpdateCard(),
-            // const SponsorshipCard(),
+            const SponsorshipCard(),
             const ClassTableCard(),
             if (_editMode)
               Padding(
