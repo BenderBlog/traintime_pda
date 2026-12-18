@@ -1,0 +1,9 @@
+Thanks to the Xidian mirror site for supporting accelerated on-campus downloads.
+
+1. Fixed an issue where rapidly flipping through consecutive weeks in the timetable could cause weeks to be skipped. @ZYar-er
+2. Fixed the all-day height display issue in the timetable. @muhan-ad
+3. Fixed premature result determination in physics experiments. @CopperKoi
+4. Fixed parenthesis matching in attendance course names. @L1angYun
+5. Added dynamic Monet color theming on Android. @watercold-Lin0s
+6. Improved the Ruisi feature. @clever-max
+7. Fixed various other minor issues. @BenderBlog

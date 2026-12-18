@@ -1,0 +1,9 @@
+感谢感谢西电镜像站的校内下载加速支持
+
+1. 修复课表连续翻周被吞问题 @ZYar-er
+2. 修复课表全天高度显示问题 @muhan-ad
+3. 修复物理实验提前判定问题 @CopperKoi
+4. 修复考勤课名括号匹配问题 @L1angYun
+5. 增加安卓莫奈动态取色 @watercold-Lin0s
+6. 睿思功能提升 @clever-max
+7. 其他各类小问题修复 @BenderBlog
