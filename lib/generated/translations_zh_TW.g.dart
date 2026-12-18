@@ -2306,6 +2306,7 @@ class _Translations$setting$aboutPage$zh_TW extends Translations$setting$aboutPa
 	@override String get l1angyun => '開發：空閒教室即時顯示、課表背景模糊、課表佈局與螢幕圓角適配；修復校園網資料顯示';
 	@override String get littlestejan => '開發：校園網驗證碼重新整理及驗證碼輸入對話框優化';
 	@override String get sixteenforever => '開發：HarmonyOS 移植';
+	@override String get watercoldLin0s => '開發：新增 Android 莫奈動態取色支援';
 }
 
 // Path: setting.editor
@@ -3711,6 +3712,7 @@ extension on TranslationsZhTw {
 			'setting.aboutPage.l1angyun' => '開發：空閒教室即時顯示、課表背景模糊、課表佈局與螢幕圓角適配；修復校園網資料顯示',
 			'setting.aboutPage.littlestejan' => '開發：校園網驗證碼重新整理及驗證碼輸入對話框優化',
 			'setting.aboutPage.sixteenforever' => '開發：HarmonyOS 移植',
+			'setting.aboutPage.watercoldLin0s' => '開發：新增 Android 莫奈動態取色支援',
 			'setting.editor.save' => '儲存',
 			'setting.editor.apply' => '套用',
 			'setting.editor.passwordSet' => '已設定',

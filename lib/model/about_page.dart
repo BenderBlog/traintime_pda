@@ -307,6 +307,12 @@ final List<Developer> getDevelopers = [
     "https://stalomeow.com",
   ),
   Developer(
+    "watercold-Lin0s",
+    "https://avatars.githubusercontent.com/u/309397780",
+    (t) => t.setting.aboutPage.watercoldLin0s,
+    "https://github.com/watercold-Lin0s",
+  ),
+  Developer(
     "xeonds",
     "https://avatars.githubusercontent.com/u/68117734",
     (t) => t.setting.aboutPage.xeonds,

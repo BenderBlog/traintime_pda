@@ -2306,6 +2306,7 @@ class _Translations$setting$aboutPage$en extends Translations$setting$aboutPage$
 	@override String get l1angyun => 'Development: Live availability of classrooms, timetable background blur, timetable layout and screen corner adaptation; fix campus network data display';
 	@override String get littlestejan => 'Development: Campus network captcha refresh and captcha input dialog improvements';
 	@override String get sixteenforever => 'Development: HarmonyOS port';
+	@override String get watercoldLin0s => 'Development: Added support for Android Monet dynamic colors';
 }
 
 // Path: setting.editor
@@ -3711,6 +3712,7 @@ extension on TranslationsEn {
 			'setting.aboutPage.l1angyun' => 'Development: Live availability of classrooms, timetable background blur, timetable layout and screen corner adaptation; fix campus network data display',
 			'setting.aboutPage.littlestejan' => 'Development: Campus network captcha refresh and captcha input dialog improvements',
 			'setting.aboutPage.sixteenforever' => 'Development: HarmonyOS port',
+			'setting.aboutPage.watercoldLin0s' => 'Development: Added support for Android Monet dynamic colors',
 			'setting.editor.save' => 'Save',
 			'setting.editor.apply' => 'Apply',
 			'setting.editor.passwordSet' => 'Set',

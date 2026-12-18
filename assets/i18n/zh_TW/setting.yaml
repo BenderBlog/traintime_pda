@@ -299,6 +299,7 @@ about_page:
   l1angyun: 開發：空閒教室即時顯示、課表背景模糊、課表佈局與螢幕圓角適配；修復校園網資料顯示
   littlestejan: 開發：校園網驗證碼重新整理及驗證碼輸入對話框優化
   sixteenforever: 開發：HarmonyOS 移植
+  watercold_lin0s: 開發：新增 Android 莫奈動態取色支援
 editor:
   save: 儲存
   apply: 套用

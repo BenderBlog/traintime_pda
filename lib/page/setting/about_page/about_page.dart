@@ -121,12 +121,17 @@ class _AboutPageState extends State<AboutPage> {
                 children: [
                   FilmComponent(
                     description: const [
-                      "嗨，被你发现彩蛋啦！",
+                      "Pingu雪地登基",
                       "Pingu正在操控半部电台",
                       "Noot Noot!",
-                      "企鹅家族向你问好～",
+                      "雪地豌豆射手，准备开火！",
+                      "企鹅与海豹向你问好～",
+                      "微笑雪猫，治愈冬日～",
+                      "害羞的腮红大雪人",
+                      "雪中撑伞的神秘雪女",
+                      "雪人也要来一根？",
                     ],
-                    pics: List.generate(4, (i) => "assets/art/pingu_$i.jpg"),
+                    pics: List.generate(9, (i) => "assets/art/pingu_$i.jpg"),
                     remainingWidget: [
                       Padding(
                         padding: const EdgeInsets.only(top: 4),
@@ -167,7 +172,7 @@ class _AboutPageState extends State<AboutPage> {
                           Uri.parse(urlSavePenguin),
                           mode: LaunchMode.externalApplication,
                         ),
-                        child: const Text('Save Penguins!'),
+                        child: const Text('Save Pingus!'),
                       ),
                     ],
                   ),

@@ -4824,6 +4824,9 @@ class Translations$setting$aboutPage$zh {
 
 	/// zh: '开发：HarmonyOS 移植'
 	String get sixteenforever => '开发：HarmonyOS 移植';
+
+	/// zh: '开发：增加 Android 莫奈动态取色支持'
+	String get watercoldLin0s => '开发：增加 Android 莫奈动态取色支持';
 }
 
 // Path: setting.editor
@@ -6439,6 +6442,7 @@ extension on Translations {
 			'setting.aboutPage.l1angyun' => '开发：空闲教室实时显示、课表背景模糊、课表布局与屏幕圆角适配；修复校园网数据展示',
 			'setting.aboutPage.littlestejan' => '开发：校园网验证码刷新及验证码输入对话框优化',
 			'setting.aboutPage.sixteenforever' => '开发：HarmonyOS 移植',
+			'setting.aboutPage.watercoldLin0s' => '开发：增加 Android 莫奈动态取色支持',
 			'setting.editor.save' => '保存',
 			'setting.editor.apply' => '应用',
 			'setting.editor.passwordSet' => '已设置',

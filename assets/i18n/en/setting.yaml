@@ -330,6 +330,7 @@ about_page:
   littlestejan: 'Development: Campus network captcha refresh and captcha input dialog
     improvements'
   sixteenforever: 'Development: HarmonyOS port'
+  watercold_lin0s: 'Development: Added support for Android Monet dynamic colors'
 editor:
   save: Save
   apply: Apply
