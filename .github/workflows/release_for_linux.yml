@@ -63,6 +63,7 @@ jobs:
           export PATH=$PATH:$PWD/.flutter/bin/
           dart pub global activate fastforge
           export PATH=$PATH:$HOME/.pub-cache/bin
+          export ARCH=x86_64
           fastforge package --platform=linux --targets=appimage
 
       - name: Find Appimage Executable

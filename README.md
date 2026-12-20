@@ -33,6 +33,9 @@ XDYou，代码名称为 Traintime PDA，是为西电学生设计的开源信息�
 13. 上课前提醒。
 14. 完备的国际化支持：支持繁体中文和英语。
 15. 宿舍水机支持。
+16. 查看实验安排和物理实验成绩。
+17. 宿舍空调遥控器。
+18. 搜索近 30 天的校园通知。
 
 ## 其他特性
 
@@ -40,7 +43,9 @@ XDYou，代码名称为 Traintime PDA，是为西电学生设计的开源信息�
 2. 使用广受赞誉的 Flutter SDK，跨平台而且性能高。目前本程序能支持 Android，iOS 平台，同时有社区构建的 Windows，Linux 平台。
 3. 受益于 Flutter 跨平台，本程序专门为平板和桌面设计适配了[Master-Detail View](https://blogs.windows.com/windowsdeveloper/2017/05/01/master-master-detail-pattern/)，使其在平板和桌面使用更自然。如果你是桌面用户，你不用专门去一站式看成绩了。
 4. 开发者很不正经，而且相信群众的力量。本程序融合了除开发者之外到了十余人的想法和功能。
-
+5. 本程序将始终对用户负责，软件稳定运行和代码可解释性高于一切。
+6. 基于 LLM 更改的高度不确定性，本程序 LLM 使用会比较克制。
+ 
 ## 不是西电的同志们如何利用代码？
 
 1. `/lib/page/classtable`是本程序的课程表/日程表组件，您可以拿去用来渲染课表，这个表可以往里面塞考试信息等和课程时间不对应的玩意。
@@ -56,10 +61,10 @@ XDYou，代码名称为 Traintime PDA，是为西电学生设计的开源信息�
 ## 编译环境
 
 ```bash
-Flutter 3.47.9 • channel stable • https://github.com/flutter/flutter.git
-Framework • revision c197ca5199 (3 周前) • 2026-10-29 10:10:20 -0400
-Engine • hash 9e025265bef30b838c0c1b68cad19decf97048f2 (revision 89c39edfdf) (23 days ago) • 2026-10-27 19:51:20.000Z
-Tools • Dart 3.13.7 • DevTools 2.60.0
+Flutter 3.50.3 • channel stable • https://github.com/flutter/flutter.git
+Framework • revision 493b58a7f9 (9 天前) • 2026-12-10 11:52:49 -0800
+Engine • hash c2f14115add05f48beb96e5b5fbd13086b6e8dd7 (revision 9512202666) (10 days ago) • 2026-12-10 00:27:21.000Z
+Tools • Dart 3.14.3 • DevTools 2.61.0
 ```
 
 ## 授权信息
