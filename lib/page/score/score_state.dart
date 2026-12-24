@@ -242,27 +242,29 @@ class ScoreState extends ChangeNotifier {
   }
 
   String? get notCoreClassTypeList {
-    Map<String, int> notCoreClassCount = {};
+    final notCoreClassCredits = <String, double>{};
 
-    for (var i in scoreData) {
-      if (i.classStatus.contains(notCoreClassType)) {
-        if (notCoreClassCount[i.classStatus] == null) {
-          notCoreClassCount[i.classStatus] = 1;
-        } else {
-          notCoreClassCount[i.classStatus] =
-              notCoreClassCount[i.classStatus]! + 1;
-        }
+    for (final i in scoreData) {
+      if (i.classStatus.contains(notCoreClassType) &&
+          i.isFinish &&
+          i.isPassed!) {
+        notCoreClassCredits[i.classStatus] =
+            (notCoreClassCredits[i.classStatus] ?? 0.0) + i.credit;
       }
     }
 
-    String toReturn = notCoreClassCount.keys
-        .map(
-          (k) =>
-              "${k.replaceAll(RegExp(notCoreClassType), "")}"
-              "${notCoreClassCount[k]}分",
-        )
+    if (notCoreClassCredits.isEmpty) return null;
+
+    return notCoreClassCredits.entries
+        .map((entry) {
+          final type = entry.key.replaceAll(notCoreClassType, "");
+          final credit = entry.value;
+          final creditStr = credit % 1 == 0
+              ? credit.toInt().toString()
+              : credit.toString();
+          return "$type$creditStr分";
+        })
         .join("；");
-    return toReturn.isEmpty ? null : toReturn;
   }
 
   set isSelectMode(bool value) {
