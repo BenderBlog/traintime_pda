@@ -249,9 +249,9 @@ class _ScorePageState extends State<ScorePage> {
                               unpassed: state.unPassed.isEmpty
                                   ? context.t.score.allPassed
                                   : state.unPassed,
-                              not_core_type: state.notCoreClassTypeList == null
-                                  ? context.t.score.none
-                                  : state.notCoreClassTypeList!,
+                              not_core_type:
+                                  state.notCoreClassTypeList ??
+                                  context.t.score.none,
                             ),
                           ),
                           icon: const Icon(Icons.info),
